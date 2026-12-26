@@ -12,17 +12,14 @@ root.classList.add('js');
 
 const themeButton = $('.theme');
 
-function showTheme() {
-  const light = root.dataset.look === 'light';
-  themeButton.textContent = light ? 'Dark' : 'Light';
-  themeButton.setAttribute('aria-label', `Switch to ${light ? 'dark' : 'light'} theme`);
+function colourBrowser() {
   $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
 }
 
 function switchTheme() {
   root.dataset.look = root.dataset.look === 'light' ? 'dark' : 'light';
   try { localStorage.setItem('observatory-theme', root.dataset.look); } catch {}
-  showTheme();
+  colourBrowser();
 }
 
 // The new theme is drawn in along a seam, from the button side of the page.
@@ -31,7 +28,7 @@ themeButton.addEventListener('click', () => {
   else switchTheme();
 });
 themeButton.hidden = false;
-showTheme();
+colourBrowser();
 
 /* Anything draggable: pointer, arrow keys, Page Up and Page Down, Home and End. */
 
@@ -84,7 +81,7 @@ function draggable(el, { label, vertical, step, page, unitsPerPixel, describe, o
   });
   el.addEventListener('pointerdown', grab);
   // Large areas can be pulled with a mouse. On touch they are left alone so the page still scrolls.
-  for (const grip of grips) grip.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') grab(e); });
+  for (const grip of grips) grip.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && !el.contains(e.target)) grab(e); });
 
   el.tabIndex = 0;
   el.setAttribute('role', 'slider');
@@ -176,7 +173,7 @@ $('.hint').hidden = false;
 
 /* The seam between Obsidian and Parchment. The stylesheet places it, and a drag takes over from there. */
 
-const wipe = $('.wipe');
+const band = $('.band');
 const seam = $('.seam');
 
 draggable(seam, {
@@ -184,14 +181,14 @@ draggable(seam, {
   vertical: false,
   step: 1,
   page: 10,
-  unitsPerPixel: () => 100 / wipe.clientWidth,
-  read: () => Math.round((seam.offsetLeft / wipe.clientWidth) * 1000) / 10,
+  unitsPerPixel: () => 100 / band.clientWidth,
+  read: () => Math.round((seam.offsetLeft / band.clientWidth) * 1000) / 10,
   describe: (n) => `${Math.round(n)}% Obsidian, ${100 - Math.round(n)}% Parchment`,
-  onChange: (n) => wipe.style.setProperty('--at', `${n}%`),
-  grips: [wipe.querySelector('.pan')],
+  onChange: (n) => band.style.setProperty('--at', `${n}%`),
+  grips: [band],
 });
-wipe.addEventListener('dragstart', (event) => event.preventDefault());
-for (const hint of document.querySelectorAll('.themes-hint')) hint.hidden = false;
+band.addEventListener('dragstart', (event) => event.preventDefault());
+$('.themes-hint').hidden = false;
 
 /* The star plate: exposure length sets how much of each circle is drawn. */
 
