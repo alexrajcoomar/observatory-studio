@@ -1,0 +1,168 @@
+/* Exhibit Studio. Obsidian or parchment, hairlines, and one gold. Gold is what can be taken hold of, and the
+   answer once it is proved. Nothing here moves by itself. */
+@font-face{font-family:"Source Serif 4";font-weight:200 900;font-display:swap;src:url("fonts/sourceserif4-chrome.woff2") format("woff2")}
+/* the italic file holds letters and stops only; figures inside italic words come from the upright file */
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;font-display:swap;src:url("fonts/sourceserif4-chrome.woff2") format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;font-display:swap;src:url("fonts/sourceserif4-chrome-italic.woff2") format("woff2");unicode-range:U+20-21,U+2C-2E,U+3A-3B,U+3F,U+41-5A,U+61-7A,U+2019}
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url("fonts/InterVariable-sub.woff2") format("woff2")}
+
+:root{
+  color-scheme:light;
+  --page:#f6f3ec;--paper:#fcfaf5;--ink:#17191c;--soft:#55524b;--off:#6f6b62;--hair:#aaa69c;--faint:#dfdbd1;--red:#8f2d1f;--gold:#8a5a18;
+  --fast:120ms;--base:220ms;--slow:480ms;--ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Source Serif 4","Iowan Old Style",Palatino,Georgia,"Times New Roman",serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --edge:clamp(1rem,2.8vw,3.5rem);--w:min(calc(100vw - 2*var(--edge)),max(860px,calc((100svh - 12.3rem)*16/9)),1920px);--side:calc((100vw - var(--w))/2)
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0b0d10;--paper:#11151b;--ink:#ece8df;--soft:#9aa3ad;--off:#7b838d;--hair:#59606a;--faint:#262c34;--red:#e8a08f;--gold:#d4a853
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 .9375rem/1.45 var(--sans);font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased;transition:background-color var(--base),color var(--base)}
+h2,p,ul,fieldset,table{margin:0;padding:0;border:0}ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+button:disabled{color:var(--off);cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[tabindex="-1"]:focus{outline:0}
+::selection{background:var(--ink);color:var(--paper)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:.4rem;z-index:9;background:var(--page);padding:.5rem}
+.soft{color:var(--soft)}.red{color:var(--red)}
+/* a hairline under the word; the full rule is drawn over it from the left */
+.lnk{color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/0 1px no-repeat,linear-gradient(var(--hair),var(--hair)) 0 calc(50% + .72em)/100% 1px no-repeat;transition:background-size var(--base) var(--ease)}
+.lnk:hover,.lnk:focus-visible{background-size:100% 1px,100% 1px}
+.lnk:active,.tabs button:active,.tools button:active{color:var(--gold)}
+
+/* ------------------------------------------------------------- the head */
+.top{display:flex;align-items:stretch;gap:0 2.4rem;padding:0 var(--side);height:3.5rem;border-bottom:1px solid var(--faint)}
+.top>*{align-items:center}
+.mark{display:flex;font:400 1.3rem/1 var(--serif);letter-spacing:-.005em;white-space:nowrap}
+.tabs{display:flex;gap:1.6rem;margin-right:auto;overflow-x:auto;scrollbar-width:none}
+.tabs button{position:relative;height:100%;white-space:nowrap;color:var(--soft);transition:color var(--fast)}
+.tabs button::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--base) var(--ease)}
+.tabs button:hover::after{transform:scaleX(1);background:var(--hair)}.tabs [aria-current]::after,.tabs [aria-current]:hover::after{transform:scaleX(1);background:var(--ink)}
+.tabs button i{font:400 italic 1rem/1 var(--serif);margin-right:.15rem}
+.tabs button:hover{color:var(--ink)}.tabs [aria-current]{color:var(--ink)}
+.short{display:none}
+.tools{display:flex;gap:1.3rem}.tools button{padding:.6rem 0}.tools button:not(:disabled):hover{text-decoration:underline;text-underline-offset:.28em}
+
+/* ------------------------------------------------------------ the plate */
+.stage{width:var(--w);margin:1.1rem auto 0}
+.plate{position:relative;background:var(--paper);aspect-ratio:16/9;border-radius:2px;user-select:none;-webkit-user-select:none}
+.plate::after{content:"";position:absolute;inset:0;border-radius:2px;border:1px solid var(--hair);pointer-events:none}
+#art{display:block;width:100%;height:100%;font-family:var(--serif);font-variant-numeric:tabular-nums lining-nums;border-radius:2px}
+/* the double rule is ruled off when the sum is first proved */
+#art .ruled{animation:ruled var(--slow) var(--ease)}
+@keyframes ruled{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.over{position:absolute;inset:0;opacity:0}.ready .over{opacity:1}
+.over>*{position:absolute}
+.type{margin:0;padding:0;border:0;background:none;color:transparent;font-family:var(--serif);resize:none;overflow:hidden;border-radius:2px;cursor:text}
+.type:hover{box-shadow:0 1px 0 0 var(--hair)}
+.type:focus{color:var(--ink);background:var(--page);outline:2px solid var(--gold);outline-offset:3px;overflow:visible}
+.type::selection{background:var(--ink);color:var(--paper)}
+.grip{cursor:ns-resize;touch-action:none;border-radius:0;outline-offset:6px}
+.grip.across{cursor:ew-resize;touch-action:pan-y}
+.grip.fixed{cursor:default}
+/* two points beside the heavy line say which way it can go */
+.grip:not(.fixed)::before,.grip:not(.fixed)::after{content:"";position:absolute;left:-15px;top:var(--cap);width:12px;height:8px;background:var(--gold);opacity:0;pointer-events:none;transition:opacity var(--fast)}
+.grip::before{clip-path:polygon(50% 0,100% 100%,0 100%);transform:translateY(-10px)}
+.grip::after{clip-path:polygon(0 0,100% 0,50% 100%);transform:translateY(2px)}
+.grip.across::before,.grip.across::after{top:calc(100% - 2px);left:var(--cap);width:8px;height:12px}
+.grip.across::before{clip-path:polygon(0 50%,100% 0,100% 100%);transform:translateX(-10px)}
+.grip.across::after{clip-path:polygon(0 0,100% 50%,0 100%);transform:translateX(2px)}
+.grip:hover::before,.grip:hover::after,.grip.on::before,.grip.on::after{opacity:1}
+.keys .grip:focus-visible::before,.keys .grip:focus-visible::after{opacity:0}
+.grip:focus-visible{outline:0}.keys .grip:focus-visible{outline:2px solid var(--gold)}
+.press{border-radius:1px}.press:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.type.number:not(:focus){cursor:ew-resize;touch-action:pan-y}
+.sideways,.sideways *{cursor:ew-resize!important}
+.grip.point::before{left:calc(50% - 6px);top:0;transform:translateY(-4px)}.grip.point::after{left:calc(50% - 6px);top:100%;transform:translateY(-4px)}
+.grip.point>i{position:absolute;inset:25%;transition:inset var(--fast) var(--ease);border:2px solid var(--gold);border-radius:50%;background:var(--paper)}
+.grip.point:hover>i{inset:21%}
+.holding:not(.sideways),.holding:not(.sideways) *{cursor:grabbing!important}
+
+/* --------------------------------------------------- the line under the plate */
+.rail{display:grid;grid-template-columns:1fr auto;gap:0 2rem;align-items:center;padding:.55rem 0 0;min-height:6.4rem}
+.acts,.take,.tell{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.15rem}
+.acts button,.take button,.tell button{padding:.35rem 0}
+.samples{display:flex;flex-wrap:nowrap;align-items:center;gap:.2rem 1.15rem}
+.main{border:1px solid var(--ink);background:var(--ink);color:var(--page);padding:.45rem .95rem!important;border-radius:2px;transition:background-color var(--fast),color var(--fast)}
+.main:hover{background:transparent;color:var(--ink)}.main:active{border-color:var(--gold)}
+.take{justify-content:flex-end}.take select{border:0;border-bottom:1px solid var(--hair);background:var(--page);padding:.2rem 0}
+.tell{grid-area:1/1/2/-1;min-height:3rem}
+.tell b{font-weight:600}
+
+/* ------------------------------------------------------------ the bench */
+.bench{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.1fr);gap:2rem clamp(2rem,3.6vw,5rem);margin:1.6rem 0 0;padding:1.6rem var(--side) 3rem;border-top:1px solid var(--faint)}
+.bench h2{font:400 1.45rem/1.2 var(--serif);margin-bottom:.8rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:400;color:var(--soft);text-align:right;padding:0 0 .3rem;border-bottom:1px solid var(--ink)}th:first-child{text-align:left}
+td{border-bottom:1px solid var(--faint);padding:0;height:2.25rem}
+td:nth-child(2),.runs{text-align:right;width:5.2rem}.runs{color:var(--soft);white-space:nowrap;padding-left:.6rem}.runs.red{color:var(--red)}
+td input{width:100%;border:0;background:none;padding:.35rem 0;border-radius:2px}td:nth-child(2) input{text-align:right}
+td input:hover{box-shadow:0 1px 0 var(--hair)}td input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.stands input{font-weight:600}.worked{font-style:italic;font-weight:400!important;color:var(--soft)}
+.mv{width:8.6rem;text-align:right;white-space:nowrap;color:var(--soft)}
+.mv button{min-width:1.7rem;height:2rem}.mv button:not(:disabled):hover{color:var(--ink)}.mv [aria-pressed]{padding:0 .4rem;font-size:.875rem}.mv [aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:.28em}
+tfoot td{white-space:nowrap;border:0;border-top:1px solid var(--ink);font-weight:600}.sum{text-align:right}.foots .sum{text-decoration:underline double var(--gold);text-underline-offset:.22em;text-decoration-thickness:1px}
+.says{padding-left:.9rem;font:400 italic 1.05rem/1 var(--serif)}.fails .says{color:var(--red)}
+.lines>.lnk{margin-top:.6rem;padding:.4rem 0}
+#sheet{width:100%;border:1px solid var(--hair);background:var(--paper);border-radius:2px;padding:.6rem .7rem;line-height:1.5;resize:vertical;tab-size:14;margin-bottom:.6rem;font-variant-numeric:tabular-nums}
+#sheet::placeholder{color:var(--soft);opacity:.75}
+.paste .main{margin:.8rem 0}
+#read li{padding:.3rem 0;border-top:1px solid var(--faint)}
+.set{display:grid;align-content:start}
+.set fieldset,.pick{display:grid;grid-template-columns:8.6rem 1fr;align-items:center;gap:0 .8rem;min-height:2.35rem;border-bottom:1px solid var(--faint)}
+.set legend{float:left;padding:0;color:var(--soft)}.set fieldset>legend+span{grid-column:2}.set .pick>span{color:var(--soft)}
+.set fieldset{display:flex}.set fieldset legend{width:8.6rem;flex:none}
+.set fieldset label{display:inline-block;margin-right:1rem;cursor:pointer;padding:.3rem 0}
+.set input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.set fieldset label span{color:var(--soft);border-bottom:2px solid transparent;padding-bottom:.1rem}
+.set fieldset label:hover span{color:var(--ink)}
+.set input:checked+span{color:var(--ink)!important;border-bottom-color:var(--ink)!important}
+.set input:focus-visible+span{outline:2px solid var(--gold);outline-offset:4px}
+.set select{margin-left:-.25rem}.set select,.set input:not([type=radio]){border:0;background:var(--page);padding:.3rem 0;border-radius:2px;max-width:11rem}
+.set input:not([type=radio]){border-bottom:1px solid var(--hair);width:5rem}
+.bench.two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.about p{max-width:38rem;margin:0 0 .7rem}
+.foot{border-top:1px solid var(--faint);padding:1.2rem var(--side) 2rem;color:var(--soft);display:flex;flex-wrap:wrap;gap:.3rem 2rem;justify-content:space-between}
+.nojs{padding:1rem var(--edge)}
+
+/* ------------------------------------------------------------ the proof of the file just made */
+.proof{grid-area:1/2;display:flex;gap:.9rem;align-items:center;min-width:0;font-size:.8125rem;line-height:1.35}
+.proof[hidden]{display:none}
+.proof img{display:block;width:5rem;height:2.8125rem;border:1px solid var(--hair)}
+.proof p{max-width:17rem;min-width:0}.proof b,.proof span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}.proof span{color:var(--soft)}
+.proof button{padding:.35rem 0;white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* where the plate is narrower than its controls, they take two rows with one left edge, and the plate gives up the height */
+@media (min-width:900px) and (max-width:1290px),(min-width:900px) and (max-height:880px){
+  :root{--w:min(calc(100vw - 2*var(--edge)),max(860px,calc((100svh - 14.6rem)*16/9)),1920px)}
+  .rail{grid-template-columns:auto 1fr}.acts{grid-area:2/1/3/-1}.take{grid-area:3/1/4/-1;justify-content:flex-start}.proof{justify-self:end}}
+@media (max-width:1180px){.bench{grid-template-columns:1fr 1fr}.lines{grid-column:1/-1}}
+@media (max-width:899px){
+  .proof{padding:.4rem 0 .6rem}.proof p{flex:1}.samples{flex-wrap:wrap}.samples>.soft,.take>.soft{flex-basis:100%;grid-column:1/-1;margin-top:.5rem}
+  .top{flex-wrap:wrap;height:auto;padding-top:.3rem;gap:0 1rem}.mark{margin-right:auto}.tabs{order:3;width:100%;gap:1.3rem}
+  .long{display:none}.short{display:inline}
+  .tools{gap:1rem}.tabs button,.tools button{min-height:2.75rem}
+  :root{--w:min(100vw,680px)}.top,.bench,.foot{padding-inline:max(1rem,var(--side))}.stage{margin-top:0}.plate,.plate::after,#art{border-radius:0}
+  .rail{display:block;padding:.6rem 1rem 0}.acts,.take,.tell{gap:.1rem 1.1rem}.take{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;justify-items:start;gap:.1rem 1.6rem}.take select{grid-column:span 2}
+  .acts button,.take button,.tell button{min-height:2.75rem}
+  .bench,.bench.two{grid-template-columns:minmax(0,1fr)}
+  .set fieldset label,.pick,.set select{min-height:2.75rem;line-height:2rem}
+  #sheet,td input,.set input,.set select{font-size:1rem}
+  .mv{width:auto}.mv button{min-width:2.1rem;height:2.75rem}td{height:2.75rem}td:nth-child(2){width:5.6rem}.runs,th:nth-child(3),th:nth-child(4),.foots .says{display:none}
+  .lines tr{display:grid;grid-template-columns:minmax(0,1fr) 8rem}.lines td,.lines th{width:auto!important;border:0}.lines tr{border-bottom:1px solid var(--faint)}thead tr{border-color:var(--ink)!important}
+  .lines .fails .says{grid-column:1/-1;padding:0;height:2rem}
+  .mv{display:none;grid-column:1/-1;text-align:left}tr:focus-within .mv{display:block}
+}
+@media (pointer:coarse){.tools button,.tabs button,.acts button,.take button,.tell button{min-height:2.75rem}}
+@media print{@page{size:landscape;margin:10mm}
+  .top,.rail,.bench,.foot,.over,.skip,.proof{display:none!important}body{background:#fff}.stage{width:100%}.plate{background:none}.plate::after{display:none}}
+
+/* the free demo: the buy links stand where the paid page has its save buttons */
+.take a{padding:.35rem 0;text-decoration:none}
+@media (max-width:899px){.take{display:flex;gap:.1rem 1.1rem}.take a{display:inline-flex;align-items:center;min-height:2.75rem}}

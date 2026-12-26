@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observatory UI Kit: components for financial interfaces</title>
+<meta name="description" content="Single-file components for financial tables, bridges, grids and readouts. Adjust each one live, then copy it."><meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://observatory-studio.pages.dev/demos/ui-kit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Observatory Studio">
+<meta property="og:title" content="Observatory UI Kit: components for financial interfaces">
+<meta property="og:description" content="Single-file components for financial tables, bridges, grids and readouts. Adjust each one live, then copy it.">
+<meta property="og:url" content="https://observatory-studio.pages.dev/demos/ui-kit/">
+<meta property="og:image" content="https://observatory-studio.pages.dev/demos/ui-kit/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Observatory UI Kit. Financial components, set like print. A field of gold pixels on near-black.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0d10'/%3E%3Cpath d='M3 3h2v2H3zM7 3h2v2H7zM11 3h2v2h-2zM5 5h2v2H5zM9 5h2v2H9zM3 7h2v2H3zM7 7h2v2H7zM5 9h2v2H5zM7 11h2v2H7z' fill='%23d4a853'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>/* Observatory UI Kit tokens. Set color-scheme to dark or light on any ancestor and every value follows. */
+:root {
+  --obs-bg: light-dark(#f6f3ec, #0b0d10);
+  --obs-surface: light-dark(#fcfaf5, #11151b);
+  --obs-surface-subtle: light-dark(#efebe1, #161b23);
+  --obs-ink: light-dark(#17191c, #ece8df);
+  --obs-muted: light-dark(#55524b, #9aa3ad);
+  --obs-line: light-dark(rgba(23, 25, 28, 0.16), rgba(255, 255, 255, 0.13));
+  --obs-line-strong: light-dark(rgba(23, 25, 28, 0.5), rgba(255, 255, 255, 0.42));
+  --obs-accent: light-dark(#8a5a18, #d4a853);
+  --obs-accent-ink: light-dark(#fcfaf5, #0b0d10);
+  --obs-positive: light-dark(#1f5a38, #8fc9a6);
+  --obs-negative: light-dark(#8f2d1f, #e8a08f);
+  --obs-indigo: light-dark(#2b3566, #4a5590);
+  --obs-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --obs-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --obs-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--obs-bg);color:var(--obs-ink);font:400 17px/1.6 var(--obs-sans);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0}
+h1,h2,h3{font-family:var(--obs-serif);font-weight:400;margin:0;text-wrap:balance}
+h2{font-size:40px;line-height:1.1;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--obs-line-strong)}
+a:hover{text-decoration-color:var(--obs-accent)}
+:focus-visible{outline:2px solid var(--obs-accent);outline-offset:3px}
+.wrap{max-width:1376px;margin-inline:auto;padding-inline:48px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.muted{color:var(--obs-muted)}
+button,.btn{font:500 15px/1.2 var(--obs-sans);color:var(--obs-ink);background:none;border:1px solid var(--obs-line-strong);border-radius:2px;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;transition:border-color .12s,background-color .12s,color .12s}
+button:hover:not(:disabled),.btn:hover{border-color:var(--obs-ink)}
+button[data-done=true]{border-color:var(--obs-accent);color:var(--obs-accent)}
+.btn.main{background:var(--obs-accent);border-color:var(--obs-accent);color:var(--obs-accent-ink)}
+.btn.main:hover{background:color-mix(in srgb,var(--obs-accent) 88%,var(--obs-ink))}
+.btn[aria-disabled=true]{cursor:default;border-style:dashed;color:var(--obs-muted)}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--obs-bg);border-bottom:1px solid var(--obs-line)}
+.bar .wrap{display:flex;align-items:center;gap:32px;height:68px}
+.brand{font:400 21px/1 var(--obs-serif);text-decoration:none;margin-right:auto;white-space:nowrap}
+.bar nav{display:flex;gap:28px;font-size:15px}
+.bar nav a{text-decoration:none;color:var(--obs-muted);padding:10px 0}.bar nav a:hover{color:var(--obs-ink)}
+#theme{gap:10px;min-width:126px;justify-content:flex-start;padding:0 14px}
+#theme i{width:14px;height:14px;border:1px solid var(--obs-accent);border-radius:50%;background:linear-gradient(90deg,var(--obs-accent) 50%,transparent 50%)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);height:min(720px,calc(100svh - 68px));min-height:560px;border-bottom:1px solid var(--obs-line)}
+.hero .say{padding:48px 48px 48px max(48px,calc((100vw - 1376px)/2 + 48px));display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--obs-line)}
+h1{font-size:64px;line-height:1.02;letter-spacing:-.02em}
+.hero p{margin-top:24px;max-width:33em;color:var(--obs-muted)}
+.acts{display:flex;align-items:center;gap:24px;margin-top:36px;flex-wrap:wrap}
+.hero .show{position:relative;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#hero-field{height:100%}
+.sheet{position:relative;border-top:1px solid var(--obs-line);padding:28px max(48px,calc((100vw - 1376px)/2 + 48px)) 24px 48px;background:var(--obs-bg)}
+#hold{position:absolute;right:max(48px,calc((100vw - 1376px)/2 + 48px));top:20px;background:var(--obs-bg);border-color:var(--obs-line);font-size:13px;padding:0 14px}
+
+section{padding-block:96px}
+section+section{border-top:1px solid var(--obs-line)}
+.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 64px;align-items:end;margin-bottom:64px}
+.lead p{max-width:62ch;color:var(--obs-muted)}
+.index{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));overflow:hidden;list-style:none;margin:0;padding:0;border-block:1px solid var(--obs-ink)}
+.index li{min-width:0;border:solid var(--obs-line);border-width:1px 0 0 1px;margin:-1px 0 0 -1px}
+.index a{display:flex;gap:10px;padding:14px 16px;text-decoration:none;font:400 17px/1.3 var(--obs-serif);white-space:nowrap}
+.index li:nth-child(5n+1) a{padding-left:1px}
+.index a:hover{color:var(--obs-accent)}
+code{font:inherit}
+.no{font-variant-numeric:tabular-nums lining-nums;color:var(--obs-muted)}
+
+.plate{padding-top:80px}
+.plate header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding-bottom:16px}
+.plate h3{font-size:28px;line-height:1.2}
+.plate header .no{font:400 28px/1.2 var(--obs-serif)}
+.plate header p{grid-column:2;color:var(--obs-muted)}
+.tier{font-size:14px;color:var(--obs-muted);white-space:nowrap}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 336px;border:1px solid var(--obs-line)}
+.stage{padding:40px;display:grid;align-content:center;min-width:0;background:var(--obs-bg)}
+.stage[data-stage=obsidian]{color-scheme:dark}.stage[data-stage=parchment]{color-scheme:light}
+.bleed .stage{padding:0;align-content:stretch}.bleed .stage>*{height:100%!important;min-height:420px}
+.panel{border-left:1px solid var(--obs-line);background:var(--obs-surface);padding:8px 24px;display:flex;flex-direction:column}
+.controls{display:flex;flex-direction:column}
+.ctl{border:0;margin:0;padding:6px 0;min-width:0;border-bottom:1px solid var(--obs-line);font-size:14px;line-height:1.4}
+.ctl legend{padding:0;color:var(--obs-muted);float:left;line-height:32px;margin-right:16px}
+.swatch legend{width:100%;line-height:1.4;padding-top:4px}
+.ctl.range{display:grid;grid-template-columns:1fr auto;padding-bottom:2px}
+.ctl.range label{color:var(--obs-muted)}
+output{font-variant-numeric:tabular-nums lining-nums}
+input[type=range]{grid-column:1/-1;appearance:none;-webkit-appearance:none;width:100%;--h:26px;--mid:calc(var(--h)/2);height:var(--h);margin:0;background:linear-gradient(var(--obs-accent),var(--obs-accent)) 0 calc(var(--mid) - 1px)/calc(var(--at,0)*100%) 2px no-repeat,repeating-linear-gradient(90deg,var(--obs-line-strong) 0 1px,transparent 1px calc((100% - 1px)/10)) 0 calc(var(--mid) - 3px)/100% 7px no-repeat,linear-gradient(var(--obs-line-strong),var(--obs-line-strong)) 0 var(--mid)/100% 1px no-repeat;cursor:ew-resize;border-radius:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:22px;background:var(--obs-accent);border:3px solid var(--obs-surface);border-block-width:0;border-radius:0}
+input[type=range]::-moz-range-thumb{width:3px;height:22px;background:var(--obs-accent);border:3px solid var(--obs-surface);border-block-width:0;border-radius:0}
+input[type=range]:focus-visible{outline-offset:0}
+.opts{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:flex-end}.swatch .opts{clear:both;justify-content:flex-start}
+.opts label{position:relative;cursor:pointer;display:inline-flex;align-items:center;min-height:32px}
+.opts input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.opts span{color:var(--obs-muted);border-bottom:1px solid transparent;padding-bottom:2px;transition:color .12s,border-color .12s}
+.opts label:hover span{color:var(--obs-ink)}
+.opts input:checked+span{color:var(--obs-ink);border-color:var(--obs-accent)}
+.opts input:focus-visible+span{outline:2px solid var(--obs-accent);outline-offset:3px}
+[data-swatch]{gap:7px}[data-swatch]::before{content:"";width:12px;height:12px;background:var(--sw)}
+[data-swatch=gold]{--sw:light-dark(#8a5a18,#d4a853)}[data-swatch=verdigris]{--sw:light-dark(#2a6455,#7fb5a2)}[data-swatch=slate]{--sw:light-dark(#3d5270,#9db0c8)}[data-swatch=ink]{--sw:light-dark(#17191c,#ece8df)}
+.reset{border:0;padding:0;min-height:44px;align-self:flex-start;font-size:14px;color:var(--obs-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--obs-line-strong);margin-top:4px}
+.reset:disabled{color:var(--obs-muted);text-decoration:none;cursor:default}
+.take{border:1px solid var(--obs-line);border-top:0;display:grid;grid-template-columns:minmax(0,1fr) 336px}
+pre{margin:0;padding:20px 40px;overflow:auto;max-height:calc(20px + 11*1.65*13px);font:400 13px/1.65 var(--obs-mono);color:var(--obs-muted);tab-size:2}
+.ln{display:block;min-height:1.65em}
+.ln.hit{color:var(--obs-accent)}
+.do{border-left:1px solid var(--obs-line);background:var(--obs-surface);padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.do p{font-size:14px;line-height:1.5;color:var(--obs-muted)}
+
+.skill{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}
+.skill .txt p{margin-top:20px;color:var(--obs-muted);max-width:58ch}
+.skill .acts{margin-top:28px}
+.file{border-block:1px solid var(--obs-line);border-top-color:var(--obs-ink)}
+.file h3{font-size:21px;line-height:1.3;padding:16px 0 0}
+.file pre{padding:14px 0 18px;max-height:none;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--obs-ink)}
+.file+.file{border-top:0}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--obs-ink)}
+.t{padding:32px 32px 36px;display:flex;flex-direction:column}
+.t:first-child{padding-left:0}.t:last-child{padding-right:0}
+.t+.t{border-left:1px solid var(--obs-line)}
+.t h3{font-size:28px;line-height:1.2}
+.price{font:400 56px/1 var(--obs-serif);font-variant-numeric:lining-nums;margin:20px 0 8px}
+.t>.muted{font-size:14px}
+.t ul{list-style:none;padding:0;margin:24px 0 32px;font-size:15px;line-height:1.45}
+.t li{padding:10px 0;border-top:1px solid var(--obs-line)}
+.t .btn{margin-top:auto;width:100%}
+footer{border-top:1px solid var(--obs-line);padding-block:32px;font-size:14px;color:var(--obs-muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+@media (max-width:1080px){
+ h1{font-size:48px}
+ .bench,.take{grid-template-columns:minmax(0,1fr)}
+ .panel,.do{border-left:0;border-top:1px solid var(--obs-line)}
+ .controls{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+ .index{grid-template-columns:repeat(3,minmax(0,1fr))}.index li:nth-child(n) a{padding-left:16px}
+}
+@media (max-width:760px){
+ .wrap{padding-inline:20px}
+ .bar .wrap{gap:16px;height:60px}.bar nav{display:none}
+ h1{font-size:40px;line-height:1.05}h2{font-size:30px}
+ .hero{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
+ .hero .show{height:160px;order:-1;border-bottom:1px solid var(--obs-line)}.sheet{display:none}
+ .hero .say{padding:36px 20px 44px;border-right:0}
+ .hero p{margin-top:18px}.acts{margin-top:28px;gap:12px 24px}
+ #hold{right:20px;top:auto;bottom:16px}
+ section{padding-block:64px}
+ .lead,.skill{grid-template-columns:minmax(0,1fr);gap:20px}.lead{margin-bottom:36px}.skill{gap:40px}
+ .index{grid-template-columns:minmax(0,1fr)}.index li:nth-child(n) a{padding:12px 0 12px 1px}
+ .plate{padding-top:64px}
+ .plate header{grid-template-columns:auto 1fr}.tier{grid-column:2}
+ .bench,.take{margin-inline:-20px;border-inline:0}
+ .stage{padding:20px;position:sticky;top:60px;z-index:2;max-height:54svh;overflow:auto;align-content:safe center;border-bottom:1px solid var(--obs-line)}.bleed .stage>*{height:260px!important;min-height:0}.panel{border-top:0}
+ .controls input,.reset{scroll-margin-top:calc(72px + 54svh)}
+ .opts{gap:0 8px}.opts label{min-width:44px;justify-content:center}.swatch label{justify-content:flex-start}
+ .panel,.do{padding-inline:20px}pre{padding:18px 20px}
+ .file pre{padding-inline:0}
+ .controls{grid-template-columns:minmax(0,1fr)}
+ input[type=range]{--h:44px}.ctl legend{line-height:44px}.swatch legend{line-height:1.4}.opts label{min-height:44px}
+ .tiers{grid-template-columns:minmax(0,1fr)}.t,.t:first-child,.t:last-child{padding:28px 0}.t+.t{border-left:0;border-top:1px solid var(--obs-ink)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+</style></head><body>
+<div class="bar"><div class="wrap"><a class="brand" href="#top">Observatory UI Kit</a><nav aria-label="Page"><a href="#catalog">Components</a><a href="#skill">Free skill</a><a href="#license">Pricing</a><a href="https://observatory-studio.pages.dev/">Store</a></nav>
+<button id="theme" type="button" aria-label="Switch between obsidian and parchment"><i aria-hidden="true"></i><span>Obsidian</span></button></div></div>
+<main id="top">
+<div class="hero"><div class="say"><h1>Financial components, set like print.</h1>
+<p>Tables that foot, bridges that show their gaps, grids you can read. Adjust each one live, then copy it into Claude Code, Cursor or a plain HTML page.</p>
+<div class="acts"><a class="btn main" href="#catalog">Open the catalog</a><a href="#skill">Get the free Claude skill</a></div></div>
+<div class="show"><obs-dither-field id="hero-field" pattern="aperture" pixel="3" tones="3" focus-x="100" focus-y="4" scale="72" amount="50" speed="40"></obs-dither-field><div class="sheet"><obs-bridge
+  caption="What moved operating profit"
+  unit="$ thousands"
+  source="sample data"
+  density="compact"
+>
+  <script type="application/json">
+  {"start": 
+     {"label": "Last year", "value": 1295},
+   "steps": [
+     {"label": "Price", "value": 310}, 
+     {"label": "Volume", "value": 265}, 
+     {"label": "Product mix", "value": -120}, 
+     {"label": "Input costs", "value": -285}, 
+     {"label": "Overheads", "value": -72}],
+   "end": 
+     {"label": "This year", "value": 1393}}
+  </script>
+</obs-bridge></div><button id="hold" type="button">Pause motion</button></div></div>
+<section id="catalog"><div class="wrap"><div class="lead"><h2>Turn the controls. The code follows.</h2>
+<p>Each component is one JavaScript file with no dependencies and no build step. Set it up here and the markup below it updates as you go. All figures are sample data.</p></div>
+<ul class="index" style="--n:5"><li><a href="#obs-ledger"><span class="no">01</span>Ledger</a></li><li><a href="#obs-bridge"><span class="no">02</span>Bridge</a></li><li><a href="#obs-sensitivity"><span class="no">03</span>Sensitivity</a></li><li><a href="#obs-readout"><span class="no">04</span>Readout</a></li><li><a href="#obs-variance-table"><span class="no">05</span>Variance Table</a></li><li><a href="#obs-kpi-ticker"><span class="no">06</span>KPI Ticker</a></li><li><a href="#obs-command-palette"><span class="no">07</span>Command Palette</a></li><li><a href="#obs-precision-slider"><span class="no">08</span>Precision Slider</a></li><li><a href="#obs-dither-field"><span class="no">09</span>Dither Field</a></li></ul>
+<article class="plate" id="obs-ledger" aria-labelledby="obs-ledger-t">
+<header><span class="no">01</span><h3 id="obs-ledger-t">Ledger</h3><span class="tier">Free, with the skill</span><p>Actual against budget. Totals add themselves up, so they always foot.</p></header>
+<div class="bench"><div class="stage"></div><div class="panel" role="group" aria-label="Ledger controls"><div class="controls"></div><button class="reset" type="button" disabled>At defaults</button></div></div>
+<div class="take"><pre tabindex="0" role="region" aria-label="Ledger markup"><code></code></pre><div class="do">
+<button type="button" data-copy="code">Copy component code</button><button type="button" data-copy="prompt">Copy LLM prompt</button>
+<p>Your settings and the whole component file, in one paste.</p></div></div></article>
+<article class="plate" id="obs-bridge" aria-labelledby="obs-bridge-t">
+<header><span class="no">02</span><h3 id="obs-bridge-t">Bridge</h3><span class="tier">In Solo and Studio</span><p>Opening figure to closing figure. If the steps miss, the gap is drawn and named.</p></header>
+<div class="bench"><div class="stage"></div><div class="panel" role="group" aria-label="Bridge controls"><div class="controls"></div><button class="reset" type="button" disabled>At defaults</button></div></div>
+<div class="take"><pre tabindex="0" role="region" aria-label="Bridge markup"><code></code></pre><div class="do">
+<button type="button" data-copy="code">Copy your settings</button><button type="button" data-copy="prompt">Copy LLM prompt</button>
+<p>Copies the markup with your settings. The component file comes with Solo.</p></div></div></article>
+<article class="plate" id="obs-sensitivity" aria-labelledby="obs-sensitivity-t">
+<header><span class="no">03</span><h3 id="obs-sensitivity-t">Sensitivity</h3><span class="tier">In Solo and Studio</span><p>Two assumptions, one grid. Tint marks every outcome that clears your threshold.</p></header>
+<div class="bench"><div class="stage"></div><div class="panel" role="group" aria-label="Sensitivity controls"><div class="controls"></div><button class="reset" type="button" disabled>At defaults</button></div></div>
+<div class="take"><pre tabindex="0" role="region" aria-label="Sensitivity markup"><code></code></pre><div class="do">
+<button type="button" data-copy="code">Copy your settings</button><button type="button" data-copy="prompt">Copy LLM prompt</button>
+<p>Copies the markup with your settings. The component file comes with Solo.</p></div></div></article>
+<article class="plate" id="obs-readout" aria-labelledby="obs-readout-t">
+<header><span class="no">04</span><h3 id="obs-readout-t">Readout</h3><span class="tier">In Solo and Studio</span><p>A dot-matrix figure on a fixed board. Values change, the page does not move.</p></header>
+<div class="bench"><div class="stage"></div><div class="panel" role="group" aria-label="Readout controls"><div class="controls"></div><button class="reset" type="button" disabled>At defaults</button></div></div>
+<div class="take"><pre tabindex="0" role="region" aria-label="Readout markup"><code></code></pre><div class="do">
+<button type="button" data-copy="code">Copy your settings</button><button type="button" data-copy="prompt">Copy LLM prompt</button>
+<p>Copies the markup with your settings. The component file comes with Solo.</p></div></div></article>
+<article class="plate" id="obs-variance-table" aria-labelledby="obs-variance-table-t">
+<header><span class="no">05</span><h3 id="obs-variance-table-t">Variance Table</h3><span class="tier">In Solo and Studio</span><p>Sort by any column. A bar shows which lines moved most, and which way.</p></header>
+<div class="bench"><div class="stage"></div><div class="panel" role="group" aria-label="Variance Table controls"><div class="controls"></div><button class="reset" type="button" disabled>At defaults</button></div></div>
+<div class="take"><pre tabindex="0" role="region" aria-label="Variance Table markup"><code></code></pre><div class="do">
+<button type="button" data-copy="code">Copy your settings</button><button type="button" data-copy="prompt">Copy LLM prompt</button>
+<p>Copies the markup with your settings. The component file comes with Solo.</p></div></div></article>
+<article class="plate" id="obs-kpi-ticker" aria-labelledby="obs-kpi-ticker-t">
+<header><span class="no">06</span><h3 id="obs-kpi-ticker-t">KPI Ticker</h3><span class="tier">In Solo and Studio</span><p>Headline figures whose digits roll to each new value. It never scrolls by itself.</p></header>
+<div class="bench"><div class="stage"></div><div class="panel" role="group" aria-label="KPI Ticker controls"><div class="controls"></div><button class="reset" type="button" disabled>At defaults</button></div></div>
+<div class="take"><pre tabindex="0" role="region" aria-label="KPI Ticker markup"><code></code></pre><div class="do">
+<button type="button" data-copy="code">Copy your settings</button><button type="button" data-copy="prompt">Copy LLM prompt</button>
+<p>Copies the markup with your settings. The component file comes with Solo.</p></div></div></article>
+<article class="plate" id="obs-command-palette" aria-labelledby="obs-command-palette-t">
+<header><span class="no">07</span><h3 id="obs-command-palette-t">Command Palette</h3><span class="tier">In Solo and Studio</span><p>Cmd+K or Ctrl+K, type, press Return. Filters on every keystroke.</p></header>
+<div class="bench"><div class="stage"></div><div class="panel" role="group" aria-label="Command Palette controls"><div class="controls"></div><button class="reset" type="button" disabled>At defaults</button></div></div>
+<div class="take"><pre tabindex="0" role="region" aria-label="Command Palette markup"><code></code></pre><div class="do">
+<button type="button" data-copy="code">Copy your settings</button><button type="button" data-copy="prompt">Copy LLM prompt</button>
+<p>Copies the markup with your settings. The component file comes with Solo.</p></div></div></article>
+<article class="plate" id="obs-precision-slider" aria-labelledby="obs-precision-slider-t">
+<header><span class="no">08</span><h3 id="obs-precision-slider-t">Precision Slider</h3><span class="tier">In Solo and Studio</span><p>Drag it, step it, or type the figure. Presets hold the needle as you pass.</p></header>
+<div class="bench"><div class="stage"></div><div class="panel" role="group" aria-label="Precision Slider controls"><div class="controls"></div><button class="reset" type="button" disabled>At defaults</button></div></div>
+<div class="take"><pre tabindex="0" role="region" aria-label="Precision Slider markup"><code></code></pre><div class="do">
+<button type="button" data-copy="code">Copy your settings</button><button type="button" data-copy="prompt">Copy LLM prompt</button>
+<p>Copies the markup with your settings. The component file comes with Solo.</p></div></div></article>
+<article class="plate bleed" id="obs-dither-field" aria-labelledby="obs-dither-field-t">
+<header><span class="no">09</span><h3 id="obs-dither-field-t">Dither Field</h3><span class="tier">In Studio</span><p>A slow field of light, printed in ordered-dither pixels. Raw WebGL, no library.</p></header>
+<div class="bench"><div class="stage"></div><div class="panel" role="group" aria-label="Dither Field controls"><div class="controls"></div><button class="reset" type="button" disabled>At defaults</button></div></div>
+<div class="take"><pre tabindex="0" role="region" aria-label="Dither Field markup"><code></code></pre><div class="do">
+<button type="button" data-copy="code">Copy your settings</button><button type="button" data-copy="prompt">Copy LLM prompt</button>
+<p>Copies the markup with your settings. The component file comes with Studio.</p></div></div></article></div></section>
+<section id="skill"><div class="wrap skill"><div class="txt"><h2>Start with the free Claude skill</h2>
+<p>Editorial Ledger teaches Claude to set financial tables properly: figures that line up, totals that add up, units stated once, and every variance marked in words as well as colour.</p>
+<p>It includes the Ledger component above under the MIT license. Use it anywhere, including paid work.</p>
+<div class="acts"><a class="btn" href="https://github.com/alexrajcoomar/observatory-claude-skill">Get it on GitHub</a></div></div>
+<div><div class="file"><h3>Install in Claude Code</h3><pre id="install">mkdir -p ~/.claude/skills
+cp -R skills/editorial-ledger ~/.claude/skills/</pre></div>
+<div class="file"><h3>From the skill</h3><pre>Rules for figures
+
+- Use font-variant-numeric: tabular-nums lining-nums on every figure.
+- Right-align numbers and their column headings. Left-align row labels.
+- Give every figure in a column the same number of decimals. Fewer is better: thousands with no decimals beat dollars and cents.
+- State the unit once, in the header (&quot;$ thousands&quot;). Do not repeat it in cells.
+- Put negatives in parentheses: (1,240). Keep the digits aligned by reserving the width of the closing bracket on positive figures.
+- Mark a variance with a sign or bracket and a letter: F for favourable, U for unfavourable. Colour alone is not enough.</pre></div></div></div></section>
+<section id="license"><div class="wrap"><div class="lead"><h2>Pay once. Keep the files.</h2><p>No subscription and no account needed to use the components. Prices are in US dollars.</p></div>
+<div class="tiers"><div class="t"><h3>Free skill</h3><p class="price">$0</p><p class="muted">MIT license</p><ul><li>Editorial Ledger skill for Claude</li><li>Ledger component</li><li>Design tokens</li></ul><a class="btn" href="https://github.com/alexrajcoomar/observatory-claude-skill">Get it on GitHub</a></div>
+<div class="t"><h3>Solo</h3><p class="price">$29</p><p class="muted">One person, one payment</p><ul><li>Eight components: Ledger, Bridge, Sensitivity, Readout, Variance Table, KPI Ticker, Command Palette and Precision Slider</li><li>This catalog, copying full component code</li><li>A Claude skill for the whole kit, plus a prompt for each component</li><li>Use in your own and client projects</li></ul><a class="btn main" href="https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy">Buy Solo</a></div>
+<div class="t"><h3>Studio</h3><p class="price">$49</p><p class="muted">One company, one payment</p><ul><li>Everything in Solo</li><li>Dither Field, the WebGL shader component</li><li>Everyone in your company can use it</li><li>Hand over source to clients with the finished work</li></ul><a class="btn" href="https://buy.polar.sh/polar_cl_ZLHTiAEI6zRo3X5F1WQW1wwsdoNuvP4uqcEkM478rRL">Buy Studio</a></div></div></div></section>
+</main><footer><div class="wrap"><span>Observatory UI Kit, from <a href="https://observatory-studio.pages.dev/">Observatory Studio</a></span><span>All figures shown are sample data.</span></div></footer>
+<div id="live" class="sr" role="status"></div>
+<script>window.KIT={full:true,files:{},sources:{"obs-ledger":"/* Observatory UI Kit: Ledger. <obs-ledger> sets an actual-against-budget table the way an annual report does.\n   Values are signed (costs are negative), so a positive variance is always favourable.\n   Give a total row \"sum\": [labels] and it is added up here, so it cannot fail to foot. */\n(() => {\n// Shared base: tokens, number formatting, data loading. Inlined in every file so each one stands alone.\nconst TOKENS = `\n:host{display:block;box-sizing:border-box;container-type:inline-size;\n--bg:var(--obs-bg,light-dark(#f6f3ec,#0b0d10));--surface:var(--obs-surface,light-dark(#fcfaf5,#11151b));\n--ink:var(--obs-ink,light-dark(#17191c,#ece8df));--muted:var(--obs-muted,light-dark(#55524b,#9aa3ad));\n--line:var(--obs-line,light-dark(rgba(23,25,28,.16),rgba(255,255,255,.13)));\n--line-strong:var(--obs-line-strong,light-dark(rgba(23,25,28,.5),rgba(255,255,255,.42)));\n--accent:var(--obs-accent,light-dark(#8a5a18,#d4a853));--indigo:var(--obs-indigo,light-dark(#2b3566,#4a5590));\n--positive:var(--obs-positive,light-dark(#1f5a38,#8fc9a6));--negative:var(--obs-negative,light-dark(#8f2d1f,#e8a08f));\n--serif:var(--obs-serif,\"Iowan Old Style\",\"Palatino Linotype\",Palatino,Georgia,serif);\n--sans:var(--obs-sans,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif);\n--u:1;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);font-variant-numeric:tabular-nums lining-nums}\n:host([hidden]){display:none}\n:host([theme=obsidian]){color-scheme:dark}:host([theme=parchment]){color-scheme:light}\n:host([accent=gold]){--accent:light-dark(#8a5a18,#d4a853)}\n:host([accent=verdigris]){--accent:light-dark(#2a6455,#7fb5a2)}\n:host([accent=slate]){--accent:light-dark(#3d5270,#9db0c8)}\n:host([accent=ink]){--accent:light-dark(#17191c,#ece8df)}\n:host([density=compact]){--u:.6}:host([density=open]){--u:1.45}\n*{box-sizing:border-box}\n.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:calc(10px*var(--u));border-bottom:1px solid var(--ink)}\n.cap{font:400 21px/1.3 var(--serif);text-align:left;text-wrap:balance}.unit{color:var(--muted);font-size:13px;white-space:nowrap}\n.foot{color:var(--muted);font-size:13px;line-height:1.5;padding-top:calc(10px*var(--u));margin:0}\n.err{color:var(--negative);margin:0;padding:12px 0}\n@container (max-width:479px){.cap{font-size:19px}}\n`;\nconst esc = (s) => String(s ?? \"\").replace(/[&<>\"']/g, (c) => `&#${c.charCodeAt(0)};`);\nconst fmt = (n, d = 0, neg = \"parentheses\") => {\n  const s = Math.abs(n).toLocaleString(\"en-US\", { minimumFractionDigits: d, maximumFractionDigits: d });\n  if (!(Number(n.toFixed(d)) < 0)) return s;\n  return neg === \"minus\" ? \"\\u2212\" + s : `(${s})`;\n};\nclass ObsElement extends (globalThis.HTMLElement ?? class {}) {\n  connectedCallback() {\n    // A framework may set data or value before this file loads. Hand those over to the real properties.\n    for (const k of [\"data\", \"value\"]) if (Object.hasOwn(this, k) && k in Object.getPrototypeOf(this)) { const v = this[k]; delete this[k]; if (k === \"data\") this._data = v; else this[k] = v; }\n    if (!this.shadowRoot) this.attachShadow({ mode: \"open\" });\n    this._mo ??= new MutationObserver(() => this.update());\n    this._mo.observe(this, { childList: true, subtree: true, characterData: true });\n    this.update();\n  }\n  disconnectedCallback() { this._mo?.disconnect(); }\n  attributeChangedCallback() { if (this.isConnected && this.shadowRoot) this.update(); }\n  // Pass data as a property, or as a child <script type=\"application/json\">.\n  get data() {\n    if (this._data) return this._data;\n    const s = this.querySelector('script[type=\"application/json\"]');\n    return s ? JSON.parse(s.textContent) : null;\n  }\n  set data(v) { this._data = v; if (this.isConnected && this.shadowRoot) this.update(); }\n  str(name, fallback = \"\") { return this.getAttribute(name) ?? fallback; }\n  num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }\n  get places() { return Math.min(4, Math.max(0, Math.round(this.num(\"decimals\", 0)))); }\n  head() {\n    return `<div class=\"head\"><span class=\"cap\" id=\"cap\">${esc(this.str(\"caption\"))}</span><span class=\"unit\">${esc(this.str(\"unit\"))}</span></div>`;\n  }\n  foot(extra = \"\") {\n    const s = this.str(\"source\");\n    return extra || s ? `<p class=\"foot\">${extra}${extra && s ? \" \" : \"\"}${s ? \"Source: \" + esc(s) : \"\"}</p>` : \"\";\n  }\n  update() {\n    try { this.render(); } catch (e) {\n      this.shadowRoot.innerHTML = `<style>${TOKENS}</style><p class=\"err\" role=\"alert\">${esc(this.localName)}: ${esc(e.message)}</p>`;\n    }\n  }\n}\nconst define = (name, cls) => { if (globalThis.customElements && !customElements.get(name)) customElements.define(name, cls); };\nclass ObsLedger extends ObsElement {\n  static observedAttributes = [\"caption\", \"unit\", \"source\", \"variance\", \"negatives\", \"decimals\", \"marks\"];\n  render() {\n    const d = this.data;\n    if (!d?.rows || d.columns?.length !== 2) throw new Error('expects {\"columns\": [two names], \"rows\": [...]}');\n    const neg = this.str(\"negatives\", \"parentheses\"), dp = this.places;\n    const mode = this.str(\"variance\", \"both\"), marks = this.str(\"marks\", \"on\") !== \"off\";\n    const seen = new Map();\n    const rows = d.rows.map((r) => {\n      let v = r.values;\n      if (r.sum) v = [0, 1].map((i) => r.sum.reduce((t, l) => {\n        if (!seen.has(l)) throw new Error(`\"${r.label}\" sums \"${l}\", which is not a row above it`);\n        return t + seen.get(l)[i];\n      }, 0));\n      if (v?.length !== 2) throw new Error(`\"${r.label}\" needs two values or a sum`);\n      seen.set(r.label, v);\n      return { ...r, v, diff: r.better === \"lower\" ? v[1] - v[0] : v[0] - v[1] };\n    });\n    // A hidden closing bracket keeps digits aligned between (1,240) and 1,240.\n    const cell = (n, p = dp, suffix = \"\") => {\n      const s = fmt(n, p, neg);\n      return s.startsWith(\"(\") ? s.slice(0, -1) + suffix + \")\" : s + suffix + (neg === \"minus\" ? \"\" : '<i aria-hidden=\"true\">)</i>');\n    };\n    const varCells = (r) => {\n      if (mode === \"none\") return \"\";\n      const flat = Number(r.diff.toFixed(dp)) === 0;\n      const good = r.diff > 0;\n      const cls = flat ? \"\" : good ? \"f\" : \"u\";\n      const mark = !marks ? \"\" : flat ? '<b></b>' : `<b title=\"${good ? \"Favourable\" : \"Unfavourable\"}\">${good ? \"F\" : \"U\"}</b>`;\n      const pct = r.v[1] === 0 ? \"n/a\" : cell((r.diff / Math.abs(r.v[1])) * 100, 1, \"%\");\n      return `<td class=\"${cls} gap\">${cell(r.diff)}${mark}</td>` + (mode === \"both\" ? `<td class=\"${cls}\">${pct}</td>` : \"\");\n    };\n    this.shadowRoot.innerHTML = `<style>${TOKENS}\ntable{width:100%;border-collapse:collapse}\nth,td{padding:calc(9px*var(--u)) 0 calc(9px*var(--u)) 20px;border-bottom:1px solid var(--line);text-align:right;font-weight:400;white-space:nowrap}\nth:first-child{text-align:left;padding-left:0;white-space:normal}\nthead th{color:var(--muted);font-size:13px;vertical-align:bottom;border-color:var(--line-strong)}\nthead .h i,td i{visibility:hidden;font-style:normal}\ntbody tr:not(.total):hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}\n.total th,.total td{font-weight:600;border-top:1px solid var(--line-strong)}\n.grand th,.grand td{border-bottom:3px double var(--ink);border-top:1px solid var(--ink)}\n.grand td:nth-child(2){color:var(--accent)}\n.f{color:var(--positive)}.u{color:var(--negative)}\nb{display:inline-block;width:1.3em;font:600 11px/1 var(--sans);text-align:right}\n.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}\n@container (max-width:479px){table{font-size:13px}thead th{font-size:12px}th,td{padding-left:8px}b{width:1em}}\n</style>${this.head()}<table aria-labelledby=\"cap\"><thead><tr><th scope=\"col\"><span class=\"sr\">Line</span></th>\n${d.columns.map((c) => `<th scope=\"col\">${esc(c)}${neg === \"minus\" ? \"\" : \"<i>)</i>\"}</th>`).join(\"\").replaceAll(\"<i>\", '<i aria-hidden=\"true\" style=\"visibility:hidden\">')}\n${mode === \"none\" ? \"\" : `<th scope=\"col\">Variance${marks ? \"<b></b>\" : \"\"}</th>`}${mode === \"both\" ? '<th scope=\"col\">%</th>' : \"\"}</tr></thead>\n<tbody>${rows.map((r, i) => `<tr class=\"${r.sum || r.total ? \"total\" : \"\"}${i === rows.length - 1 && (r.sum || r.total) ? \" grand\" : \"\"}\"><th scope=\"row\">${esc(r.label)}</th><td>${cell(r.v[0])}</td><td>${cell(r.v[1])}</td>${varCells(r)}</tr>`).join(\"\")}</tbody></table>\n${this.foot(marks && mode !== \"none\" ? \"F favourable, U unfavourable.\" : \"\")}`;\n  }\n}\ndefine(\"obs-ledger\", ObsLedger);\n})();\n"}}</script>
+<script type="module">/* Observatory UI Kit: Ledger. <obs-ledger> sets an actual-against-budget table the way an annual report does.
+   Values are signed (costs are negative), so a positive variance is always favourable.
+   Give a total row "sum": [labels] and it is added up here, so it cannot fail to foot. */
+(() => {
+// Shared base: tokens, number formatting, data loading. Inlined in every file so each one stands alone.
+const TOKENS = `
+:host{display:block;box-sizing:border-box;container-type:inline-size;
+--bg:var(--obs-bg,light-dark(#f6f3ec,#0b0d10));--surface:var(--obs-surface,light-dark(#fcfaf5,#11151b));
+--ink:var(--obs-ink,light-dark(#17191c,#ece8df));--muted:var(--obs-muted,light-dark(#55524b,#9aa3ad));
+--line:var(--obs-line,light-dark(rgba(23,25,28,.16),rgba(255,255,255,.13)));
+--line-strong:var(--obs-line-strong,light-dark(rgba(23,25,28,.5),rgba(255,255,255,.42)));
+--accent:var(--obs-accent,light-dark(#8a5a18,#d4a853));--indigo:var(--obs-indigo,light-dark(#2b3566,#4a5590));
+--positive:var(--obs-positive,light-dark(#1f5a38,#8fc9a6));--negative:var(--obs-negative,light-dark(#8f2d1f,#e8a08f));
+--serif:var(--obs-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+--sans:var(--obs-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif);
+--u:1;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);font-variant-numeric:tabular-nums lining-nums}
+:host([hidden]){display:none}
+:host([theme=obsidian]){color-scheme:dark}:host([theme=parchment]){color-scheme:light}
+:host([accent=gold]){--accent:light-dark(#8a5a18,#d4a853)}
+:host([accent=verdigris]){--accent:light-dark(#2a6455,#7fb5a2)}
+:host([accent=slate]){--accent:light-dark(#3d5270,#9db0c8)}
+:host([accent=ink]){--accent:light-dark(#17191c,#ece8df)}
+:host([density=compact]){--u:.6}:host([density=open]){--u:1.45}
+*{box-sizing:border-box}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:calc(10px*var(--u));border-bottom:1px solid var(--ink)}
+.cap{font:400 21px/1.3 var(--serif);text-align:left;text-wrap:balance}.unit{color:var(--muted);font-size:13px;white-space:nowrap}
+.foot{color:var(--muted);font-size:13px;line-height:1.5;padding-top:calc(10px*var(--u));margin:0}
+.err{color:var(--negative);margin:0;padding:12px 0}
+@container (max-width:479px){.cap{font-size:19px}}
+`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const fmt = (n, d = 0, neg = "parentheses") => {
+  const s = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  if (!(Number(n.toFixed(d)) < 0)) return s;
+  return neg === "minus" ? "\u2212" + s : `(${s})`;
+};
+class ObsElement extends (globalThis.HTMLElement ?? class {}) {
+  connectedCallback() {
+    // A framework may set data or value before this file loads. Hand those over to the real properties.
+    for (const k of ["data", "value"]) if (Object.hasOwn(this, k) && k in Object.getPrototypeOf(this)) { const v = this[k]; delete this[k]; if (k === "data") this._data = v; else this[k] = v; }
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this._mo ??= new MutationObserver(() => this.update());
+    this._mo.observe(this, { childList: true, subtree: true, characterData: true });
+    this.update();
+  }
+  disconnectedCallback() { this._mo?.disconnect(); }
+  attributeChangedCallback() { if (this.isConnected && this.shadowRoot) this.update(); }
+  // Pass data as a property, or as a child <script type="application/json">.
+  get data() {
+    if (this._data) return this._data;
+    const s = this.querySelector('script[type="application/json"]');
+    return s ? JSON.parse(s.textContent) : null;
+  }
+  set data(v) { this._data = v; if (this.isConnected && this.shadowRoot) this.update(); }
+  str(name, fallback = "") { return this.getAttribute(name) ?? fallback; }
+  num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }
+  get places() { return Math.min(4, Math.max(0, Math.round(this.num("decimals", 0)))); }
+  head() {
+    return `<div class="head"><span class="cap" id="cap">${esc(this.str("caption"))}</span><span class="unit">${esc(this.str("unit"))}</span></div>`;
+  }
+  foot(extra = "") {
+    const s = this.str("source");
+    return extra || s ? `<p class="foot">${extra}${extra && s ? " " : ""}${s ? "Source: " + esc(s) : ""}</p>` : "";
+  }
+  update() {
+    try { this.render(); } catch (e) {
+      this.shadowRoot.innerHTML = `<style>${TOKENS}</style><p class="err" role="alert">${esc(this.localName)}: ${esc(e.message)}</p>`;
+    }
+  }
+}
+const define = (name, cls) => { if (globalThis.customElements && !customElements.get(name)) customElements.define(name, cls); };
+class ObsLedger extends ObsElement {
+  static observedAttributes = ["caption", "unit", "source", "variance", "negatives", "decimals", "marks"];
+  render() {
+    const d = this.data;
+    if (!d?.rows || d.columns?.length !== 2) throw new Error('expects {"columns": [two names], "rows": [...]}');
+    const neg = this.str("negatives", "parentheses"), dp = this.places;
+    const mode = this.str("variance", "both"), marks = this.str("marks", "on") !== "off";
+    const seen = new Map();
+    const rows = d.rows.map((r) => {
+      let v = r.values;
+      if (r.sum) v = [0, 1].map((i) => r.sum.reduce((t, l) => {
+        if (!seen.has(l)) throw new Error(`"${r.label}" sums "${l}", which is not a row above it`);
+        return t + seen.get(l)[i];
+      }, 0));
+      if (v?.length !== 2) throw new Error(`"${r.label}" needs two values or a sum`);
+      seen.set(r.label, v);
+      return { ...r, v, diff: r.better === "lower" ? v[1] - v[0] : v[0] - v[1] };
+    });
+    // A hidden closing bracket keeps digits aligned between (1,240) and 1,240.
+    const cell = (n, p = dp, suffix = "") => {
+      const s = fmt(n, p, neg);
+      return s.startsWith("(") ? s.slice(0, -1) + suffix + ")" : s + suffix + (neg === "minus" ? "" : '<i aria-hidden="true">)</i>');
+    };
+    const varCells = (r) => {
+      if (mode === "none") return "";
+      const flat = Number(r.diff.toFixed(dp)) === 0;
+      const good = r.diff > 0;
+      const cls = flat ? "" : good ? "f" : "u";
+      const mark = !marks ? "" : flat ? '<b></b>' : `<b title="${good ? "Favourable" : "Unfavourable"}">${good ? "F" : "U"}</b>`;
+      const pct = r.v[1] === 0 ? "n/a" : cell((r.diff / Math.abs(r.v[1])) * 100, 1, "%");
+      return `<td class="${cls} gap">${cell(r.diff)}${mark}</td>` + (mode === "both" ? `<td class="${cls}">${pct}</td>` : "");
+    };
+    this.shadowRoot.innerHTML = `<style>${TOKENS}
+table{width:100%;border-collapse:collapse}
+th,td{padding:calc(9px*var(--u)) 0 calc(9px*var(--u)) 20px;border-bottom:1px solid var(--line);text-align:right;font-weight:400;white-space:nowrap}
+th:first-child{text-align:left;padding-left:0;white-space:normal}
+thead th{color:var(--muted);font-size:13px;vertical-align:bottom;border-color:var(--line-strong)}
+thead .h i,td i{visibility:hidden;font-style:normal}
+tbody tr:not(.total):hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.total th,.total td{font-weight:600;border-top:1px solid var(--line-strong)}
+.grand th,.grand td{border-bottom:3px double var(--ink);border-top:1px solid var(--ink)}
+.grand td:nth-child(2){color:var(--accent)}
+.f{color:var(--positive)}.u{color:var(--negative)}
+b{display:inline-block;width:1.3em;font:600 11px/1 var(--sans);text-align:right}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:479px){table{font-size:13px}thead th{font-size:12px}th,td{padding-left:8px}b{width:1em}}
+</style>${this.head()}<table aria-labelledby="cap"><thead><tr><th scope="col"><span class="sr">Line</span></th>
+${d.columns.map((c) => `<th scope="col">${esc(c)}${neg === "minus" ? "" : "<i>)</i>"}</th>`).join("").replaceAll("<i>", '<i aria-hidden="true" style="visibility:hidden">')}
+${mode === "none" ? "" : `<th scope="col">Variance${marks ? "<b></b>" : ""}</th>`}${mode === "both" ? '<th scope="col">%</th>' : ""}</tr></thead>
+<tbody>${rows.map((r, i) => `<tr class="${r.sum || r.total ? "total" : ""}${i === rows.length - 1 && (r.sum || r.total) ? " grand" : ""}"><th scope="row">${esc(r.label)}</th><td>${cell(r.v[0])}</td><td>${cell(r.v[1])}</td>${varCells(r)}</tr>`).join("")}</tbody></table>
+${this.foot(marks && mode !== "none" ? "F favourable, U unfavourable." : "")}`;
+  }
+}
+define("obs-ledger", ObsLedger);
+})();
+</script>
+<script type="module">/*! Bridge, part of Observatory UI Kit. Copyright 2026. Using this file needs a Solo or Studio license. */
+(() => {
+const TOKENS = `
+:host{display:block;box-sizing:border-box;container-type:inline-size;
+--bg:var(--obs-bg,light-dark(#f6f3ec,#0b0d10));--surface:var(--obs-surface,light-dark(#fcfaf5,#11151b));
+--ink:var(--obs-ink,light-dark(#17191c,#ece8df));--muted:var(--obs-muted,light-dark(#55524b,#9aa3ad));
+--line:var(--obs-line,light-dark(rgba(23,25,28,.16),rgba(255,255,255,.13)));
+--line-strong:var(--obs-line-strong,light-dark(rgba(23,25,28,.5),rgba(255,255,255,.42)));
+--accent:var(--obs-accent,light-dark(#8a5a18,#d4a853));--indigo:var(--obs-indigo,light-dark(#2b3566,#4a5590));
+--positive:var(--obs-positive,light-dark(#1f5a38,#8fc9a6));--negative:var(--obs-negative,light-dark(#8f2d1f,#e8a08f));
+--serif:var(--obs-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+--sans:var(--obs-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif);
+--u:1;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);font-variant-numeric:tabular-nums lining-nums}
+:host([hidden]){display:none}
+:host([theme=obsidian]){color-scheme:dark}:host([theme=parchment]){color-scheme:light}
+:host([accent=gold]){--accent:light-dark(#8a5a18,#d4a853)}
+:host([accent=verdigris]){--accent:light-dark(#2a6455,#7fb5a2)}
+:host([accent=slate]){--accent:light-dark(#3d5270,#9db0c8)}
+:host([accent=ink]){--accent:light-dark(#17191c,#ece8df)}
+:host([density=compact]){--u:.6}:host([density=open]){--u:1.45}
+*{box-sizing:border-box}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:calc(10px*var(--u));border-bottom:1px solid var(--ink)}
+.cap{font:400 21px/1.3 var(--serif);text-align:left;text-wrap:balance}.unit{color:var(--muted);font-size:13px;white-space:nowrap}
+.foot{color:var(--muted);font-size:13px;line-height:1.5;padding-top:calc(10px*var(--u));margin:0}
+.err{color:var(--negative);margin:0;padding:12px 0}
+@container (max-width:479px){.cap{font-size:19px}}
+`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const fmt = (n, d = 0, neg = "parentheses") => {
+  const s = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  if (!(Number(n.toFixed(d)) < 0)) return s;
+  return neg === "minus" ? "\u2212" + s : `(${s})`;
+};
+class ObsElement extends (globalThis.HTMLElement ?? class {}) {
+  connectedCallback() {
+    for (const k of ["data", "value"]) if (Object.hasOwn(this, k) && k in Object.getPrototypeOf(this)) { const v = this[k]; delete this[k]; if (k === "data") this._data = v; else this[k] = v; }
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this._mo ??= new MutationObserver(() => this.update());
+    this._mo.observe(this, { childList: true, subtree: true, characterData: true });
+    this.update();
+  }
+  disconnectedCallback() { this._mo?.disconnect(); }
+  attributeChangedCallback() { if (this.isConnected && this.shadowRoot) this.update(); }
+  get data() {
+    if (this._data) return this._data;
+    const s = this.querySelector('script[type="application/json"]');
+    return s ? JSON.parse(s.textContent) : null;
+  }
+  set data(v) { this._data = v; if (this.isConnected && this.shadowRoot) this.update(); }
+  str(name, fallback = "") { return this.getAttribute(name) ?? fallback; }
+  num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }
+  get places() { return Math.min(4, Math.max(0, Math.round(this.num("decimals", 0)))); }
+  head() {
+    return `<div class="head"><span class="cap" id="cap">${esc(this.str("caption"))}</span><span class="unit">${esc(this.str("unit"))}</span></div>`;
+  }
+  foot(extra = "") {
+    const s = this.str("source");
+    return extra || s ? `<p class="foot">${extra}${extra && s ? " " : ""}${s ? "Source: " + esc(s) : ""}</p>` : "";
+  }
+  update() {
+    try { this.render(); } catch (e) {
+      this.shadowRoot.innerHTML = `<style>${TOKENS}</style><p class="err" role="alert">${esc(this.localName)}: ${esc(e.message)}</p>`;
+    }
+  }
+}
+const define = (name, cls) => { if (globalThis.customElements && !customElements.get(name)) customElements.define(name, cls); };
+class ObsBridge extends ObsElement {
+  static observedAttributes = ["caption", "unit", "source", "decimals", "negatives", "fill", "layout", "bar", "connectors", "density"];
+  connectedCallback() {
+    super.connectedCallback();
+    this._ro ??= new ResizeObserver(([e]) => {
+      const w = Math.round(e.contentRect.width);
+      if (w && w !== this._w) { this._w = w; this.update(); }
+    });
+    this._ro.observe(this);
+  }
+  disconnectedCallback() { super.disconnectedCallback(); this._ro?.disconnect(); }
+  render() {
+    const d = this.data;
+    if (!d?.start || !d?.steps) throw new Error('expects {"start": {...}, "steps": [...], "end": {...}}');
+    for (const x of [d.start, ...d.steps, ...(d.end?.value === undefined ? [] : [d.end])]) if (!Number.isFinite(x.value)) throw new Error(`"${x.label}" needs a number`);
+    const dp = this.places, neg = this.str("negatives", "parentheses");
+    const w = this._w || Math.round(this.getBoundingClientRect().width) || 720;
+    let at = d.start.value;
+    const bars = [{ label: d.start.label, a: 0, b: at, kind: "open", text: fmt(at, dp, neg) }];
+    const step = (label, v, kind, p = dp) => { bars.push({ label, a: at, b: at + v, kind, text: (v > 0 ? "+" : "") + fmt(v, p, neg) }); at += v; };
+    for (const s of d.steps) step(s.label, s.value, s.value < 0 ? "down" : "up");
+    const close = d.end?.value ?? at, gap = close - at;
+    const unexplained = Math.abs(gap) > 1e-9 * Math.max(1, Math.abs(close), Math.abs(at));
+    let gp = dp;
+    while (gp < 8 && Number(gap.toFixed(gp)) === 0) gp++;
+    if (unexplained) step("Unexplained", gap, "gap", gp);
+    bars.push({ label: d.end?.label ?? "Closing", a: 0, b: close, kind: "close", text: fmt(close, dp, neg) });
+    const lay = this.str("layout", "auto"), rows = lay === "rows" || (lay === "auto" && w < 560);
+    const u = { compact: 0.8, open: 1.2 }[this.str("density")] ?? 1;
+    const thick = Math.min(95, Math.max(20, this.num("bar", 62))) / 100;
+    const lo = Math.min(0, ...bars.flatMap((b) => [b.a, b.b])), hi = Math.max(0, ...bars.flatMap((b) => [b.a, b.b]));
+    const span = hi - lo || 1, links = this.str("connectors", "on") !== "off";
+    const n = bars.length, out = [];
+    const wrap = (label, px) => String(label).split(" ").reduce((l, t) => {
+      const cur = l.at(-1);
+      if (cur && (cur.length + 1 + t.length) * 7 > px) l.push(t); else l[l.length - 1] = cur ? cur + " " + t : t;
+      return l;
+    }, [""]);
+    let h;
+    if (rows) {
+      const left = Math.min(132, w * 0.32), right = 66, names = bars.map((b) => wrap(b.label, left - 6));
+      const band = Math.max(44 * u, Math.max(...names.map((l) => l.length)) * 17 + 10);
+      const x = (v) => left + ((v - lo) / span) * (w - left - right);
+      h = Math.round(n * band + 16);
+      bars.forEach((b, i) => {
+        const y = 8 + i * band, bh = 44 * u * thick * 0.8, by = y + (band - bh) / 2;
+        const x0 = Math.min(x(b.a), x(b.b)), x1 = Math.max(x(b.a), x(b.b));
+        out.push(`<text class="l" y="${y + band / 2 - (names[i].length - 1) * 8.5}">${names[i].map((t, j) => `<tspan x="0" dy="${j ? 17 : ".35em"}">${esc(t)}</tspan>`).join("")}</text>`,
+          `<rect class="${b.kind}" x="${x0}" y="${by}" width="${Math.max(1, x1 - x0)}" height="${bh}"/>`,
+          `<text class="v ${b.kind}" x="${w}" text-anchor="end" y="${y + band / 2}" dy=".35em">${b.text}</text>`);
+        if (links && i < n - 1) out.push(`<path class="k" d="M${x(b.b)} ${by + bh}V${by + band}"/>`);
+      });
+      out.push(`<path class="z" d="M${x(0)} 4V${h - 4}"/>`);
+    } else {
+      const band = w / n, bw = band * thick, names = bars.map((b) => wrap(b.label, band - 10));
+      const more = Math.max(0, Math.max(...names.map((l) => l.length)) - 2) * 17, top = 30, bottom = 50 + more;
+      h = Math.round(330 * u) + more;
+      const y = (v) => top + ((hi - v) / span) * (h - top - bottom);
+      bars.forEach((b, i) => {
+        const cx = band * (i + 0.5), y0 = Math.min(y(b.a), y(b.b)), y1 = Math.max(y(b.a), y(b.b));
+        out.push(`<rect class="${b.kind}" x="${cx - bw / 2}" y="${y0}" width="${bw}" height="${Math.max(1, y1 - y0)}"/>`,
+          `<text class="v ${b.kind}" x="${cx}" y="${y0 - 9}" text-anchor="middle">${b.text}</text>`,
+          `<text class="l" text-anchor="middle" y="${h - bottom + 22}">${names[i].map((t, j) => `<tspan x="${cx}" dy="${j ? 17 : 0}">${esc(t)}</tspan>`).join("")}</text>`);
+        if (links && i < n - 1) out.push(`<path class="k" d="M${cx + bw / 2} ${y(b.b)}H${cx + band - bw / 2}"/>`);
+      });
+      out.push(`<path class="z" d="M0 ${y(0)}H${w}"/>`);
+    }
+    const hatch = this.str("fill", "engraved") !== "solid";
+    const pat = (id, color, turn) => `<pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(${turn})"><rect width="1.6" height="5" style="fill:var(${color})"/></pattern>`;
+    const spoken = bars.map((b) => `${b.label} ${b.text}`).join(", ");
+    this.shadowRoot.innerHTML = `<style>${TOKENS}
+svg{display:block;width:100%;margin-top:calc(14px*var(--u));overflow:visible}
+text{font:400 13px var(--sans);fill:var(--ink)}.l{fill:var(--muted)}
+.v.open,.v.close{font-weight:600;font-size:15px}.v.close{fill:var(--accent)}
+.v.up{fill:var(--positive)}.v.down,.v.gap{fill:var(--negative)}
+rect.open{fill:var(--muted)}rect.close{fill:var(--accent)}
+rect.up{fill:${hatch ? "url(#up)" : "var(--positive)"};stroke:var(--positive)}
+rect.down{fill:${hatch ? "url(#down)" : "var(--negative)"};stroke:var(--negative)}
+rect.gap{fill:none;stroke:var(--negative);stroke-dasharray:4 3}
+.k{stroke:var(--line-strong);fill:none}.z{stroke:var(--ink);fill:none;shape-rendering:crispEdges}
+</style>${this.head()}<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="${esc(`${this.str("caption", "Bridge")}. ${spoken}.`)}">
+<defs>${pat("up", "--positive", 45)}${pat("down", "--negative", -45)}</defs>${out.join("")}</svg>
+${this.foot(unexplained ? `The steps miss the closing figure by ${fmt(Math.abs(gap), gp)}.` : "The steps add up to the closing figure.")}`;
+  }
+}
+define("obs-bridge", ObsBridge);
+})();
+</script>
+<script type="module">/*! Sensitivity, part of Observatory UI Kit. Copyright 2026. Using this file needs a Solo or Studio license. */
+(() => {
+const TOKENS = `
+:host{display:block;box-sizing:border-box;container-type:inline-size;
+--bg:var(--obs-bg,light-dark(#f6f3ec,#0b0d10));--surface:var(--obs-surface,light-dark(#fcfaf5,#11151b));
+--ink:var(--obs-ink,light-dark(#17191c,#ece8df));--muted:var(--obs-muted,light-dark(#55524b,#9aa3ad));
+--line:var(--obs-line,light-dark(rgba(23,25,28,.16),rgba(255,255,255,.13)));
+--line-strong:var(--obs-line-strong,light-dark(rgba(23,25,28,.5),rgba(255,255,255,.42)));
+--accent:var(--obs-accent,light-dark(#8a5a18,#d4a853));--indigo:var(--obs-indigo,light-dark(#2b3566,#4a5590));
+--positive:var(--obs-positive,light-dark(#1f5a38,#8fc9a6));--negative:var(--obs-negative,light-dark(#8f2d1f,#e8a08f));
+--serif:var(--obs-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+--sans:var(--obs-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif);
+--u:1;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);font-variant-numeric:tabular-nums lining-nums}
+:host([hidden]){display:none}
+:host([theme=obsidian]){color-scheme:dark}:host([theme=parchment]){color-scheme:light}
+:host([accent=gold]){--accent:light-dark(#8a5a18,#d4a853)}
+:host([accent=verdigris]){--accent:light-dark(#2a6455,#7fb5a2)}
+:host([accent=slate]){--accent:light-dark(#3d5270,#9db0c8)}
+:host([accent=ink]){--accent:light-dark(#17191c,#ece8df)}
+:host([density=compact]){--u:.6}:host([density=open]){--u:1.45}
+*{box-sizing:border-box}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:calc(10px*var(--u));border-bottom:1px solid var(--ink)}
+.cap{font:400 21px/1.3 var(--serif);text-align:left;text-wrap:balance}.unit{color:var(--muted);font-size:13px;white-space:nowrap}
+.foot{color:var(--muted);font-size:13px;line-height:1.5;padding-top:calc(10px*var(--u));margin:0}
+.err{color:var(--negative);margin:0;padding:12px 0}
+@container (max-width:479px){.cap{font-size:19px}}
+`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const fmt = (n, d = 0, neg = "parentheses") => {
+  const s = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  if (!(Number(n.toFixed(d)) < 0)) return s;
+  return neg === "minus" ? "\u2212" + s : `(${s})`;
+};
+class ObsElement extends (globalThis.HTMLElement ?? class {}) {
+  connectedCallback() {
+    for (const k of ["data", "value"]) if (Object.hasOwn(this, k) && k in Object.getPrototypeOf(this)) { const v = this[k]; delete this[k]; if (k === "data") this._data = v; else this[k] = v; }
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this._mo ??= new MutationObserver(() => this.update());
+    this._mo.observe(this, { childList: true, subtree: true, characterData: true });
+    this.update();
+  }
+  disconnectedCallback() { this._mo?.disconnect(); }
+  attributeChangedCallback() { if (this.isConnected && this.shadowRoot) this.update(); }
+  get data() {
+    if (this._data) return this._data;
+    const s = this.querySelector('script[type="application/json"]');
+    return s ? JSON.parse(s.textContent) : null;
+  }
+  set data(v) { this._data = v; if (this.isConnected && this.shadowRoot) this.update(); }
+  str(name, fallback = "") { return this.getAttribute(name) ?? fallback; }
+  num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }
+  get places() { return Math.min(4, Math.max(0, Math.round(this.num("decimals", 0)))); }
+  head() {
+    return `<div class="head"><span class="cap" id="cap">${esc(this.str("caption"))}</span><span class="unit">${esc(this.str("unit"))}</span></div>`;
+  }
+  foot(extra = "") {
+    const s = this.str("source");
+    return extra || s ? `<p class="foot">${extra}${extra && s ? " " : ""}${s ? "Source: " + esc(s) : ""}</p>` : "";
+  }
+  update() {
+    try { this.render(); } catch (e) {
+      this.shadowRoot.innerHTML = `<style>${TOKENS}</style><p class="err" role="alert">${esc(this.localName)}: ${esc(e.message)}</p>`;
+    }
+  }
+}
+const define = (name, cls) => { if (globalThis.customElements && !customElements.get(name)) customElements.define(name, cls); };
+class ObsSensitivity extends ObsElement {
+  static observedAttributes = ["caption", "unit", "source", "decimals", "threshold", "tint", "crosshair"];
+  render() {
+    const d = this.data;
+    if (!d?.rows || !d?.cols || d.values?.length !== d.rows.length || d.values.some((r) => r.length !== d.cols.length))
+      throw new Error('expects "rows", "cols" and a "values" grid of the same shape');
+    const dp = this.places, all = d.values.flat(), max = Math.max(...all);
+    const cut = this.num("threshold", Math.min(...all)), depth = Math.min(40, Math.max(0, this.num("tint", 32)));
+    const [br, bc] = d.base ?? [-1, -1];
+    const shade = (v) => (v < cut ? 0 : max === cut ? depth : 7 + ((v - cut) / (max - cut)) * Math.max(0, depth - 7));
+    this.shadowRoot.innerHTML = `<style>${TOKENS}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:calc(12px*var(--u))}
+th,td{padding:calc(11px*var(--u)) 12px;text-align:right;font-weight:400;border-bottom:1px solid var(--line);white-space:nowrap}
+.axis{color:var(--muted);font-size:13px;text-align:left;border:0;padding:0 0 4px 12px}
+.axis:first-child{padding-left:0}
+thead tr:last-child th{border-bottom-color:var(--line-strong)}
+tbody th,thead tr:last-child th:first-child{text-align:left;padding-left:0}
+td{outline-offset:-1px;transition:background-color .12s}
+td.low{color:var(--muted)}td.base{outline:2px solid var(--accent);outline-offset:-2px;font-weight:600}
+td:focus{outline:2px solid var(--ink);outline-offset:-2px}
+th.on{color:var(--accent);font-weight:600}
+@container (max-width:479px){table{font-size:13px}th,td{padding-left:4px;padding-right:6px}.axis{font-size:12px;white-space:normal;vertical-align:bottom}}
+@media (prefers-reduced-motion:reduce){td{transition:none}}
+</style>${this.head()}<table aria-labelledby="cap"><thead><tr><th class="axis" scope="col">${esc(d.rowLabel)}</th><th class="axis" colspan="${d.cols.length}" scope="colgroup">${esc(d.colLabel)}</th></tr>
+<tr><td style="border-bottom-color:var(--line-strong)"></td>${d.cols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>
+<tbody>${d.rows.map((r, i) => `<tr><th scope="row">${esc(r)}</th>${d.values[i].map((v, j) => {
+      const base = i === br && j === bc, s = shade(v);
+      return `<td data-c="${j}" tabindex="${i === Math.max(br, 0) && j === Math.max(bc, 0) ? 0 : -1}" class="${v < cut ? "low" : ""}${base ? " base" : ""}"${s ? ` style="background-color:color-mix(in srgb,var(--accent) ${s.toFixed(1)}%,var(--bg))"` : ""}>${fmt(v, dp)}</td>`;
+    }).join("")}</tr>`).join("")}</tbody></table>
+${this.foot(`${br >= 0 ? "Ruled cell: base case. " : ""}${depth && this.hasAttribute("threshold") ? `Tinted: ${fmt(cut, dp)} or more.` : ""}`.trim())}`;
+    const cross = this.str("crosshair", "on") !== "off";
+    const t = this.shadowRoot.querySelector("table"), body = t.tBodies[0], heads = [...t.tHead.rows[1].cells];
+    const trace = (c) => {
+      t.querySelectorAll("th.on").forEach((e) => e.classList.remove("on"));
+      if (!cross || !c?.dataset.c) return;
+      c.parentElement.cells[0].classList.add("on"); heads[+c.dataset.c + 1].classList.add("on");
+    };
+    body.addEventListener("pointerover", (e) => trace(e.target.closest("td")));
+    body.addEventListener("pointerleave", () => trace(this.shadowRoot.activeElement));
+    body.addEventListener("focusin", (e) => trace(e.target));
+    body.addEventListener("focusout", () => trace(null));
+    body.addEventListener("keydown", (e) => {
+      const c = e.target.closest("td"), mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+      if (!c || !mv) return;
+      e.preventDefault();
+      const next = body.rows[c.parentElement.sectionRowIndex + mv[0]]?.cells[c.cellIndex + mv[1]];
+      if (next?.dataset.c) { c.tabIndex = -1; next.tabIndex = 0; next.focus(); }
+    });
+  }
+}
+define("obs-sensitivity", ObsSensitivity);
+})();
+</script>
+<script type="module">/*! Readout, part of Observatory UI Kit. Copyright 2026. Using this file needs a Solo or Studio license. */
+(() => {
+const TOKENS = `
+:host{display:block;box-sizing:border-box;container-type:inline-size;
+--bg:var(--obs-bg,light-dark(#f6f3ec,#0b0d10));--surface:var(--obs-surface,light-dark(#fcfaf5,#11151b));
+--ink:var(--obs-ink,light-dark(#17191c,#ece8df));--muted:var(--obs-muted,light-dark(#55524b,#9aa3ad));
+--line:var(--obs-line,light-dark(rgba(23,25,28,.16),rgba(255,255,255,.13)));
+--line-strong:var(--obs-line-strong,light-dark(rgba(23,25,28,.5),rgba(255,255,255,.42)));
+--accent:var(--obs-accent,light-dark(#8a5a18,#d4a853));--indigo:var(--obs-indigo,light-dark(#2b3566,#4a5590));
+--positive:var(--obs-positive,light-dark(#1f5a38,#8fc9a6));--negative:var(--obs-negative,light-dark(#8f2d1f,#e8a08f));
+--serif:var(--obs-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+--sans:var(--obs-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif);
+--u:1;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);font-variant-numeric:tabular-nums lining-nums}
+:host([hidden]){display:none}
+:host([theme=obsidian]){color-scheme:dark}:host([theme=parchment]){color-scheme:light}
+:host([accent=gold]){--accent:light-dark(#8a5a18,#d4a853)}
+:host([accent=verdigris]){--accent:light-dark(#2a6455,#7fb5a2)}
+:host([accent=slate]){--accent:light-dark(#3d5270,#9db0c8)}
+:host([accent=ink]){--accent:light-dark(#17191c,#ece8df)}
+:host([density=compact]){--u:.6}:host([density=open]){--u:1.45}
+*{box-sizing:border-box}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:calc(10px*var(--u));border-bottom:1px solid var(--ink)}
+.cap{font:400 21px/1.3 var(--serif);text-align:left;text-wrap:balance}.unit{color:var(--muted);font-size:13px;white-space:nowrap}
+.foot{color:var(--muted);font-size:13px;line-height:1.5;padding-top:calc(10px*var(--u));margin:0}
+.err{color:var(--negative);margin:0;padding:12px 0}
+@container (max-width:479px){.cap{font-size:19px}}
+`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const fmt = (n, d = 0, neg = "parentheses") => {
+  const s = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  if (!(Number(n.toFixed(d)) < 0)) return s;
+  return neg === "minus" ? "\u2212" + s : `(${s})`;
+};
+class ObsElement extends (globalThis.HTMLElement ?? class {}) {
+  connectedCallback() {
+    for (const k of ["data", "value"]) if (Object.hasOwn(this, k) && k in Object.getPrototypeOf(this)) { const v = this[k]; delete this[k]; if (k === "data") this._data = v; else this[k] = v; }
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this._mo ??= new MutationObserver(() => this.update());
+    this._mo.observe(this, { childList: true, subtree: true, characterData: true });
+    this.update();
+  }
+  disconnectedCallback() { this._mo?.disconnect(); }
+  attributeChangedCallback() { if (this.isConnected && this.shadowRoot) this.update(); }
+  get data() {
+    if (this._data) return this._data;
+    const s = this.querySelector('script[type="application/json"]');
+    return s ? JSON.parse(s.textContent) : null;
+  }
+  set data(v) { this._data = v; if (this.isConnected && this.shadowRoot) this.update(); }
+  str(name, fallback = "") { return this.getAttribute(name) ?? fallback; }
+  num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }
+  get places() { return Math.min(4, Math.max(0, Math.round(this.num("decimals", 0)))); }
+  head() {
+    return `<div class="head"><span class="cap" id="cap">${esc(this.str("caption"))}</span><span class="unit">${esc(this.str("unit"))}</span></div>`;
+  }
+  foot(extra = "") {
+    const s = this.str("source");
+    return extra || s ? `<p class="foot">${extra}${extra && s ? " " : ""}${s ? "Source: " + esc(s) : ""}</p>` : "";
+  }
+  update() {
+    try { this.render(); } catch (e) {
+      this.shadowRoot.innerHTML = `<style>${TOKENS}</style><p class="err" role="alert">${esc(this.localName)}: ${esc(e.message)}</p>`;
+    }
+  }
+}
+const define = (name, cls) => { if (globalThis.customElements && !customElements.get(name)) customElements.define(name, cls); };
+const GLYPHS = {
+  0: "01110 10001 10011 10101 11001 10001 01110", 1: "00100 01100 00100 00100 00100 00100 01110",
+  2: "01110 10001 00001 00010 00100 01000 11111", 3: "11111 00010 00100 00010 00001 10001 01110",
+  4: "00010 00110 01010 10010 11111 00010 00010", 5: "11111 10000 11110 00001 00001 10001 01110",
+  6: "00110 01000 10000 11110 10001 10001 01110", 7: "11111 00001 00010 00100 01000 01000 01000",
+  8: "01110 10001 10001 01110 10001 10001 01110", 9: "01110 10001 10001 01111 00001 00010 01100",
+  ",": "00 00 00 00 00 01 10", ".": "0 0 0 0 0 0 1", "(": "001 010 100 100 100 010 001", ")": "100 010 001 001 001 010 100",
+  "%": "11001 11001 00010 00100 01000 10011 10011", $: "00100 01111 10100 01110 00101 11110 00100",
+  "\u2212": "000 000 000 111 000 000 000", "+": "00000 00100 00100 11111 00100 00100 00000", " ": "00 00 00 00 00 00 00",
+};
+const BITS = Object.fromEntries(Object.entries(GLYPHS).map(([k, v]) => [k, v.split(" ")]));
+class ObsReadout extends ObsElement {
+  static observedAttributes = ["value", "label", "note", "prefix", "suffix", "decimals", "negatives", "digits", "shape", "dot", "unlit"];
+  render() {
+    const v = this.num("value", 0), dp = this.places, neg = this.str("negatives", "parentheses");
+    const wrap = (n) => {
+      const s = fmt(n, dp, neg), pre = this.str("prefix"), suf = this.str("suffix");
+      return s.startsWith("(") ? `(${pre}${s.slice(1, -1)}${suf})` : s.startsWith("\u2212") ? `\u2212${pre}${s.slice(1)}${suf}` : pre + s + suf;
+    };
+    const text = wrap(v), width = (s) => [...s].reduce((t, c) => t + (BITS[c]?.[0].length ?? 0) + 1, -1);
+    const digits = Math.min(12, Math.max(1, Math.round(this.num("digits", 5))));
+    const cols = Math.max(width(wrap(-(10 ** digits - 1))), width(text)) + 2, R = 9;
+    const lit = new Set();
+    let x = cols - 1 - width(text);
+    for (const c of text) {
+      const g = BITS[c];
+      if (!g) continue;
+      g.forEach((row, r) => [...row].forEach((bit, i) => { if (bit === "1") lit.add((r + 1) * cols + x + i); }));
+      x += g[0].length + 1;
+    }
+    const dot = Math.min(100, Math.max(40, this.num("dot", 78))) / 10, unlit = Math.min(30, Math.max(0, this.num("unlit", 10))) / 100;
+    const key = [cols, dot, unlit, this.str("shape")].join();
+    if (this._key !== key || !this.shadowRoot.querySelector("svg")) {
+      this._key = key;
+      const r = this.str("shape", "square") === "round" ? dot / 2 : 0, off = (10 - dot) / 2;
+      let dots = "";
+      for (let i = 0; i < cols * R; i++) {
+        const c = i % cols;
+        dots += `<rect x="${c * 10 + off}" y="${Math.floor(i / cols) * 10 + off}" width="${dot}" height="${dot}" rx="${r}" style="transition-delay:${(cols - c) * 4}ms"/>`;
+      }
+      this.shadowRoot.innerHTML = `<style>${TOKENS}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid var(--ink);padding:calc(10px*var(--u)) 0}
+.label{font:400 21px/1.3 var(--serif)}.note{color:var(--muted);font-size:13px;text-align:right}
+svg{display:block;width:100%;height:auto;padding:calc(14px*var(--u)) 0;border-block:1px solid var(--line);box-sizing:content-box}
+rect{fill:var(--ink);opacity:${unlit};transition:opacity .22s,fill .22s}rect.on{fill:var(--accent);opacity:1}
+@media (prefers-reduced-motion:reduce){rect{transition:none}}
+</style><div class="top"><span class="label"></span><span class="note"></span></div><svg viewBox="0 0 ${cols * 10} ${R * 10}" role="img">${dots}</svg>`;
+    }
+    const $ = (q) => this.shadowRoot.querySelector(q);
+    $(".label").textContent = this.str("label"); $(".note").textContent = this.str("note");
+    $("svg").setAttribute("aria-label", `${this.str("label")} ${text}`.trim());
+    this.shadowRoot.querySelectorAll("rect").forEach((e, i) => e.classList.toggle("on", lit.has(i)));
+  }
+}
+define("obs-readout", ObsReadout);
+})();
+</script>
+<script type="module">/*! Variance Table, part of Observatory UI Kit. Copyright 2026. Using this file needs a Solo or Studio license. */
+(() => {
+const TOKENS = `
+:host{display:block;box-sizing:border-box;container-type:inline-size;
+--bg:var(--obs-bg,light-dark(#f6f3ec,#0b0d10));--surface:var(--obs-surface,light-dark(#fcfaf5,#11151b));
+--ink:var(--obs-ink,light-dark(#17191c,#ece8df));--muted:var(--obs-muted,light-dark(#55524b,#9aa3ad));
+--line:var(--obs-line,light-dark(rgba(23,25,28,.16),rgba(255,255,255,.13)));
+--line-strong:var(--obs-line-strong,light-dark(rgba(23,25,28,.5),rgba(255,255,255,.42)));
+--accent:var(--obs-accent,light-dark(#8a5a18,#d4a853));--indigo:var(--obs-indigo,light-dark(#2b3566,#4a5590));
+--positive:var(--obs-positive,light-dark(#1f5a38,#8fc9a6));--negative:var(--obs-negative,light-dark(#8f2d1f,#e8a08f));
+--serif:var(--obs-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+--sans:var(--obs-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif);
+--u:1;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);font-variant-numeric:tabular-nums lining-nums}
+:host([hidden]){display:none}
+:host([theme=obsidian]){color-scheme:dark}:host([theme=parchment]){color-scheme:light}
+:host([accent=gold]){--accent:light-dark(#8a5a18,#d4a853)}
+:host([accent=verdigris]){--accent:light-dark(#2a6455,#7fb5a2)}
+:host([accent=slate]){--accent:light-dark(#3d5270,#9db0c8)}
+:host([accent=ink]){--accent:light-dark(#17191c,#ece8df)}
+:host([density=compact]){--u:.6}:host([density=open]){--u:1.45}
+*{box-sizing:border-box}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:calc(10px*var(--u));border-bottom:1px solid var(--ink)}
+.cap{font:400 21px/1.3 var(--serif);text-align:left;text-wrap:balance}.unit{color:var(--muted);font-size:13px;white-space:nowrap}
+.foot{color:var(--muted);font-size:13px;line-height:1.5;padding-top:calc(10px*var(--u));margin:0}
+.err{color:var(--negative);margin:0;padding:12px 0}
+@container (max-width:479px){.cap{font-size:19px}}
+`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const fmt = (n, d = 0, neg = "parentheses") => {
+  const s = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  if (!(Number(n.toFixed(d)) < 0)) return s;
+  return neg === "minus" ? "\u2212" + s : `(${s})`;
+};
+class ObsElement extends (globalThis.HTMLElement ?? class {}) {
+  connectedCallback() {
+    for (const k of ["data", "value"]) if (Object.hasOwn(this, k) && k in Object.getPrototypeOf(this)) { const v = this[k]; delete this[k]; if (k === "data") this._data = v; else this[k] = v; }
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this._mo ??= new MutationObserver(() => this.update());
+    this._mo.observe(this, { childList: true, subtree: true, characterData: true });
+    this.update();
+  }
+  disconnectedCallback() { this._mo?.disconnect(); }
+  attributeChangedCallback() { if (this.isConnected && this.shadowRoot) this.update(); }
+  get data() {
+    if (this._data) return this._data;
+    const s = this.querySelector('script[type="application/json"]');
+    return s ? JSON.parse(s.textContent) : null;
+  }
+  set data(v) { this._data = v; if (this.isConnected && this.shadowRoot) this.update(); }
+  str(name, fallback = "") { return this.getAttribute(name) ?? fallback; }
+  num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }
+  get places() { return Math.min(4, Math.max(0, Math.round(this.num("decimals", 0)))); }
+  head() {
+    return `<div class="head"><span class="cap" id="cap">${esc(this.str("caption"))}</span><span class="unit">${esc(this.str("unit"))}</span></div>`;
+  }
+  foot(extra = "") {
+    const s = this.str("source");
+    return extra || s ? `<p class="foot">${extra}${extra && s ? " " : ""}${s ? "Source: " + esc(s) : ""}</p>` : "";
+  }
+  update() {
+    try { this.render(); } catch (e) {
+      this.shadowRoot.innerHTML = `<style>${TOKENS}</style><p class="err" role="alert">${esc(this.localName)}: ${esc(e.message)}</p>`;
+    }
+  }
+}
+const define = (name, cls) => { if (globalThis.customElements && !customElements.get(name)) customElements.define(name, cls); };
+class ObsVarianceTable extends ObsElement {
+  static observedAttributes = ["caption", "unit", "source", "decimals", "negatives", "bars", "sort", "better", "total"];
+  render() {
+    const d = this.data;
+    if (!d?.rows || d.columns?.length !== 2) throw new Error('expects {"columns": [two names], "rows": [{"label", "values": [a, b]}]}');
+    const dp = this.places, neg = this.str("negatives", "parentheses"), bars = this.str("bars", "amount");
+    const work = (label, [a, b], diff) => ({ label, first: a, second: b, variance: diff, percent: b ? (diff / Math.abs(b)) * 100 : null });
+    const rows = d.rows.map((r) => {
+      if (r.values?.length !== 2 || !r.values.every(Number.isFinite)) throw new Error(`"${r.label}" needs two numbers`);
+      const [a, b] = r.values;
+      return work(String(r.label), r.values, (r.better ?? this.str("better")) === "lower" ? b - a : a - b);
+    });
+    const total = work("Total", [0, 1].map((i) => d.rows.reduce((t, r) => t + r.values[i], 0)), rows.reduce((t, r) => t + r.variance, 0));
+    const [key, dir] = this.str("sort").split(" "), sign = dir === "asc" ? 1 : -1;
+    if (key && key in total) rows.sort((x, y) => {
+      if (key === "label") return sign * x.label.localeCompare(y.label);
+      if (x[key] === null || y[key] === null) return (x[key] === null) - (y[key] === null);
+      return sign * (x[key] - y[key]);
+    });
+    const by = bars === "percent" ? "percent" : "variance", max = Math.max(...rows.map((r) => Math.abs(r[by] ?? 0)), 0) || 1;
+    const cell = (n, p, suffix = "") => {
+      if (n === null) return "n/a";
+      const s = fmt(n, p, neg);
+      return s.startsWith("(") ? s.slice(0, -1) + suffix + ")" : s + suffix + (neg === "minus" ? "" : '<i class="pad" aria-hidden="true">)</i>');
+    };
+    const tone = (n, p) => (n === null || Number(n.toFixed(p)) === 0 ? "" : n > 0 ? "f" : "u");
+    const line = (r, isTotal) => `<tr${isTotal ? ' class="total"' : ""}><th scope="row">${esc(r.label)}</th><td>${cell(r.first, dp)}</td><td>${cell(r.second, dp)}</td>
+<td class="${tone(r.variance, dp)}">${cell(r.variance, dp)}</td><td class="${tone(r.percent, 1)}">${cell(r.percent, 1, "%")}</td>${bars === "off" ? "" : `<td class="bar" aria-hidden="true">${isTotal ? "" : `<i class="${r[by] < 0 ? "u" : "f"}" style="width:${((Math.abs(r[by] ?? 0) / max) * 50).toFixed(2)}%"></i>`}</td>`}</tr>`;
+    const heads = [["label", d.rowLabel ?? "Line"], ["first", d.columns[0]], ["second", d.columns[1]], ["variance", "Variance"], ["percent", "%"]];
+    const root = this.shadowRoot, tops = new Map([...root.querySelectorAll("tbody tr")].map((t) => [t.cells[0].textContent, t.getBoundingClientRect().top]));
+    const focused = root.activeElement?.dataset.key, wasSorted = this._sort;
+    this._sort = this.str("sort");
+    root.innerHTML = `<style>${TOKENS}
+table{width:100%;border-collapse:collapse}
+th,td{padding:calc(9px*var(--u)) 0 calc(9px*var(--u)) 18px;border-bottom:1px solid var(--line);text-align:right;font-weight:400;white-space:nowrap}
+th:first-child{text-align:left;padding-left:0;white-space:normal}
+thead th{padding-block:0;border-color:var(--line-strong)}
+button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;transition:color .12s}
+button:hover{color:var(--ink)}button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+[aria-sort] button{color:var(--accent)}
+th:not(:first-child) button{flex-direction:row-reverse}
+svg{width:7px;height:9px;fill:none;stroke:currentColor;stroke-width:1.4;opacity:0}[aria-sort] svg{opacity:1}[aria-sort=ascending] svg{transform:scaleY(-1)}button:hover svg{opacity:1}
+.pad{visibility:hidden;font-style:normal}.f{color:var(--positive)}.u{color:var(--negative)}
+.total th,.total td{font-weight:600;border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+.bar{width:26%;position:relative;padding:0}
+td.bar::before{content:"";position:absolute;inset-block:0;left:calc(50% + 9px);border-left:1px solid var(--line-strong)}
+.total .bar::before{content:none}
+.bar i{position:absolute;top:50%;height:10px;margin-top:-5px;max-width:calc(50% - 9px)}
+.bar .f{left:calc(50% + 10px);background:var(--positive)}
+.bar .u{right:calc(50% - 9px);background:repeating-linear-gradient(135deg,var(--negative) 0 1.6px,transparent 1.6px 4px);border:1px solid var(--negative)}
+@container (max-width:479px){table,button{font-size:13px}th,td{padding-left:8px}tbody tr{position:relative}th.bar,.total .bar{display:none}
+td.bar{position:absolute;left:0;bottom:-1px;width:100%;height:5px;border:0}td.bar::before{left:50%}.bar i{top:0;height:5px;margin:0}.bar .f{left:50%}.bar .u{right:50%}
+tbody tr:not(.total)>*{padding-bottom:calc(9px*var(--u) + 5px)}}
+</style>${this.head()}<table aria-labelledby="cap"><thead><tr>${heads.map(([k, t]) => `<th scope="col"${k === key ? ` aria-sort="${dir === "asc" ? "ascending" : "descending"}"` : ""}><button type="button" data-key="${k}">${esc(t)}<svg viewBox="0 0 7 9" aria-hidden="true"><path d="M3.5 0v8M.5 5l3 3 3-3"/></svg></button></th>`).join("")}${bars === "off" ? "" : '<th class="bar" aria-hidden="true"></th>'}</tr></thead>
+<tbody>${rows.map((r) => line(r)).join("")}</tbody>${this.str("total", "on") === "off" ? "" : `<tfoot>${line(total, true)}</tfoot>`}</table>
+${this.foot(bars === "off" ? "" : `Bars to the right are favourable${bars === "percent" ? ", drawn by %" : ""}.`)}`;
+    root.querySelector("thead").addEventListener("click", (e) => {
+      const k = e.target.closest("button")?.dataset.key;
+      if (!k) return;
+      const first = k === "label" ? "asc" : "desc", next = k === key ? (dir === "asc" ? "desc" : "asc") : first;
+      this.setAttribute("sort", `${k} ${next}`);
+      this.dispatchEvent(new CustomEvent("obs-sort", { bubbles: true, composed: true, detail: { key: k, direction: next } }));
+    });
+    if (focused) root.querySelector(`[data-key="${focused}"]`)?.focus();
+    if (wasSorted === undefined || wasSorted === this._sort || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const t of root.querySelectorAll("tbody tr")) {
+      const from = tops.get(t.cells[0].textContent), dy = from === undefined ? 0 : from - t.getBoundingClientRect().top;
+      if (dy) t.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.22,1,.36,1)" });
+    }
+  }
+}
+define("obs-variance-table", ObsVarianceTable);
+})();
+</script>
+<script type="module">/*! KPI Ticker, part of Observatory UI Kit. Copyright 2026. Using this file needs a Solo or Studio license. */
+(() => {
+const TOKENS = `
+:host{display:block;box-sizing:border-box;container-type:inline-size;
+--bg:var(--obs-bg,light-dark(#f6f3ec,#0b0d10));--surface:var(--obs-surface,light-dark(#fcfaf5,#11151b));
+--ink:var(--obs-ink,light-dark(#17191c,#ece8df));--muted:var(--obs-muted,light-dark(#55524b,#9aa3ad));
+--line:var(--obs-line,light-dark(rgba(23,25,28,.16),rgba(255,255,255,.13)));
+--line-strong:var(--obs-line-strong,light-dark(rgba(23,25,28,.5),rgba(255,255,255,.42)));
+--accent:var(--obs-accent,light-dark(#8a5a18,#d4a853));--indigo:var(--obs-indigo,light-dark(#2b3566,#4a5590));
+--positive:var(--obs-positive,light-dark(#1f5a38,#8fc9a6));--negative:var(--obs-negative,light-dark(#8f2d1f,#e8a08f));
+--serif:var(--obs-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+--sans:var(--obs-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif);
+--u:1;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);font-variant-numeric:tabular-nums lining-nums}
+:host([hidden]){display:none}
+:host([theme=obsidian]){color-scheme:dark}:host([theme=parchment]){color-scheme:light}
+:host([accent=gold]){--accent:light-dark(#8a5a18,#d4a853)}
+:host([accent=verdigris]){--accent:light-dark(#2a6455,#7fb5a2)}
+:host([accent=slate]){--accent:light-dark(#3d5270,#9db0c8)}
+:host([accent=ink]){--accent:light-dark(#17191c,#ece8df)}
+:host([density=compact]){--u:.6}:host([density=open]){--u:1.45}
+*{box-sizing:border-box}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:calc(10px*var(--u));border-bottom:1px solid var(--ink)}
+.cap{font:400 21px/1.3 var(--serif);text-align:left;text-wrap:balance}.unit{color:var(--muted);font-size:13px;white-space:nowrap}
+.foot{color:var(--muted);font-size:13px;line-height:1.5;padding-top:calc(10px*var(--u));margin:0}
+.err{color:var(--negative);margin:0;padding:12px 0}
+@container (max-width:479px){.cap{font-size:19px}}
+`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const fmt = (n, d = 0, neg = "parentheses") => {
+  const s = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  if (!(Number(n.toFixed(d)) < 0)) return s;
+  return neg === "minus" ? "\u2212" + s : `(${s})`;
+};
+class ObsElement extends (globalThis.HTMLElement ?? class {}) {
+  connectedCallback() {
+    for (const k of ["data", "value"]) if (Object.hasOwn(this, k) && k in Object.getPrototypeOf(this)) { const v = this[k]; delete this[k]; if (k === "data") this._data = v; else this[k] = v; }
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this._mo ??= new MutationObserver(() => this.update());
+    this._mo.observe(this, { childList: true, subtree: true, characterData: true });
+    this.update();
+  }
+  disconnectedCallback() { this._mo?.disconnect(); }
+  attributeChangedCallback() { if (this.isConnected && this.shadowRoot) this.update(); }
+  get data() {
+    if (this._data) return this._data;
+    const s = this.querySelector('script[type="application/json"]');
+    return s ? JSON.parse(s.textContent) : null;
+  }
+  set data(v) { this._data = v; if (this.isConnected && this.shadowRoot) this.update(); }
+  str(name, fallback = "") { return this.getAttribute(name) ?? fallback; }
+  num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }
+  get places() { return Math.min(4, Math.max(0, Math.round(this.num("decimals", 0)))); }
+  head() {
+    return `<div class="head"><span class="cap" id="cap">${esc(this.str("caption"))}</span><span class="unit">${esc(this.str("unit"))}</span></div>`;
+  }
+  foot(extra = "") {
+    const s = this.str("source");
+    return extra || s ? `<p class="foot">${extra}${extra && s ? " " : ""}${s ? "Source: " + esc(s) : ""}</p>` : "";
+  }
+  update() {
+    try { this.render(); } catch (e) {
+      this.shadowRoot.innerHTML = `<style>${TOKENS}</style><p class="err" role="alert">${esc(this.localName)}: ${esc(e.message)}</p>`;
+    }
+  }
+}
+const define = (name, cls) => { if (globalThis.customElements && !customElements.get(name)) customElements.define(name, cls); };
+class ObsKpiTicker extends ObsElement {
+  static observedAttributes = ["caption", "unit", "source", "delta", "layout", "motion", "negatives"];
+  setValue(label, value) {
+    const d = structuredClone(this.data), item = d.items.find((x) => x.label === label);
+    if (!item) throw new Error(`no figure called "${label}"`);
+    item.value = value; this.data = d;
+  }
+  render() {
+    const d = this.data;
+    if (!d?.items?.length) throw new Error('expects {"items": [{"label", "value", "previous"}]}');
+    for (const x of d.items) if (!Number.isFinite(x.value)) throw new Error(`"${x.label}" needs a number`);
+    const root = this.shadowRoot, neg = this.str("negatives", "parentheses");
+    const key = JSON.stringify([d.items.map((x) => [x.label, x.note]), ["caption", "unit", "source"].map((a) => this.str(a))]);
+    if (key !== this._key || !root.querySelector("dl")) {
+      this._key = key;
+      root.innerHTML = `<style>${TOKENS}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;border-bottom:1px solid var(--line-strong)}
+dl>div{padding:calc(18px*var(--u)) 20px;min-width:0;border-left:1px solid var(--line)}dl>div:first-child{padding-left:0;border-left:0}
+dt{color:var(--muted);font-size:14px;line-height:1.4}dd{margin:0}
+.num{display:flex;font-size:clamp(24px,4.4cqi,38px);line-height:1.25;letter-spacing:-.01em;margin-top:calc(6px*var(--u));white-space:pre}
+.d{display:block;height:1.25em;width:1ch;overflow:hidden}
+.d b{display:block;font-weight:400;transform:translateY(calc(var(--n)*-1.25em));transition:transform .48s cubic-bezier(.22,1,.36,1)}
+:host([motion=off]) .d b{transition:none}
+.d b i{display:block;font-style:normal;height:1.25em}
+.by{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:calc(8px*var(--u));font-size:13px;color:var(--muted)}
+.badge{border:1px solid currentColor;border-radius:2px;padding:1px 6px;font-weight:500;white-space:nowrap}.badge:empty{display:none}
+.f{color:var(--positive)}.u{color:var(--negative)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:host([layout=list]) dl{grid-auto-flow:row;grid-template-columns:1fr;border:0}
+:host([layout=list]) dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(112px,auto);gap:0 20px;align-items:center;border-left:0;border-bottom:1px solid var(--line);padding:calc(8px*var(--u)) 0}
+:host([layout=list]) .num{font-size:24px;margin:0}:host([layout=list]) .by{margin:0;justify-content:flex-end}:host([layout=list]) .note{display:none}
+@container (max-width:639px){:host(:not([layout=list])) dl{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+:host(:not([layout=list])) dl>div:nth-child(odd){padding-left:0;border-left:0}:host(:not([layout=list])) dl>div:nth-child(n+3){border-top:1px solid var(--line)}
+:host(:not([layout=list])) dl>div{padding-inline:16px 8px}.num{font-size:28px}:host([layout=list]) dl>div{grid-template-columns:minmax(0,1fr) auto minmax(72px,auto);gap:0 12px}}
+@media (prefers-reduced-motion:reduce){.d b{transition:none}}
+</style>${this.str("caption") ? this.head() : ""}<dl>${d.items.map((x) => `<div><dt>${esc(x.label)}</dt><dd><span class="sr say"></span><span class="num" aria-hidden="true"></span></dd><dd class="by"><span class="badge"></span>${x.note ? `<span class="note">${esc(x.note)}</span>` : ""}</dd></div>`).join("")}</dl>${this.foot()}`;
+    }
+    const mode = this.str("delta", "percent");
+    [...root.querySelector("dl").children].forEach((box, i) => {
+      const x = d.items[i], p = Math.min(4, Math.max(0, x.decimals ?? 0)), s = fmt(x.value, p, neg), pre = x.prefix ?? "", suf = x.suffix ?? "";
+      const text = s.startsWith("(") ? `(${pre}${s.slice(1, -1)}${suf})` : s.startsWith("\u2212") ? `\u2212${pre}${s.slice(1)}${suf}` : pre + s + suf;
+      this.roll(box.querySelector(".num"), text);
+      box.querySelector(".say").textContent = text;
+      const badge = box.querySelector(".badge"), move = Number.isFinite(x.previous) ? x.value - x.previous : null;
+      let change = "", flat = true;
+      if (move !== null && mode !== "off") {
+        const points = suf === "%", asPct = mode === "percent" && !points && x.previous !== 0;
+        const n = asPct ? (move / Math.abs(x.previous)) * 100 : move, dp = asPct ? 1 : p;
+        flat = Number(n.toFixed(dp)) === 0;
+        change = (flat ? "" : n > 0 ? "+" : "\u2212") + (asPct || points ? "" : pre) + fmt(Math.abs(n), dp) + (asPct ? "%" : points ? " pts" : suf);
+        if (flat) change = "No change";
+      }
+      const good = x.better === "lower" ? move < 0 : move > 0;
+      badge.textContent = change; badge.className = "badge" + (flat ? "" : good ? " f" : " u");
+      badge.title = flat ? "" : good ? "Favourable" : "Unfavourable";
+    });
+  }
+  roll(el, text) {
+    const old = el._text;
+    if (old === text) return;
+    el._text = text;
+    const shape = text.replace(/\d/g, "0");
+    if (el._shape !== shape) {
+      const was = (old ?? text).replace(/\D/g, ""), now = text.replace(/\D/g, "").length;
+      let k = 0;
+      el._shape = shape;
+      el.innerHTML = [...text].map((c) => {
+        if (!/\d/.test(c)) return `<span>${esc(c)}</span>`;
+        const n = was[was.length - now + k++] ?? 0;
+        return `<span class="d"><b style="--n:${n};transition-delay:${(now - k) * 25}ms">${[..."0123456789"].map((x) => `<i>${x}</i>`).join("")}</b></span>`;
+      }).join("");
+      el.offsetWidth; // settle on the old digits before rolling to the new ones
+    }
+    const digits = text.replace(/\D/g, "");
+    el.querySelectorAll(".d b").forEach((b, i) => b.style.setProperty("--n", digits[i]));
+  }
+}
+define("obs-kpi-ticker", ObsKpiTicker);
+})();
+</script>
+<script type="module">/*! Command Palette, part of Observatory UI Kit. Copyright 2026. Using this file needs a Solo or Studio license. */
+(() => {
+const TOKENS = `
+:host{display:block;box-sizing:border-box;container-type:inline-size;
+--bg:var(--obs-bg,light-dark(#f6f3ec,#0b0d10));--surface:var(--obs-surface,light-dark(#fcfaf5,#11151b));
+--ink:var(--obs-ink,light-dark(#17191c,#ece8df));--muted:var(--obs-muted,light-dark(#55524b,#9aa3ad));
+--line:var(--obs-line,light-dark(rgba(23,25,28,.16),rgba(255,255,255,.13)));
+--line-strong:var(--obs-line-strong,light-dark(rgba(23,25,28,.5),rgba(255,255,255,.42)));
+--accent:var(--obs-accent,light-dark(#8a5a18,#d4a853));--indigo:var(--obs-indigo,light-dark(#2b3566,#4a5590));
+--positive:var(--obs-positive,light-dark(#1f5a38,#8fc9a6));--negative:var(--obs-negative,light-dark(#8f2d1f,#e8a08f));
+--serif:var(--obs-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+--sans:var(--obs-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif);
+--u:1;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);font-variant-numeric:tabular-nums lining-nums}
+:host([hidden]){display:none}
+:host([theme=obsidian]){color-scheme:dark}:host([theme=parchment]){color-scheme:light}
+:host([accent=gold]){--accent:light-dark(#8a5a18,#d4a853)}
+:host([accent=verdigris]){--accent:light-dark(#2a6455,#7fb5a2)}
+:host([accent=slate]){--accent:light-dark(#3d5270,#9db0c8)}
+:host([accent=ink]){--accent:light-dark(#17191c,#ece8df)}
+:host([density=compact]){--u:.6}:host([density=open]){--u:1.45}
+*{box-sizing:border-box}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:calc(10px*var(--u));border-bottom:1px solid var(--ink)}
+.cap{font:400 21px/1.3 var(--serif);text-align:left;text-wrap:balance}.unit{color:var(--muted);font-size:13px;white-space:nowrap}
+.foot{color:var(--muted);font-size:13px;line-height:1.5;padding-top:calc(10px*var(--u));margin:0}
+.err{color:var(--negative);margin:0;padding:12px 0}
+@container (max-width:479px){.cap{font-size:19px}}
+`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const fmt = (n, d = 0, neg = "parentheses") => {
+  const s = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  if (!(Number(n.toFixed(d)) < 0)) return s;
+  return neg === "minus" ? "\u2212" + s : `(${s})`;
+};
+class ObsElement extends (globalThis.HTMLElement ?? class {}) {
+  connectedCallback() {
+    for (const k of ["data", "value"]) if (Object.hasOwn(this, k) && k in Object.getPrototypeOf(this)) { const v = this[k]; delete this[k]; if (k === "data") this._data = v; else this[k] = v; }
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this._mo ??= new MutationObserver(() => this.update());
+    this._mo.observe(this, { childList: true, subtree: true, characterData: true });
+    this.update();
+  }
+  disconnectedCallback() { this._mo?.disconnect(); }
+  attributeChangedCallback() { if (this.isConnected && this.shadowRoot) this.update(); }
+  get data() {
+    if (this._data) return this._data;
+    const s = this.querySelector('script[type="application/json"]');
+    return s ? JSON.parse(s.textContent) : null;
+  }
+  set data(v) { this._data = v; if (this.isConnected && this.shadowRoot) this.update(); }
+  str(name, fallback = "") { return this.getAttribute(name) ?? fallback; }
+  num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }
+  get places() { return Math.min(4, Math.max(0, Math.round(this.num("decimals", 0)))); }
+  head() {
+    return `<div class="head"><span class="cap" id="cap">${esc(this.str("caption"))}</span><span class="unit">${esc(this.str("unit"))}</span></div>`;
+  }
+  foot(extra = "") {
+    const s = this.str("source");
+    return extra || s ? `<p class="foot">${extra}${extra && s ? " " : ""}${s ? "Source: " + esc(s) : ""}</p>` : "";
+  }
+  update() {
+    try { this.render(); } catch (e) {
+      this.shadowRoot.innerHTML = `<style>${TOKENS}</style><p class="err" role="alert">${esc(this.localName)}: ${esc(e.message)}</p>`;
+    }
+  }
+}
+const define = (name, cls) => { if (globalThis.customElements && !customElements.get(name)) customElements.define(name, cls); };
+class ObsCommandPalette extends ObsElement {
+  static observedAttributes = ["label", "placeholder", "display", "match", "hints", "hotkey"];
+  connectedCallback() {
+    super.connectedCallback();
+    this._hot = (e) => {
+      const k = this.str("hotkey", "k").toLowerCase();
+      if (k === "off" || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== k || e.defaultPrevented) return;
+      e.preventDefault();
+      this.isOpen ? this.close() : this.show();
+    };
+    document.addEventListener("keydown", this._hot);
+  }
+  disconnectedCallback() { super.disconnectedCallback(); document.removeEventListener("keydown", this._hot); }
+  get inline() { return this.str("display") === "inline"; }
+  get isOpen() { return Boolean(this.shadowRoot?.querySelector("dialog")?.open); }
+  show() {
+    const dlg = this.shadowRoot.querySelector("dialog"), input = this.shadowRoot.querySelector("input");
+    if (dlg && !dlg.open) { input.value = ""; this.filter(); dlg.showModal(); }
+    input.focus();
+  }
+  close() { this.shadowRoot.querySelector("dialog")?.close(); }
+  render() {
+    const d = this.data;
+    if (!d?.groups?.every((g) => Array.isArray(g.items))) throw new Error('expects {"groups": [{"label", "items": [{"id", "label"}]}]}');
+    const root = this.shadowRoot, query = root.querySelector("input")?.value ?? "", wasOpen = this.isOpen;
+    const label = this.str("label", "Search commands"), mac = /Mac|iPhone|iPad/.test(globalThis.navigator?.platform ?? "");
+    const hot = this.str("hotkey", "k"), combo = hot === "off" ? "" : mac ? `\u2318${hot.toUpperCase()}` : `Ctrl ${hot.toUpperCase()}`;
+    const box = `<div class="box"><div class="ask"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4.5 4.5"/></svg>
+<input type="text" role="combobox" aria-expanded="true" aria-controls="list" aria-autocomplete="list" aria-label="${esc(label)}" placeholder="${esc(this.str("placeholder", "Type a command"))}" autocomplete="off" autocapitalize="off" spellcheck="false">${this.inline ? (combo ? `<kbd>${combo}</kbd>` : "") : '<button type="button" class="shut">Close</button>'}</div>
+<div id="list" role="listbox" aria-label="${esc(label)}"></div><p class="none" hidden></p>
+${this.str("hints", "on") === "off" ? "" : '<div class="hint"><span><kbd>\u2191</kbd><kbd>\u2193</kbd> Move</span><span><kbd>\u21b5</kbd> Run</span><span class="count"></span></div>'}<span class="sr" role="status"></span></div>`;
+    root.innerHTML = `<style>${TOKENS}
+.box{border:1px solid var(--line-strong);border-radius:2px;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+.ask{display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line-strong)}
+.ask svg{width:16px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.4}
+input{all:unset;flex:1;min-width:0;height:calc(38px + 16px*var(--u));font:400 17px/1.4 var(--sans);color:var(--ink)}
+input::placeholder{color:var(--muted);opacity:1}.ask:focus-within{border-color:var(--accent)}
+#list{overflow:auto;max-height:min(388px,50svh);overscroll-behavior:contain;padding-bottom:calc(6px*var(--u));position:relative}
+.g{padding:calc(12px*var(--u)) 16px 4px;color:var(--muted);font-size:13px}
+[role=group]+[role=group]{border-top:1px solid var(--line);margin-top:calc(6px*var(--u))}
+.o{display:flex;align-items:center;gap:12px;min-height:calc(22px + 18px*var(--u));padding:4px 16px;cursor:pointer;border-left:2px solid transparent;padding-left:14px}
+.o[aria-selected=true]{border-color:var(--accent);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.o span:first-child{flex:1;min-width:0}.o small{color:var(--muted);font-size:13px;text-align:right}
+mark{background:none;color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+kbd{font:400 12px/1 var(--sans);color:var(--muted);border:1px solid var(--line-strong);border-radius:2px;padding:3px 5px;min-width:20px;text-align:center;display:inline-block;white-space:nowrap}
+.none{margin:0;padding:20px 16px;color:var(--muted)}
+.hint{display:flex;gap:18px;align-items:center;border-top:1px solid var(--line);padding:9px 16px;color:var(--muted);font-size:13px}.hint kbd+kbd{margin-left:3px}.count{margin-left:auto}
+dialog{border:0;padding:0;background:none;width:min(620px,calc(100vw - 32px));max-width:none;margin:min(14vh,120px) auto auto}
+dialog::backdrop{background:rgba(6,7,9,.66)}
+.shut,.open{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;font-size:14px;color:var(--muted);display:inline-flex;align-items:center}
+.open{gap:20px;justify-content:space-between;width:min(100%,340px);padding:0 14px;border:1px solid var(--line-strong);border-radius:2px;font-size:15px}
+.open:hover,.shut:hover{color:var(--ink)}.open:hover{border-color:var(--ink)}
+.open:focus-visible,.shut:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (hover:none){.hint span:not(.count){display:none}}
+</style>${this.inline ? box : `<button type="button" class="open" aria-haspopup="dialog">${esc(label)}${combo ? `<kbd>${combo}</kbd>` : ""}</button><dialog aria-label="${esc(label)}">${box}</dialog>`}`;
+    const input = root.querySelector("input"), list = root.querySelector("#list");
+    input.value = query;
+    input.addEventListener("input", () => this.filter());
+    input.addEventListener("keydown", (e) => {
+      if (e.isComposing) return;
+      const n = this._hits.length, go = { ArrowDown: this._at + 1, ArrowUp: this._at - 1, PageDown: Math.min(n - 1, this._at + 5), PageUp: Math.max(0, this._at - 5) }[e.key];
+      if (go !== undefined) { e.preventDefault(); if (n) this.point((go + n) % n); }
+      else if (e.key === "Enter") { e.preventDefault(); this.run(this._at); }
+      else if (e.key === "Escape" && this.inline && input.value) { e.preventDefault(); input.value = ""; this.filter(); }
+    });
+    const index = (e) => { const o = e.target.closest(".o"); return o ? Number(o.dataset.i) : -1; };
+    list.addEventListener("pointermove", (e) => { const i = index(e); if (i >= 0 && i !== this._at) this.point(i, false); });
+    list.addEventListener("mousedown", (e) => e.preventDefault()); // keep the caret in the field
+    list.addEventListener("click", (e) => { const i = index(e); if (i >= 0) this.run(i); });
+    const dlg = root.querySelector("dialog");
+    root.querySelector(".open")?.addEventListener("click", () => this.show());
+    root.querySelector(".shut")?.addEventListener("click", () => this.close());
+    dlg?.addEventListener("click", (e) => { if (e.target === dlg) this.close(); });
+    this.filter();
+    if (wasOpen) { dlg?.showModal(); input.focus(); }
+  }
+  score(item, words, fuzzy) {
+    const label = item.label.toLowerCase(), extra = (item.keywords ?? "").toLowerCase(), on = new Set();
+    let cost = 0;
+    for (const w of words) {
+      let i = label.startsWith(w) ? 0 : label.indexOf(" " + w) + 1 || label.indexOf(w);
+      if (i >= 0) { for (let k = 0; k < w.length; k++) on.add(i + k); cost += i === 0 ? 0 : label[i - 1] === " " ? 1 : 4; continue; }
+      if (extra.includes(w)) { cost += 6; continue; }
+      if (!fuzzy) return null;
+      let from = 0;
+      for (const c of w) { i = label.indexOf(c, from); if (i < 0) return null; on.add(i); cost += i - from; from = i + 1; }
+      cost += 10;
+    }
+    return { cost, on };
+  }
+  filter() {
+    const root = this.shadowRoot, q = root.querySelector("input").value.trim(), words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const fuzzy = this.str("match", "words") === "fuzzy";
+    const groups = this.data.groups.map((g) => {
+      const found = g.items.map((item) => ({ item, m: this.score(item, words, fuzzy) })).filter((x) => x.m).sort((a, b) => a.m.cost - b.m.cost);
+      return { label: g.label, found, best: found[0]?.m.cost ?? Infinity };
+    }).filter((g) => g.found.length);
+    if (words.length) groups.sort((a, b) => a.best - b.best);
+    this._hits = groups.flatMap((g) => g.found.map((x) => x.item));
+    let i = 0;
+    const text = (s, on) => [...s].map((c, k) => (on.has(k) ? `<mark>${esc(c)}</mark>` : esc(c))).join("").replaceAll("</mark><mark>", "");
+    root.querySelector("#list").innerHTML = groups.map((g, k) => `<div role="group" aria-labelledby="g${k}"><div class="g" id="g${k}">${esc(g.label)}</div>${g.found.map(({ item, m }) =>
+      `<div class="o" role="option" id="o${i}" data-i="${i++}" aria-selected="false"><span>${text(item.label, m.on)}</span>${item.hint ? `<small>${esc(item.hint)}</small>` : ""}${item.keys ? `<kbd>${esc(item.keys)}</kbd>` : ""}</div>`).join("")}</div>`).join("");
+    const n = this._hits.length, none = root.querySelector(".none"), count = `${n} ${n === 1 ? "command" : "commands"}`;
+    none.hidden = n > 0; none.textContent = n ? "" : `Nothing matches "${q}". Try fewer letters.`;
+    const c = root.querySelector(".count"); if (c) c.textContent = count;
+    root.querySelector("[role=status]").textContent = q ? count : "";
+    this.point(n ? 0 : -1, true);
+  }
+  point(i, scroll = true) {
+    const root = this.shadowRoot, input = root.querySelector("input"), list = root.querySelector("#list");
+    this._at = i;
+    root.querySelectorAll(".o").forEach((o, k) => o.setAttribute("aria-selected", k === i));
+    const o = root.querySelector(`#o${i}`);
+    if (!o) return input.removeAttribute("aria-activedescendant");
+    input.setAttribute("aria-activedescendant", o.id);
+    if (!scroll) return;
+    const top = i === 0 ? 0 : o.offsetTop;
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (o.offsetTop + o.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = o.offsetTop + o.offsetHeight - list.clientHeight;
+  }
+  run(i) {
+    const item = this._hits[i];
+    if (!item) return;
+    this.close();
+    this.dispatchEvent(new CustomEvent("obs-select", { bubbles: true, composed: true, detail: item }));
+  }
+}
+define("obs-command-palette", ObsCommandPalette);
+})();
+</script>
+<script type="module">/*! Precision Slider, part of Observatory UI Kit. Copyright 2026. Using this file needs a Solo or Studio license. */
+(() => {
+const TOKENS = `
+:host{display:block;box-sizing:border-box;container-type:inline-size;
+--bg:var(--obs-bg,light-dark(#f6f3ec,#0b0d10));--surface:var(--obs-surface,light-dark(#fcfaf5,#11151b));
+--ink:var(--obs-ink,light-dark(#17191c,#ece8df));--muted:var(--obs-muted,light-dark(#55524b,#9aa3ad));
+--line:var(--obs-line,light-dark(rgba(23,25,28,.16),rgba(255,255,255,.13)));
+--line-strong:var(--obs-line-strong,light-dark(rgba(23,25,28,.5),rgba(255,255,255,.42)));
+--accent:var(--obs-accent,light-dark(#8a5a18,#d4a853));--indigo:var(--obs-indigo,light-dark(#2b3566,#4a5590));
+--positive:var(--obs-positive,light-dark(#1f5a38,#8fc9a6));--negative:var(--obs-negative,light-dark(#8f2d1f,#e8a08f));
+--serif:var(--obs-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+--sans:var(--obs-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif);
+--u:1;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);font-variant-numeric:tabular-nums lining-nums}
+:host([hidden]){display:none}
+:host([theme=obsidian]){color-scheme:dark}:host([theme=parchment]){color-scheme:light}
+:host([accent=gold]){--accent:light-dark(#8a5a18,#d4a853)}
+:host([accent=verdigris]){--accent:light-dark(#2a6455,#7fb5a2)}
+:host([accent=slate]){--accent:light-dark(#3d5270,#9db0c8)}
+:host([accent=ink]){--accent:light-dark(#17191c,#ece8df)}
+:host([density=compact]){--u:.6}:host([density=open]){--u:1.45}
+*{box-sizing:border-box}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:calc(10px*var(--u));border-bottom:1px solid var(--ink)}
+.cap{font:400 21px/1.3 var(--serif);text-align:left;text-wrap:balance}.unit{color:var(--muted);font-size:13px;white-space:nowrap}
+.foot{color:var(--muted);font-size:13px;line-height:1.5;padding-top:calc(10px*var(--u));margin:0}
+.err{color:var(--negative);margin:0;padding:12px 0}
+@container (max-width:479px){.cap{font-size:19px}}
+`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const fmt = (n, d = 0, neg = "parentheses") => {
+  const s = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  if (!(Number(n.toFixed(d)) < 0)) return s;
+  return neg === "minus" ? "\u2212" + s : `(${s})`;
+};
+class ObsElement extends (globalThis.HTMLElement ?? class {}) {
+  connectedCallback() {
+    for (const k of ["data", "value"]) if (Object.hasOwn(this, k) && k in Object.getPrototypeOf(this)) { const v = this[k]; delete this[k]; if (k === "data") this._data = v; else this[k] = v; }
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this._mo ??= new MutationObserver(() => this.update());
+    this._mo.observe(this, { childList: true, subtree: true, characterData: true });
+    this.update();
+  }
+  disconnectedCallback() { this._mo?.disconnect(); }
+  attributeChangedCallback() { if (this.isConnected && this.shadowRoot) this.update(); }
+  get data() {
+    if (this._data) return this._data;
+    const s = this.querySelector('script[type="application/json"]');
+    return s ? JSON.parse(s.textContent) : null;
+  }
+  set data(v) { this._data = v; if (this.isConnected && this.shadowRoot) this.update(); }
+  str(name, fallback = "") { return this.getAttribute(name) ?? fallback; }
+  num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }
+  get places() { return Math.min(4, Math.max(0, Math.round(this.num("decimals", 0)))); }
+  head() {
+    return `<div class="head"><span class="cap" id="cap">${esc(this.str("caption"))}</span><span class="unit">${esc(this.str("unit"))}</span></div>`;
+  }
+  foot(extra = "") {
+    const s = this.str("source");
+    return extra || s ? `<p class="foot">${extra}${extra && s ? " " : ""}${s ? "Source: " + esc(s) : ""}</p>` : "";
+  }
+  update() {
+    try { this.render(); } catch (e) {
+      this.shadowRoot.innerHTML = `<style>${TOKENS}</style><p class="err" role="alert">${esc(this.localName)}: ${esc(e.message)}</p>`;
+    }
+  }
+}
+const define = (name, cls) => { if (globalThis.customElements && !customElements.get(name)) customElements.define(name, cls); };
+class ObsPrecisionSlider extends ObsElement {
+  static formAssociated = true;
+  static observedAttributes = ["label", "min", "max", "step", "value", "prefix", "suffix", "decimals", "presets", "ticks", "snap", "disabled"];
+  get lo() { return this.num("min", 0); }
+  get hi() { return Math.max(this.lo, this.num("max", 100)); }
+  get step() { const s = this.num("step", 1); return s > 0 ? s : 1; }
+  get dp() { return this.hasAttribute("decimals") ? this.places : Math.min(4, (String(this.step).split(".")[1] ?? "").length); }
+  get value() { return this.fit(this.num("value", (this.lo + this.hi) / 2)); }
+  set value(v) { this.setAttribute("value", this.fit(Number(v))); }
+  fit(v) {
+    if (!Number.isFinite(v)) v = this.lo;
+    const n = this.lo + Math.round((v - this.lo) / this.step + 1e-9) * this.step;
+    const top = this.lo + Math.floor((this.hi - this.lo) / this.step + 1e-9) * this.step;
+    return Number(Math.min(top, Math.max(this.lo, n)).toFixed(6));
+  }
+  get marks() {
+    return this.str("presets").split(",").map((t) => t.trim()).filter(Boolean).map((t) => {
+      const i = t.lastIndexOf(":"), value = Number(t.slice(i + 1));
+      return { label: i < 0 ? null : t.slice(0, i).trim(), value };
+    }).filter((m) => Number.isFinite(m.value) && m.value >= this.lo && m.value <= this.hi);
+  }
+  show(v) {
+    const s = fmt(Math.abs(v), this.dp);
+    return (Number(v.toFixed(this.dp)) < 0 ? "\u2212" : "") + this.str("prefix") + s + this.str("suffix");
+  }
+  move(v, kind) {
+    const before = this.value;
+    v = this.fit(v);
+    if (v !== before) this.setAttribute("value", v);
+    if (kind === "input" ? v !== before : true) this.dispatchEvent(new Event(kind, { bubbles: true, composed: true }));
+  }
+  render() {
+    const root = this.shadowRoot, marks = this.marks, v = this.value, span = this.hi - this.lo || 1;
+    const at = (x) => (((x - this.lo) / span) * 100).toFixed(3) + "%";
+    const key = JSON.stringify(ObsPrecisionSlider.observedAttributes.filter((a) => a !== "value").map((a) => this.getAttribute(a)));
+    if (key !== this._key || !root.querySelector("[type=range]")) {
+      this._key = key;
+      const focused = root.activeElement?.className;
+      const n = Math.min(100, Math.max(0, Math.round(this.num("ticks", 40)))), off = this.hasAttribute("disabled") ? " disabled" : "";
+      const wide = Math.max(this.show(this.lo).length, this.show(this.hi).length);
+      root.innerHTML = `<style>${TOKENS}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1px solid var(--ink);padding:calc(12px*var(--u)) 0 calc(6px*var(--u))}
+label{font:400 21px/1.3 var(--serif)}
+.fig{all:unset;box-sizing:content-box;width:${wide + 0.5}ch;min-height:44px;font:400 34px/44px var(--sans);font-variant-numeric:tabular-nums lining-nums;text-align:right;color:var(--ink);border-bottom:1px solid var(--line-strong);transition:border-color .12s}
+.fig:hover{border-color:var(--ink)}.fig:focus{border-color:var(--accent)}
+.rail{position:relative;height:56px;margin-top:calc(6px*var(--u))}
+.scale{position:absolute;inset:0 10px;pointer-events:none}
+.scale::before{content:"";position:absolute;inset:28px 0 auto;border-top:1px solid var(--line-strong)}
+.fill{position:absolute;left:0;top:27px;height:3px;width:var(--at);background:var(--accent)}
+.t{position:absolute;top:36px;height:6px;border-left:1px solid var(--line-strong)}.t.ten{height:11px}
+.m{position:absolute;top:14px;height:9px;border-left:1px solid var(--ink);transform-origin:bottom;transition:transform .12s,border-color .12s}
+.m.on{border-color:var(--accent);transform:scaleY(1.55)}
+.range{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:56px;margin:0;background:none;cursor:ew-resize;touch-action:pan-y}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:44px;background:linear-gradient(var(--accent),var(--accent)) 50% 50%/3px 30px no-repeat;border:0}
+.range::-moz-range-thumb{width:20px;height:44px;background:linear-gradient(var(--accent),var(--accent)) 50% 50%/3px 30px no-repeat;border:0;border-radius:0}
+.range:active::-webkit-slider-thumb{background-size:3px 38px}.range:active::-moz-range-thumb{background-size:3px 38px}
+.range:focus{outline:none}.range:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:0 10px}
+.pre{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:calc(10px*var(--u));border-top:1px solid var(--line)}
+.pre button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);border-top:2px solid transparent;margin-top:-1px;transition:color .12s,border-color .12s}
+.pre button b{font-weight:400;color:var(--ink)}.pre button:hover{color:var(--ink)}
+.pre button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}.pre button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:host([disabled]){opacity:.55}:host([disabled]) *{cursor:not-allowed!important}
+@container (max-width:479px){.fig{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><div class="top"><label for="r">${esc(this.str("label", "Value"))}</label><input class="fig" type="text" inputmode="${this.lo < 0 ? "text" : "decimal"}" autocomplete="off" aria-label="${esc(this.str("label", "Value"))}, type a value"${off}></div>
+<div class="rail"><div class="scale" aria-hidden="true">${n ? Array.from({ length: n + 1 }, (_, i) => `<i class="t${i % (n % 10 ? n : 10) ? "" : " ten"}" style="left:${(i / n) * 100}%"></i>`).join("") : ""}<i class="fill"></i>${marks.map((m) => `<i class="m" style="left:${at(m.value)}"></i>`).join("")}</div>
+<input class="range" id="r" type="range" min="${this.lo}" max="${this.hi}" step="${this.step}"${off}></div>
+<div class="ends" aria-hidden="true"><span>${esc(this.show(this.lo))}</span><span>${esc(this.show(this.hi))}</span></div>
+${marks.length ? `<div class="pre" role="group" aria-label="Presets">${marks.map((m, i) => `<button type="button" data-i="${i}"${off}>${m.label ? esc(m.label) + " " : ""}<b>${esc(this.show(m.value))}</b></button>`).join("")}</div>` : ""}`;
+      const range = root.querySelector(".range"), fig = root.querySelector(".fig");
+      let dragging = false;
+      range.addEventListener("pointerdown", () => { dragging = true; });
+      for (const t of ["pointerup", "pointercancel"]) range.addEventListener(t, () => { dragging = false; });
+      range.addEventListener("input", (e) => {
+        e.stopPropagation();
+        let x = Number(range.value);
+        if (dragging && this.str("snap", "on") !== "off") {
+          const near = this.marks.find((m) => Math.abs(m.value - x) <= (this.hi - this.lo) * 0.015);
+          if (near) x = near.value;
+        }
+        this.move(x, "input"); range.value = this.value;
+      });
+      range.addEventListener("change", (e) => { e.stopPropagation(); this.move(this.value, "change"); });
+      range.addEventListener("keydown", (e) => {
+        const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+        if (!dir || !e.shiftKey) return;
+        e.preventDefault(); this.move(this.value + dir * this.step * 10, "input"); this.move(this.value, "change");
+      });
+      const commit = () => {
+        const t = fig.value.replace(/\u2212/g, "-").replace(/[^\d.\-]/g, ""), x = Number(t);
+        if (t && Number.isFinite(x) && this.fit(x) !== this.value) { this.move(x, "input"); this.move(this.value, "change"); }
+        fig.value = this.show(this.value);
+      };
+      fig.addEventListener("focus", () => fig.select());
+      fig.addEventListener("input", (e) => e.stopPropagation());
+      fig.addEventListener("change", (e) => { e.stopPropagation(); commit(); });
+      fig.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { commit(); fig.select(); }
+        if (e.key === "Escape") { fig.value = this.show(this.value); fig.select(); }
+      });
+      root.querySelector(".pre")?.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (b) { this.move(this.marks[b.dataset.i].value, "input"); this.move(this.value, "change"); }
+      });
+      if (focused) root.querySelector("." + focused.split(" ")[0])?.focus();
+    }
+    const range = root.querySelector(".range"), fig = root.querySelector(".fig");
+    range.value = v; range.setAttribute("aria-valuetext", this.show(v));
+    root.querySelector(".fill").style.setProperty("--at", at(v));
+    if (root.activeElement !== fig || this._shown !== v) fig.value = this.show(v);
+    this._shown = v;
+    const same = (m) => Math.abs(m.value - v) < this.step / 1000;
+    root.querySelectorAll(".m").forEach((e, i) => e.classList.toggle("on", same(marks[i])));
+    root.querySelectorAll(".pre button").forEach((e, i) => e.setAttribute("aria-pressed", same(marks[i])));
+    this._int ??= this.attachInternals?.();
+    this._int?.setFormValue?.(String(v));
+  }
+}
+define("obs-precision-slider", ObsPrecisionSlider);
+})();
+</script>
+<script type="module">/*! Dither Field, part of Observatory UI Kit. Copyright 2026. Using this file needs a Solo or Studio license. */
+(() => {
+const TOKENS = `
+:host{display:block;box-sizing:border-box;container-type:inline-size;
+--bg:var(--obs-bg,light-dark(#f6f3ec,#0b0d10));--surface:var(--obs-surface,light-dark(#fcfaf5,#11151b));
+--ink:var(--obs-ink,light-dark(#17191c,#ece8df));--muted:var(--obs-muted,light-dark(#55524b,#9aa3ad));
+--line:var(--obs-line,light-dark(rgba(23,25,28,.16),rgba(255,255,255,.13)));
+--line-strong:var(--obs-line-strong,light-dark(rgba(23,25,28,.5),rgba(255,255,255,.42)));
+--accent:var(--obs-accent,light-dark(#8a5a18,#d4a853));--indigo:var(--obs-indigo,light-dark(#2b3566,#4a5590));
+--positive:var(--obs-positive,light-dark(#1f5a38,#8fc9a6));--negative:var(--obs-negative,light-dark(#8f2d1f,#e8a08f));
+--serif:var(--obs-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+--sans:var(--obs-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif);
+--u:1;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);font-variant-numeric:tabular-nums lining-nums}
+:host([hidden]){display:none}
+:host([theme=obsidian]){color-scheme:dark}:host([theme=parchment]){color-scheme:light}
+:host([accent=gold]){--accent:light-dark(#8a5a18,#d4a853)}
+:host([accent=verdigris]){--accent:light-dark(#2a6455,#7fb5a2)}
+:host([accent=slate]){--accent:light-dark(#3d5270,#9db0c8)}
+:host([accent=ink]){--accent:light-dark(#17191c,#ece8df)}
+:host([density=compact]){--u:.6}:host([density=open]){--u:1.45}
+*{box-sizing:border-box}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:calc(10px*var(--u));border-bottom:1px solid var(--ink)}
+.cap{font:400 21px/1.3 var(--serif);text-align:left;text-wrap:balance}.unit{color:var(--muted);font-size:13px;white-space:nowrap}
+.foot{color:var(--muted);font-size:13px;line-height:1.5;padding-top:calc(10px*var(--u));margin:0}
+.err{color:var(--negative);margin:0;padding:12px 0}
+@container (max-width:479px){.cap{font-size:19px}}
+`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const fmt = (n, d = 0, neg = "parentheses") => {
+  const s = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  if (!(Number(n.toFixed(d)) < 0)) return s;
+  return neg === "minus" ? "\u2212" + s : `(${s})`;
+};
+class ObsElement extends (globalThis.HTMLElement ?? class {}) {
+  connectedCallback() {
+    for (const k of ["data", "value"]) if (Object.hasOwn(this, k) && k in Object.getPrototypeOf(this)) { const v = this[k]; delete this[k]; if (k === "data") this._data = v; else this[k] = v; }
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this._mo ??= new MutationObserver(() => this.update());
+    this._mo.observe(this, { childList: true, subtree: true, characterData: true });
+    this.update();
+  }
+  disconnectedCallback() { this._mo?.disconnect(); }
+  attributeChangedCallback() { if (this.isConnected && this.shadowRoot) this.update(); }
+  get data() {
+    if (this._data) return this._data;
+    const s = this.querySelector('script[type="application/json"]');
+    return s ? JSON.parse(s.textContent) : null;
+  }
+  set data(v) { this._data = v; if (this.isConnected && this.shadowRoot) this.update(); }
+  str(name, fallback = "") { return this.getAttribute(name) ?? fallback; }
+  num(name, fallback) { const v = parseFloat(this.getAttribute(name)); return Number.isFinite(v) ? v : fallback; }
+  get places() { return Math.min(4, Math.max(0, Math.round(this.num("decimals", 0)))); }
+  head() {
+    return `<div class="head"><span class="cap" id="cap">${esc(this.str("caption"))}</span><span class="unit">${esc(this.str("unit"))}</span></div>`;
+  }
+  foot(extra = "") {
+    const s = this.str("source");
+    return extra || s ? `<p class="foot">${extra}${extra && s ? " " : ""}${s ? "Source: " + esc(s) : ""}</p>` : "";
+  }
+  update() {
+    try { this.render(); } catch (e) {
+      this.shadowRoot.innerHTML = `<style>${TOKENS}</style><p class="err" role="alert">${esc(this.localName)}: ${esc(e.message)}</p>`;
+    }
+  }
+}
+const define = (name, cls) => { if (globalThis.customElements && !customElements.get(name)) customElements.define(name, cls); };
+const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+const FRAG = `precision highp float;
+uniform vec2 res,focus;uniform float t,amount,scale,levels,fine;uniform int pattern;uniform vec3 c0,c1,c2,c3;
+float b2(vec2 a){a=floor(a);return fract(a.x/2.+a.y*a.y*.75);}
+float b4(vec2 a){return b2(.5*a)*.25+b2(a);}
+float b8(vec2 a){return b4(.5*a)*.25+b2(a);}
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){return noise(p)*.55+noise(p*2.03+7.1)*.29+noise(p*4.1+3.7)*.16;}
+float aperture(vec2 q){vec2 d=q-focus*vec2(res.x/res.y,1.);d.y*=1.08;
+float w=fbm(q*1.6+t*.05)-.5;float r=length(d)*(1.+w*.16)*scale;
+float ring=.5+.5*cos(r*21.-t*.45);ring=pow(ring,1.7);
+float core=exp(-r*r*26.);return core*1.1+ring*exp(-r*1.75)*.92;}
+float drift(vec2 q){vec2 p=q*1.5*scale;vec2 w=vec2(fbm(p+t*.05),fbm(p+4.7-t*.04));
+float f=fbm(p*vec2(.7,1.5)+w*2.4);float ridge=1.-abs(f*2.-1.);return pow(ridge,3.2)*1.05;}
+float horizon(vec2 q){float y=q.y-focus.y*.7;float w=(fbm(vec2(q.x*1.4*scale,t*.06))-.5)*.22;
+float g=exp(-abs(y+w)*4.6);float bands=.72+.28*cos((y+w)*46.*scale-t*.3);return g*bands;}
+void main(){vec2 px=floor(gl_FragCoord.xy);vec2 q=px/res.y;
+float v=pattern==0?aperture(q):pattern==1?drift(q):horizon(q);
+v=clamp(v*amount,0.,1.);
+float th=fine>.5?b8(px):b4(px);
+float l=min(floor(v*(levels-1.)+th),levels-1.);
+vec3 c=l<.5?c0:levels<2.5?c2:l<1.5?c1:l<2.5?c2:c3;
+gl_FragColor=vec4(c,1.);}`;
+const PATTERNS = ["aperture", "drift", "horizon"];
+class ObsDitherField extends ObsElement {
+  static observedAttributes = ["pattern", "pixel", "amount", "scale", "tones", "matrix", "speed", "focus-x", "focus-y", "deep", "strength", "paused", "theme", "accent"];
+  connectedCallback() {
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this.shadowRoot.innerHTML = `<style>${TOKENS}
+:host{position:relative;overflow:hidden;min-height:120px;contain:strict}
+canvas{position:absolute;left:0;bottom:0;image-rendering:pixelated}
+.probe{display:none}</style><canvas aria-hidden="true"></canvas><i class="probe"></i>`;
+    this.canvas = this.shadowRoot.querySelector("canvas");
+    this._time ??= 40; this._last = 0;
+    this._motion = matchMedia("(prefers-reduced-motion: reduce)");
+    this._wake = () => this.schedule();
+    this._ro = new ResizeObserver(() => this.update());
+    this._io = new IntersectionObserver(([e]) => { this._visible = e.isIntersecting; this.schedule(); });
+    this._mo = new MutationObserver(() => this.update());
+    this._mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme"] });
+    this._scheme = matchMedia("(prefers-color-scheme: dark)");
+    this._scheme.addEventListener("change", this._wakeScheme = () => this.update());
+    this._motion.addEventListener("change", this._wake);
+    document.addEventListener("visibilitychange", this._wake);
+    this.canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (e.target === this.canvas) this.gl = null; });
+    this.canvas.addEventListener("webglcontextrestored", () => { this.setup(); this.update(); });
+    this.setup(); this._ro.observe(this); this._io.observe(this);
+  }
+  disconnectedCallback() {
+    cancelAnimationFrame(this._raf); this._raf = 0;
+    this._ro.disconnect(); this._io.disconnect(); this._mo.disconnect();
+    this._motion.removeEventListener("change", this._wake);
+    this._scheme.removeEventListener("change", this._wakeScheme);
+    document.removeEventListener("visibilitychange", this._wake);
+    this.gl?.getExtension("WEBGL_lose_context")?.loseContext(); this.gl = null;
+  }
+  setup() {
+    const gl = this.gl = this.canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+    if (!gl) return;
+    const pr = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s);
+    }
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { this.gl = null; return; }
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    this.at = Object.fromEntries(["res", "focus", "t", "amount", "scale", "levels", "fine", "pattern", "c0", "c1", "c2", "c3"].map((n) => [n, gl.getUniformLocation(pr, n)]));
+  }
+  color(css) {
+    const probe = this.shadowRoot.querySelector(".probe");
+    probe.style.color = css;
+    const c = getComputedStyle(probe).color, n = c.match(/[\d.]+/g).slice(0, 3).map(Number);
+    return c.startsWith("color(") ? n : n.map((v) => v / 255);
+  }
+  render() {
+    if (!this.canvas) return;
+    const px = Math.min(12, Math.max(1, Math.round(this.num("pixel", 3))));
+    const W = Math.max(1, Math.ceil(this.clientWidth / px)), H = Math.max(1, Math.ceil(this.clientHeight / px));
+    if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; }
+    this.canvas.style.width = W * px + "px"; this.canvas.style.height = H * px + "px";
+    const k = Math.min(100, Math.max(10, this.num("strength", 100))), deep = this.hasAttribute("deep");
+    const tone = (c, pct) => this.color(`color-mix(in srgb, ${c} ${(pct * k) / 100}%, var(--bg))`);
+    this.palette = [this.color("var(--bg)"), deep ? tone("var(--indigo)", 85) : tone("var(--accent)", 34), tone("var(--accent)", deep ? 88 : 72), tone("color-mix(in srgb, var(--accent) 72%, var(--ink))", 100)];
+    this.draw(); this.schedule();
+  }
+  draw() {
+    if (!this.palette) return this.render(); // called before the first resize: read the colours first
+    const { gl, at } = this, { width: W, height: H } = this.canvas;
+    if (!gl) return this.fallback();
+    gl.viewport(0, 0, W, H);
+    gl.uniform2f(at.res, W, H);
+    gl.uniform2f(at.focus, this.num("focus-x", 50) / 100, 1 - this.num("focus-y", 50) / 100);
+    gl.uniform1f(at.t, this._time);
+    gl.uniform1f(at.amount, this.num("amount", 60) / 60);
+    gl.uniform1f(at.scale, this.num("scale", 100) / 100);
+    gl.uniform1f(at.levels, Math.min(4, Math.max(2, Math.round(this.num("tones", 4)))));
+    gl.uniform1f(at.fine, this.str("matrix", "8") === "4" ? 0 : 1);
+    gl.uniform1i(at.pattern, Math.max(0, PATTERNS.indexOf(this.str("pattern", "aperture"))));
+    this.palette.forEach((c, i) => gl.uniform3fv(at["c" + i], c));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  fallback() {
+    const g = this.canvas.getContext("2d"), { width: W, height: H } = this.canvas;
+    if (!g) return;
+    const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], img = g.createImageData(W, H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const v = Math.exp(-Math.abs(y / H - 0.6) * 4), c = this.palette[Math.min(3, Math.floor(v * 3 + B[(y % 4) * 4 + (x % 4)] / 16))];
+      img.data.set([c[0] * 255, c[1] * 255, c[2] * 255, 255], (y * W + x) * 4);
+    }
+    g.putImageData(img, 0, 0);
+  }
+  get moving() {
+    return Boolean(this.gl && this.palette && this._visible && !document.hidden && !this._motion.matches && !this.hasAttribute("paused") && this.num("speed", 40) > 0);
+  }
+  schedule() {
+    if (this._raf || !this.moving) return;
+    this._last = 0;
+    const tick = (now) => {
+      if (!this.moving) { this._raf = 0; return; }
+      this._raf = requestAnimationFrame(tick);
+      if (!this._last) this._last = now;
+      const dt = now - this._last;
+      if (dt < 48) return; // about 20 frames a second is enough for a slow field
+      this._last = now; this._time += (Math.min(dt, 100) / 1000) * (this.num("speed", 40) / 40);
+      this.draw();
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+  snapshot() { this.draw(); return this.canvas.toDataURL("image/png"); }
+}
+define("obs-dither-field", ObsDitherField);
+})();
+</script>
+<script type="module">// One entry per component: catalog copy, live controls, sample data and prompt notes. Read by the page and by scripts/build.mjs.
+const LEDGER = { columns: ["Actual", "Budget"], rows: [
+  { label: "Product revenue", values: [4820, 4600] }, { label: "Service revenue", values: [1365, 1450] },
+  { label: "Total revenue", sum: ["Product revenue", "Service revenue"] },
+  { label: "Cost of sales", values: [-2474, -2360] },
+  { label: "Gross profit", sum: ["Total revenue", "Cost of sales"] },
+  { label: "Operating costs", values: [-2318, -2395] },
+  { label: "Operating profit", sum: ["Gross profit", "Operating costs"] } ] };
+const BRIDGE = (close) => ({ start: { label: "Last year", value: 1295 }, steps: [
+  { label: "Price", value: 310 }, { label: "Volume", value: 265 }, { label: "Product mix", value: -120 },
+  { label: "Input costs", value: -285 }, { label: "Overheads", value: -72 } ], end: { label: "This year", value: close } });
+const GRID = (cash) => {
+  const rate = [8, 8.5, 9, 9.5, 10], growth = [1.5, 2, 2.5, 3, 3.5], pct = (n) => n.toFixed(1) + "%";
+  return { rowLabel: "Discount rate", colLabel: "Long-term growth", rows: rate.map(pct), cols: growth.map(pct), base: [2, 2],
+    values: rate.map((r) => growth.map((g) => Math.round((cash * (1 + g / 100)) / ((r - g) / 100)))) };
+};
+const range = (key, label, min, max, step, value, unit = "") => ({ type: "range", key, label, min, max, step, value, unit });
+const pick = (key, label, value, options) => ({ type: "pick", key, label, value, options });
+const SOURCE = "sample data";
+
+const COMPONENTS = [
+  {
+    id: "obs-ledger", no: "01", name: "Ledger", tier: "free",
+    line: "Actual against budget. Totals add themselves up, so they always foot.",
+    attrs: { caption: "Operating profit against budget", unit: "$ thousands", source: SOURCE }, data: () => LEDGER,
+    controls: [
+      pick("variance", "Variance", "both", [["both", "Amount and %"], ["amount", "Amount"], ["none", "None"]]),
+      pick("negatives", "Negatives", "parentheses", [["parentheses", "(1,240)"], ["minus", "\u22121,240"]]),
+      pick("marks", "F and U marks", "on", [["on", "On"], ["off", "Off"]]),
+      range("decimals", "Decimals", 0, 2, 1, 0),
+    ],
+    api: ['Data: {"columns": [two names], "rows": [{"label", "values": [a, b]}]}.', 'A total row takes "sum": [labels of rows above] instead of values, and the component adds it up.', 'Values are signed: costs are negative, so a positive variance is always favourable. For counts where less is better, set "better": "lower" on the row and the variance is worked out the other way round.'],
+  },
+  {
+    id: "obs-bridge", no: "02", name: "Bridge", tier: "solo",
+    line: "Opening figure to closing figure. If the steps miss, the gap is drawn and named.",
+    attrs: { caption: "What moved operating profit", unit: "$ thousands", source: SOURCE }, data: (s) => BRIDGE(s.close),
+    controls: [
+      { ...range("close", "Reported close", 1193, 1593, 25, 1393), data: true },
+      pick("fill", "Fill", "engraved", [["engraved", "Engraved"], ["solid", "Solid"]]),
+      range("bar", "Bar width", 30, 90, 2, 62, "%"),
+      pick("layout", "Layout", "auto", [["auto", "Auto"], ["columns", "Columns"], ["rows", "Rows"]]),
+      pick("connectors", "Connectors", "on", [["on", "On"], ["off", "Off"]]),
+    ],
+    api: ['Data: {"start": {"label", "value"}, "steps": [{"label", "value"}], "end": {"label", "value"}}.', "If the steps do not reach the end value, an Unexplained step is drawn with a dashed outline. Never adjust a step to hide it.", "It turns into horizontal rows by itself below 560px."],
+  },
+  {
+    id: "obs-sensitivity", no: "03", name: "Sensitivity", tier: "solo",
+    line: "Two assumptions, one grid. Tint marks every outcome that clears your threshold.",
+    attrs: { caption: "What the business is worth", unit: "$ thousands", source: SOURCE }, data: (s) => GRID(s.cash),
+    controls: [
+      range("threshold", "Threshold", 1100, 2300, 50, 1500),
+      { ...range("cash", "Yearly cash flow", 80, 120, 1, 100), data: true },
+      range("tint", "Tint depth", 0, 40, 2, 32, "%"),
+      pick("crosshair", "Crosshair", "on", [["on", "On"], ["off", "Off"]]),
+    ],
+    api: ['Data: {"rowLabel", "colLabel", "rows": [text], "cols": [text], "values": [[number]], "base": [row, col]}.', "Cells at or above threshold are tinted by distance. The base case is ruled in the accent colour.", "Arrow keys move between cells."],
+  },
+  {
+    id: "obs-readout", no: "04", name: "Readout", tier: "solo",
+    line: "A dot-matrix figure on a fixed board. Values change, the page does not move.",
+    attrs: { label: "Cash on hand", note: "Sample data, $ thousands" },
+    controls: [
+      range("value", "Value", -9500, 98500, 10, 48210),
+      range("digits", "Board digits", 5, 8, 1, 5),
+      pick("shape", "Dot shape", "square", [["square", "Square"], ["round", "Round"]]),
+      range("dot", "Dot size", 40, 100, 2, 78, "%"),
+      range("unlit", "Unlit dots", 0, 30, 1, 10, "%"),
+      pick("prefix", "Prefix", "$", [["$", "$"], ["", "None"]]),
+    ],
+    api: ["Set the value attribute from code to change the figure; dots fade over 220ms.", "digits fixes the board width. Choose the largest number you expect.", "decimals, prefix and suffix are optional."],
+  },
+  {
+    id: "obs-variance-table", slug: "variance-table", no: "05", name: "Variance Table", tier: "solo", extra: true,
+    line: "Sort by any column. A bar shows which lines moved most, and which way.",
+    when: "Use for budget reviews, department spend, price or volume variances, or any list of lines with two figures to compare and rank.",
+    attrs: { caption: "Operating costs by department", unit: "$ thousands", source: SOURCE, better: "lower" },
+    data: () => ({ rowLabel: "Department", columns: ["Actual", "Budget"], rows: [
+      { label: "Engineering", values: [842, 870] }, { label: "Sales", values: [611, 585] }, { label: "Marketing", values: [318, 362] },
+      { label: "Support", values: [247, 240] }, { label: "Finance", values: [164, 172] }, { label: "Facilities", values: [136, 166] } ] }),
+    controls: [
+      pick("bars", "Bars", "amount", [["amount", "Amount"], ["percent", "%"], ["off", "Off"]]),
+      { ...pick("sort", "Sort", "variance desc", [["variance desc", "Best first"], ["variance asc", "Worst first"], ["", "As given"]]), sync: "obs-sort" },
+      pick("negatives", "Negatives", "parentheses", [["parentheses", "(26)"], ["minus", "\u221226"]]),
+      pick("total", "Total row", "on", [["on", "On"], ["off", "Off"]]),
+      range("decimals", "Decimals", 0, 2, 1, 0),
+    ],
+    api: ['Data: {"rowLabel", "columns": [two names], "rows": [{"label", "values": [a, b]}]}.', 'A positive variance is always favourable. Set better="lower" on the element for costs, or "better": "lower" on one row.', 'sort takes a column and a direction: label, first, second, variance or percent, then asc or desc. Clicking a heading changes it and sends an "obs-sort" event.', "bars is amount, percent or off. total=\"off\" removes the total row, which is added up for you and never sorted.", "Do not add a total to the rows yourself, or it is counted twice."],
+  },
+  {
+    id: "obs-kpi-ticker", slug: "kpi-ticker", no: "06", name: "KPI Ticker", tier: "solo", extra: true,
+    line: "Headline figures whose digits roll to each new value. It never scrolls by itself.",
+    when: "Use for the row of headline figures at the top of a dashboard or report, especially when values update while the page is open.",
+    noAccent: true,
+    attrs: { caption: "The quarter so far", source: SOURCE },
+    data: (s) => ({ items: [
+      { label: "Revenue", value: s.revenue, previous: 5940, prefix: "$", suffix: "k", note: "on last quarter" },
+      { label: "Gross margin", value: 60, previous: 61.2, suffix: "%", decimals: 1, note: "on last quarter" },
+      { label: "Operating profit", value: 1393, previous: 1295, prefix: "$", suffix: "k", note: "on last quarter" },
+      { label: "Days to collect", value: s.days, previous: 44, better: "lower", note: "on last quarter" } ] }),
+    controls: [
+      { ...range("revenue", "Revenue", 5000, 7000, 5, 6185), data: true },
+      { ...range("days", "Days to collect", 30, 60, 1, 41), data: true },
+      pick("delta", "Change", "percent", [["percent", "%"], ["amount", "Amount"], ["off", "Off"]]),
+      pick("layout", "Layout", "strip", [["strip", "Strip"], ["list", "List"]]),
+      pick("motion", "Rolling digits", "on", [["on", "On"], ["off", "Off"]]),
+    ],
+    api: ['Data: {"items": [{"label", "value", "previous", "prefix", "suffix", "decimals", "better", "note"}]}. Only label and value are required.', 'Update one figure with element.setValue("Revenue", 6240), or replace the data property.', 'Set "better": "lower" where a fall is good, such as days to collect.', "A change in a percentage is shown in points, not as a percent of a percent.", "caption, unit and source are optional and add a title line and a footnote.", "Use two to five figures. More than that is a table."],
+  },
+  {
+    id: "obs-command-palette", slug: "command-palette", no: "07", name: "Command Palette", tier: "solo", extra: true,
+    line: "Cmd+K or Ctrl+K, type, press Return. Filters on every keystroke.",
+    when: "Use when an app has more than about ten actions or pages and people should reach them from the keyboard.",
+    attrs: { label: "Search commands" },
+    data: () => ({ groups: [
+      { label: "Reports", items: [{ id: "bridge", label: "Open profit bridge", keywords: "waterfall variance", hint: "Q4" }, { id: "ledger", label: "Open actual against budget", keywords: "ledger variance table", hint: "Q4" }, { id: "grid", label: "Open sensitivity grid", keywords: "valuation discount rate" }] },
+      { label: "Actions", items: [{ id: "period", label: "Change reporting period", keywords: "quarter month year" }, { id: "csv", label: "Export table as CSV", keywords: "download excel" }, { id: "link", label: "Copy link to this view", keywords: "share url" }] },
+      { label: "Display", items: [{ id: "theme", label: "Switch theme", keywords: "dark light obsidian parchment" }, { id: "density", label: "Change density", keywords: "compact open spacing" }] } ] }),
+    controls: [
+      { ...pick("display", "Show as", "inline", [["inline", "Inline"], ["dialog", "Dialog"]]), always: true },
+      pick("match", "Matching", "words", [["words", "Words"], ["fuzzy", "Fuzzy"]]),
+      pick("hints", "Key hints", "on", [["on", "On"], ["off", "Off"]]),
+    ],
+    api: ['Data: {"groups": [{"label", "items": [{"id", "label", "keywords", "hint", "keys"}]}]}. Only id and label are required.', 'Listen for the choice: element.addEventListener("obs-select", (e) => run(e.detail.id)). The component does not run anything itself.', "By default it shows a button and opens as a dialog. display=\"inline\" places it in the page.", "hotkey changes the letter, or \"off\" turns the shortcut off. element.show() and element.close() work from code.", '"keys" on an item is only a printed hint. Bind that shortcut in your own code.', 'match="words" needs every word typed to appear. match="fuzzy" also accepts letters in order, such as "opb".'],
+  },
+  {
+    id: "obs-precision-slider", slug: "precision-slider", no: "08", name: "Precision Slider", tier: "solo", extra: true,
+    line: "Drag it, step it, or type the figure. Presets hold the needle as you pass.",
+    when: "Use for one assumption in a model, such as a rate, price or growth figure, where people need both a feel for the range and an exact value.",
+    attrs: { label: "Discount rate", min: "6", max: "14", step: "0.1", suffix: "%", presets: "Low:8, Base:9, High:11" },
+    controls: [
+      { ...range("value", "Value", 6, 14, 0.1, 9, "%"), sync: "input", always: true },
+      pick("snap", "Hold at presets", "on", [["on", "On"], ["off", "Off"]]),
+      range("ticks", "Ticks", 0, 80, 10, 40),
+      { ...pick("step", "Step", "0.1", [["0.05", "0.05"], ["0.1", "0.1"], ["0.5", "0.5"]]), always: true },
+    ],
+    api: ["Attributes: label, min, max, step, value, prefix, suffix, decimals, presets, ticks, snap, disabled, name.", 'presets is a list such as "Low:8, Base:9, High:11", or plain numbers: "0, 25, 50".', "Read element.value as a number. It sends input while moving and change when settled, like a normal field, and submits with a form when it has a name.", "Arrow keys move one step, Shift with an arrow moves ten, Home and End go to the ends.", "Decimals follow the step unless you set them."],
+  },
+  {
+    id: "obs-dither-field", no: "09", name: "Dither Field", tier: "studio", bleed: true,
+    line: "A slow field of light, printed in ordered-dither pixels. Raw WebGL, no library.",
+    attrs: { style: "height:420px" },
+    controls: [
+      pick("pattern", "Pattern", "aperture", [["aperture", "Aperture"], ["drift", "Drift"], ["horizon", "Horizon"]]),
+      range("pixel", "Pixel size", 2, 8, 1, 3, "px"),
+      range("amount", "Light", 20, 100, 1, 60),
+      range("scale", "Scale", 50, 200, 5, 100, "%"),
+      range("tones", "Tones", 2, 4, 1, 4),
+      pick("matrix", "Bayer matrix", "8", [["8", "8 by 8"], ["4", "4 by 4"]]),
+      range("strength", "Strength", 20, 100, 5, 100, "%"),
+      range("speed", "Speed", 0, 100, 5, 40),
+      pick("deep", "Deep tone", "", [["", "Accent"], ["deep", "Indigo"]]),
+    ],
+    noDensity: true,
+    api: ["Give it a height. focus-x and focus-y (0 to 100) place the centre of light.", "It pauses offscreen and holds still under prefers-reduced-motion or with the paused attribute.", "Decorative only: place it beside text or give the text a solid background. snapshot() returns a PNG poster."],
+  },
+];
+const COMMON = [
+  pick("theme", "Theme", "obsidian", [["obsidian", "Obsidian"], ["parchment", "Parchment"]]),
+  { type: "swatch", key: "accent", label: "Accent", value: "gold", options: [["gold", "Gold"], ["verdigris", "Verdigris"], ["slate", "Slate"], ["ink", "Ink"]] },
+  pick("density", "Density", "regular", [["compact", "Compact"], ["regular", "Regular"], ["open", "Open"]]),
+];
+const controlsFor = (c) => [...c.controls, ...COMMON.filter((k) => !(c.noDensity && k.key === "density") && !(c.noAccent && k.key === "accent"))];
+const defaultsFor = (c) => Object.fromEntries(controlsFor(c).map((k) => [k.key, k.value]));
+
+// Attributes for a set of control values. Values equal to the component's own default are left out, except the theme.
+function attrsFor(c, s) {
+  const out = { ...c.attrs };
+  for (const k of controlsFor(c)) {
+    if (k.data) continue;
+    const v = String(s[k.key]);
+    if (k.key === "deep") { if (v) out.deep = ""; continue; }
+    if (k.key === "prefix" || k.key === "sort") { if (v) out[k.key] = v; continue; }
+    if (k.always || ["theme", "value", "threshold"].includes(k.key) || v !== String(k.value)) out[k.key] = v;
+  }
+  return out;
+}
+const attr = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+function markup(c, s) {
+  const a = Object.entries(attrsFor(c, s)).map(([k, v]) => `\n  ${k}${v === "" ? "" : `="${attr(v)}"`}`).join("");
+  const d = c.data?.(s);
+  if (!d) return `<${c.id}${a}\n></${c.id}>`;
+  const body = JSON.stringify(d, null, 1).replace(/\n\s*/g, " ").replace(/\[ /g, "[").replace(/ \]/g, "]").replace(/\{ /g, "{").replace(/ \}/g, "}")
+    .replace(/, ("(?:rows|steps|end|items|groups|values|cols|colLabel|base)":)/g, (m, k, i, all) => (/"values":/.test(k) && all[i - 1] === '"' ? m : `,\n   ${k}`))
+    .replace(/(\{"label")/g, "\n     $1");
+  return `<${c.id}${a}\n>\n  <script type="application/json">\n  ${body}\n  <\/script>\n</${c.id}>`;
+}
+const fullCode = (c, s, source) => `${markup(c, s)}\n\n<script type="module">\n${source.trim()}\n<\/script>\n`;
+
+const RULES = `Design rules
+- Ground: obsidian #0b0d10 with ink #ece8df, or parchment #f6f3ec with ink #17191c. One accent per view: gold #d4a853 on obsidian, bronze #8a5a18 on parchment.
+- Titles in a serif stack (Iowan Old Style, Palatino, Georgia). Text and controls in the system sans.
+- Every figure uses tabular lining numerals, is right-aligned, and has the same number of decimals as its column. The unit goes in the header, once. Negatives in parentheses.
+- Separate with 1px hairlines, not cards. Corners 0 to 4px. Space on a 4px scale.
+- Green and red only for changes in money, always with a sign or a letter as well.
+- Motion between 120ms and 480ms, ease-out, no bounce. Respect prefers-reduced-motion.
+
+Never
+- Neon or purple gradients, glow, glass blur, drop shadows, pill buttons, emoji as icons, rainbow charts.
+- Invented numbers, customers or quotes. Mark sample figures as sample data.
+- Em dashes. Use a colon, a comma or a full stop.`;
+const prompt = (c, s, file = `components/${c.id}.js`) => `Add the Observatory UI Kit ${c.name} component to this project.
+
+What it is: <${c.id}>, a custom element in one JavaScript file with no dependencies. ${c.line}
+The file is ${file}. Load it once, with a deferred script tag or an import. If it is not in the project, stop and ask me for it. Do not write a substitute.
+
+Use it with exactly these settings:
+
+${markup(c, s)}
+
+How it works
+${c.api.map((l) => "- " + l).join("\n")}
+- Attributes and the data property can change at any time; the component redraws.
+- In React or Next.js, import the file from a client component and set data through a ref.
+- To match the project's own colours, set --obs-bg, --obs-ink, --obs-muted, --obs-line, --obs-accent on any ancestor. Do not edit the file.
+
+${RULES}
+
+When done, check it at 1440px and 390px wide, in both themes, and confirm there is no horizontal scroll and no console error.
+`;
+
+const KIT = window.KIT, root = document.documentElement, toggle = document.getElementById("theme");
+const pageTheme = () => (root.dataset.theme === "light" ? "parchment" : "obsidian");
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+async function copy(text, button, done = "Copied") {
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch {
+    const t = el("textarea", { value: text, style: "position:fixed;opacity:0" });
+    document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove(); button.focus();
+  }
+  button.dataset.label ??= button.textContent;
+  button.textContent = ok ? done : "Copy failed, select the code below"; button.dataset.done = ok;
+  document.getElementById("live").textContent = button.textContent;
+  clearTimeout(button._t);
+  button._t = setTimeout(() => { button.textContent = button.dataset.label; delete button.dataset.done; }, 1800);
+}
+
+const plates = [];
+for (const c of COMPONENTS) {
+  const plate = document.getElementById(c.id);
+  if (!plate) continue;
+  const stage = plate.querySelector(".stage"), panel = plate.querySelector(".controls"), code = plate.querySelector("code");
+  const state = { ...defaultsFor(c), theme: pageTheme() }, inputs = {};
+  const node = document.createElement(c.id);
+  let before = null;
+
+  const paint = () => {
+    const a = attrsFor(c, state);
+    for (const n of node.getAttributeNames()) if (!(n in a)) node.removeAttribute(n);
+    for (const [k, v] of Object.entries(a)) if (node.getAttribute(k) !== v) node.setAttribute(k, v);
+    const d = c.data?.(state), sig = JSON.stringify(d);
+    if (d && sig !== node._sig) { node._sig = sig; node.data = d; }
+    stage.dataset.stage = state.theme;
+    // Show the markup, marking the lines the last turn of a control changed.
+    const lines = markup(c, state).split("\n");
+    code.replaceChildren(...lines.map((l) => el("span", { className: before && !before.has(l) ? "ln hit" : "ln", textContent: l + "\n" })));
+    // Bring the changed line into view inside the code box, without moving the page.
+    const hit = code.querySelector(".hit"), box = code.parentElement;
+    if (hit) { const y = hit.offsetTop - code.offsetTop; if (y < box.scrollTop || y > box.scrollTop + box.clientHeight - 60) box.scrollTop = Math.max(0, y - box.clientHeight / 2); }
+    before = new Set(lines);
+    const changed = controlsFor(c).filter((k) => k.key !== "theme" && String(state[k.key]) !== String(k.value)).length;
+    reset.disabled = !changed; reset.textContent = changed ? `Reset ${changed} change${changed > 1 ? "s" : ""}` : "At defaults";
+  };
+  const set = (k, v) => { state[k] = v; inputs[k]?.(v); paint(); };
+  const reset = plate.querySelector(".reset");
+
+  for (const k of controlsFor(c)) {
+    const id = `${c.id}-${k.key}`;
+    if (k.type === "range") {
+      const out = el("output", { htmlFor: id });
+      const input = el("input", { type: "range", id, min: k.min, max: k.max, step: k.step, value: k.value });
+      const show = (v) => { input.value = v; out.textContent = Number(v).toLocaleString("en-US").replace("-", "\u2212") + k.unit; input.style.setProperty("--at", (v - k.min) / (k.max - k.min)); };
+      input.addEventListener("input", () => set(k.key, Number(input.value)));
+      inputs[k.key] = show; show(k.value);
+      panel.append(el("div", { className: "ctl range" }, el("label", { htmlFor: id, textContent: k.label }), out, input));
+    } else {
+      const set1 = el("fieldset", { className: "ctl " + k.type }, el("legend", { textContent: k.label }));
+      const opts = el("div", { className: "opts" });
+      for (const [v, text] of k.options) {
+        const input = el("input", { type: "radio", name: id, value: v, checked: v === state[k.key] });
+        input.addEventListener("change", () => set(k.key, v));
+        const label = el("label", {}, input, el("span", { textContent: text }));
+        if (k.type === "swatch") label.dataset.swatch = v;
+        opts.append(label);
+      }
+      inputs[k.key] = (v) => opts.querySelectorAll("input").forEach((i) => { i.checked = i.value === v; });
+      set1.append(opts); panel.append(set1);
+    }
+  }
+  reset.addEventListener("click", () => {
+    const theme = state.theme;
+    for (const [k, v] of Object.entries(defaultsFor(c))) if (k !== "theme") { state[k] = v; inputs[k]?.(v); }
+    state.theme = theme; paint(); panel.querySelector("input").focus({ preventScroll: true });
+  });
+  const source = KIT.sources[c.id];
+  plate.querySelector("[data-copy=code]").addEventListener("click", (e) => copy(source ? fullCode(c, state, source) : markup(c, state), e.currentTarget));
+  plate.querySelector("[data-copy=prompt]").addEventListener("click", (e) => copy(prompt(c, state, KIT.files?.[c.id]) + (KIT.full && source ? `\nThe full file:\n\n${source.trim()}\n` : ""), e.currentTarget));
+  // Keep the panel in step when someone uses the component itself.
+  for (const k of c.controls) if (k.sync) node.addEventListener(k.sync, () => {
+    const v = node.getAttribute(k.key);
+    if (v !== String(state[k.key])) set(k.key, k.type === "range" ? Number(v) : v);
+  });
+  if (c.id === "obs-command-palette") node.addEventListener("obs-select", (e) => { document.getElementById("live").textContent = `Chosen: ${e.detail.label}`; if (e.detail.id === "theme") toggle.click(); });
+  paint(); stage.append(node);
+  plates.push({ setTheme: () => set("theme", pageTheme()) });
+}
+
+document.querySelectorAll("[data-copy-text]").forEach((b) => b.addEventListener("click", () => copy(document.getElementById(b.dataset.copyText).textContent, b)));
+
+const sync = () => { toggle.querySelector("span").textContent = pageTheme() === "parchment" ? "Parchment" : "Obsidian"; plates.forEach((p) => p.setTheme()); };
+toggle.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+});
+new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+sync();
+
+const hold = document.getElementById("hold"), field = document.getElementById("hero-field");
+if (hold) {
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  hold.hidden = still.matches;
+  hold.addEventListener("click", () => { const p = field.toggleAttribute("paused"); hold.textContent = p ? "Resume motion" : "Pause motion"; });
+}
+</script></body></html>
