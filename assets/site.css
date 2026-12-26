@@ -47,8 +47,9 @@
   --gap: 24px;
   --section: clamp(72px, 8.4vw, 120px);
   --running: 64px;
-  --inner: clamp(28px, 3.1vw, 44px);
+  --inner: clamp(28px, 2.5vw, 36px);
   --share: 0.5;
+  --h2: clamp(42px, 4.72vw, 68px);
   --h3: clamp(24px, 2vw, 28px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -85,9 +86,9 @@ small { font-size: 15px; }
 /* The padding above keeps focused items clear of the running head. Sections pull it back so their own rule lands near the top. */
 .product, .free, .close { scroll-margin-top: -64px; }
 
-h2 { overflow-wrap: normal; font-size: clamp(42px, 5vw, 72px); line-height: 1; letter-spacing: -0.02em; margin-left: -0.03em; }
+h2 { overflow-wrap: normal; font-size: var(--h2); line-height: 1; letter-spacing: -0.02em; margin-left: -0.03em; }
 h3 { font-size: var(--h3); line-height: 1.15; }
-.count { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.05; letter-spacing: -0.015em; }
+.count { font-size: clamp(30px, 2.8vw, 40px); line-height: 1.05; letter-spacing: -0.015em; }
 .lead { max-width: 30em; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; }
 .ask, .note { color: var(--muted); }
 .note { font-size: 15px; }
@@ -156,9 +157,9 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 
 /* The chart draws itself once. site.js then drops the class, so a bar that changes sign never replays it. */
 @media (prefers-reduced-motion: no-preference) {
-  .intro .bar { animation: draw 0.7s var(--ease) calc(var(--i) * 0.11s) backwards; }
+  .intro .bar { animation: draw 0.48s var(--ease) calc(var(--i) * 0.11s) backwards; }
   .intro .down .bar { animation-name: draw-down; }
-  .intro .value, .intro .col::after { animation: appear 0.3s ease-out calc(var(--i) * 0.11s + 0.4s) backwards; }
+  .intro .value, .intro .col::after { animation: appear 0.3s ease-out calc(var(--i) * 0.11s + 0.25s) backwards; }
 }
 @keyframes draw { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes draw-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
@@ -173,11 +174,11 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 .shelf-name a::after { content: "\00a0\2193"; content: "\00a0\2193" / ""; font-family: var(--sans); font-size: 0.68em; color: var(--muted); }
 .shelf-what { margin: 4px 0 12px; color: var(--muted); font-size: 16px; line-height: 1.4; }
 .offer { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 10px; min-height: 46px; border-top: 1px solid var(--line); text-decoration: none; line-height: 1.2; }
-.offer-name { font-weight: 600; }
+.offer-name, .prices-name { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .offer-for { color: var(--muted); font-size: 16px; }
-.offer b, .prices b { color: var(--gold); font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums lining-nums; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
-.offer:hover b, .prices a:hover b { color: var(--gold-hover); text-decoration-thickness: 3px; }
-.offer:hover .offer-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.offer b, .prices b { color: var(--gold); font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+.offer:hover b, .prices a:hover b { color: var(--gold-hover); }
+.offer:hover .offer-name, .prices a:hover .prices-name { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .is-free b, .is-free:hover b, .prices .is-free:hover b { color: var(--ink); }
 
 /* Products. The running head waits behind the product header and shows once the header has scrolled away. */
@@ -194,40 +195,40 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px var(--gap); align-content: start; }
 .tier { display: grid; grid-template-rows: auto auto 1fr auto; }
 .tier h3 { font: 600 20px/1.2 var(--sans); }
-.price { font-size: clamp(52px, 5vw, 72px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums; margin-block: 8px 10px; }
+.price { font-size: clamp(52px, 4.72vw, 68px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums; margin-block: 8px 10px; }
 .tier-for { padding-bottom: 16px; line-height: 1.4; }
 .tiers .btn { width: 100%; padding-inline: 8px; }
 .tiers-note { grid-column: 1 / -1; max-width: 31em; color: var(--muted); font-size: 16px; line-height: 1.45; }
 
-/* The spread: workbooks on paper, script charts on dark, the same sample figures on both sides.
+/* The spread: workbooks on a paper mat, script charts on dark, the same sample figures on both sides.
+   Workbooks keep their own colours: the mat is what stands between a white sheet and a near-black page.
    A narrow screen folds it, so all of the paper comes first and then all of the dark. */
 
 .spread { container-type: inline-size; display: grid; }
 .row { --wrap: min(1280px, 100cqi - 2 * var(--gutter)); --edge: calc((100cqi - var(--wrap)) / 2); --page: calc(var(--wrap) * var(--share)); display: contents; }
-.paper { --bg: #ece6da; --ink: #17191c; --muted: #55524b; --line: rgba(23, 25, 28, 0.2); --gold: #8a5a18; order: 1; isolation: isolate; }
+.paper { --bg: #e4dccd; --ink: #17191c; --muted: #55524b; --line: rgba(23, 25, 28, 0.2); --gold: #8a5a18; order: 1; }
 .plate { --bg: #12161e; --ink: #ece8df; --muted: #9aa3ad; --line: rgba(255, 255, 255, 0.16); --gold: #d4a853; order: 2; }
-[data-look="light"] .paper { --bg: #fcfaf5; }
 .paper, .plate { min-width: 0; padding: 0 var(--edge) 44px; background: var(--bg); color: var(--ink); }
 .row:first-child > * { padding-top: 40px; }
-.paper img { mix-blend-mode: multiply; }
 .row p, .after p { max-width: 27em; }
 .row h3 + p, .cap h3 + p, .after h3 + p { margin-top: 8px; }
 .note { margin-top: 12px; }
 
-.shot { margin-top: 22px; }
-.sheet-shot { max-width: 333px; }
+.shot, .chart { margin-top: 22px; }
+.leaf { width: fit-content; padding: 12px; border: 1px solid var(--line); background: #fff; }
+.leaf-chart { display: none; margin-top: 20px; }
 .scripts { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); margin-top: 20px; }
 .scripts li { padding-block: 9px; border-top: 1px solid var(--line); line-height: 1.35; }
 .scripts small { display: block; color: var(--muted); }
-.chart-shot, .fourth { display: none; }
+.scripts + h3 { margin-top: 36px; }
 
 /* Crops are given in the units of the source image: --iw is its width, then the box to show. */
 .crop { position: relative; overflow: hidden; aspect-ratio: var(--w) / var(--h); }
 .crop img { position: absolute; max-width: none; width: calc(var(--iw) / var(--w) * 100%); left: calc(var(--x) / var(--w) * -100%); top: calc(var(--y) / var(--h) * -100%); }
 .bridge-chart { --iw: 920; --x: 30; --y: 4; --w: 840; --h: 442; width: 760px; }
 .matrix { --iw: 920; --x: 30; --y: 6; --w: 322; --h: 306; max-width: 420px; }
-.runway { --iw: 920; --x: 30; --y: 4; --w: 420; --h: 340; }
-.grid-shot { --iw: 1525; --x: 0; --y: 205; --w: 1044; --h: 440; }
+.runway { --iw: 920; --x: 30; --y: 4; --w: 870; --h: 396; width: 725px; }
+.grid-shot { --iw: 1525; --x: 0; --y: 205; --w: 1525; --h: 440; width: 520px; }
 
 /* What follows the spread belongs to both halves, so it returns to the page. */
 .after { display: grid; gap: 24px 0; padding-block: 48px 32px; }
@@ -247,6 +248,7 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 
 .no { margin-right: 0.45em; color: var(--muted); font-variant-numeric: lining-nums; }
 .themes { margin-top: 10px; }
+.themes-hint { display: none; }
 
 /* Each component is a row: a caption on the page, then its picture on its own ground. The kit's dark pictures share the
    colour of the dark theme's page, so that ground only shows in the light theme.
@@ -259,31 +261,28 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 .specimen .pan img { width: var(--img); max-width: none; }
 [data-look="light"] .specimen:not(.ledger, .sensitivity) .pan { padding-block: 20px; background: #0b0d10; }
 
-/* On a phone a picture keeps its reading size: --show is the part of it, in its own pixels, that fits the screen.
-   The rest can be swiped into view inside its own frame. */
-.specimen { --img: min(862px, (100cqi - var(--side) - 10px) * 1724 / var(--show, 1724)); }
+/* On a phone the left half of each picture fills the screen, so its text stays readable. A swipe brings in the rest. */
+.specimen { --img: min(862px, (100cqi - var(--side) - 10px) * 2); }
 .pan { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-.plate .pan { margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); }
+.row .pan { margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); }
 .swipe { display: inline-flex; align-items: center; gap: 9px; margin-left: auto; color: var(--muted); font: 15px/1 var(--sans); }
 .swipe::after { margin-right: 3px; rotate: 90deg; }
-.cap h3, .plate .note { display: flex; align-items: baseline; }
+.cap h3, .row .note { display: flex; align-items: baseline; }
 
-/* Ledger comes in both themes at once, with a seam that says how much of each to show.
-   --at is empty until somebody drags the seam. Until then it rests between two columns of the table. */
+/* Ledger comes in both themes at once, with a seam between two columns of the table.
+   A phone swipes across the seam. Wider screens show the whole table, so there the seam has a handle and can be dragged.
+   --at is empty until somebody drags it. */
 .ledger .pan { padding: 0; }
-.band { --seam: var(--at, calc(var(--left) + var(--img) * 0.509)); position: relative; display: grid; width: max-content; min-width: 100%; }
-.layer { grid-area: 1 / 1; padding: 24px var(--side) 60px var(--left); }
+.band { --seam: var(--at, calc(var(--left) + var(--img) * var(--rest))); --rest: 0.48; position: relative; display: grid; width: max-content; min-width: 100%; }
+.layer { grid-area: 1 / 1; padding: 24px var(--side) 48px var(--left); }
 .on-dark.layer { clip-path: inset(0 calc(100% - var(--seam)) 0 0); }
 .on-paper.layer { clip-path: inset(0 0 0 var(--seam)); }
-.theme-name { position: absolute; right: calc(100% - var(--seam) + 34px); bottom: 11px; display: none; color: var(--muted); font-size: 15px; }
-.on-paper .theme-name { right: auto; left: calc(var(--seam) + 34px); }
+.theme-name { --off: 12px; position: absolute; right: calc(100% - var(--seam) + var(--off)); bottom: 11px; color: var(--muted); font-size: 15px; }
+.on-paper .theme-name { right: auto; left: calc(var(--seam) + var(--off)); }
 
-.seam { position: absolute; inset-block: 0; left: var(--seam); width: 44px; translate: -50% 0; touch-action: pan-y; pointer-events: none; }
-.seam::before { content: ""; position: absolute; inset-block: 0; left: calc(50% - 1px); width: 2px; background: var(--muted); }
-.seam svg { display: none; position: absolute; bottom: 0; width: 44px; height: 44px; background: #d4a853; fill: #0b0d10; pointer-events: auto; }
-.js .band { cursor: ew-resize; user-select: none; -webkit-user-select: none; }
-.js .seam::before { background: #d4a853; }
-.js .seam svg { display: block; }
+.seam { position: absolute; inset-block: 0; left: var(--seam); width: 44px; translate: -50% 0; touch-action: pan-y; visibility: hidden; pointer-events: none; }
+.seam::before { content: ""; position: absolute; inset-block: 0; left: calc(50% - 1px); width: 2px; background: var(--muted); visibility: visible; }
+.seam svg { display: none; position: absolute; bottom: 0; width: 44px; height: 44px; background: #d4a853; fill: #0b0d10; }
 .seam:focus-visible { outline-offset: -2px; }
 .dragging-x, .dragging-x * { cursor: ew-resize !important; }
 
@@ -297,8 +296,8 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 .free-text { width: min(1280px, 100% - 2 * var(--gutter)); margin-inline: auto; padding-top: 20px; border-top: 2px solid var(--ink); }
 .free-text p { max-width: 27em; margin-top: 16px; }
 .free-text .btn { margin-top: 24px; }
-.sky { margin: 0; min-width: 0; }
-.trails { width: 100%; height: clamp(240px, 25.7vw, 370px); background: var(--surface); }
+.sky { min-width: 0; }
+.trails { width: 100%; height: 240px; background: var(--surface); }
 .trails circle { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-dasharray: var(--h) 24; }
 .ma { stroke-width: 2.6; }
 .mb { stroke-width: 1.9; opacity: 0.85; }
@@ -316,11 +315,9 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 .faq dt { font-weight: 600; }
 .faq dd { max-width: 29em; margin: 3px 0 0; color: var(--muted); }
 .prices ul { margin-top: 16px; border-bottom: 1px solid var(--line); }
-.prices a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; padding-block: 12px; border-top: 1px solid var(--line); text-decoration: none; line-height: 1.3; }
-.prices-name { font-weight: 600; }
+.prices a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 16px; padding-block: 12px; border-top: 1px solid var(--line); text-decoration: none; line-height: 1.3; }
 .prices-for { grid-row: 2; color: var(--muted); font-size: 16px; }
 .prices b { grid-area: 1 / 2 / 3 / 3; }
-.prices a:hover .prices-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 .foot { display: grid; gap: 12px var(--gap); margin-top: var(--section); padding-block: 28px 40px; border-top: 2px solid var(--ink); }
 .foot-note { color: var(--muted); font-size: 16px; }
@@ -330,6 +327,15 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
   :root { --running: 60px; }
   .long { display: none; }
   .running .btn { padding-inline: 12px; }
+
+  /* The bar at the top already carries both prices, so the workbook or component comes first and the tiers close the section. */
+  .product { display: flex; flex-direction: column; }
+  .head, .head > .wrap { display: contents; }
+  .head-text { position: relative; z-index: 3; margin-top: calc(-1 * var(--running)); padding: 0 var(--gutter) 36px; background: var(--bg); }
+  .head-text::before { content: ""; display: block; margin-bottom: 22px; border-top: 2px solid var(--ink); }
+  .tiers { order: 1; margin: 8px var(--gutter) 0; }
+  .checkout .offer { display: none; }
+
   .kit .ask, .kit .ask + p { display: inline; }
   .kit .cap h3 { margin-bottom: 6px; }
   /* The dot matrix fits whole. Only its heading and its empty left end are cropped. */
@@ -353,8 +359,10 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
   .name { font-size: clamp(14px, 1.3vw, 17px); }
   .exhibit-title { min-height: 1.2em; font-size: clamp(24px, 2.4vw, 32px); }
   .shelf li { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
-  .shot { width: min(100%, 513px); max-width: none; }
-  .chart-shot { display: block; }
+  .shot { max-width: 540px; }
+  .leaf { width: auto; }
+  .paper .swipe { display: none; }
+  .leaf-chart { display: block; }
   .checkout { grid-template-columns: 1fr 1fr; }
   .checkout > p, .checkout > .cap { grid-column: 1 / -1; }
 }
@@ -368,15 +376,20 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
   .reset { margin-top: 0; }
   .shelf { margin-top: 31px; }
   .swipe { display: none; }
-  .plate .pan { margin-inline: 0; padding-inline: 0; }
-  .bridge-chart { width: 100%; }
+  .row .pan { margin-inline: 0; padding-inline: 0; }
+  .bridge-chart, .runway, .grid-shot { width: auto; }
   .specimen { --img: var(--wrap); }
   [data-look="light"] .specimen:not(.ledger, .sensitivity) .pan { padding-block: 32px; }
-  .theme-name { display: block; }
-  .seam { pointer-events: auto; }
+  .themes-hint { display: inline; }
+  .band { --rest: 0.509; }
+  .theme-name { --off: 34px; }
+  .seam { visibility: visible; pointer-events: auto; }
+  .layer { padding-bottom: 60px; }
+  .js .band { cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+  .js .seam::before { background: #d4a853; }
+  .js .seam svg { display: block; }
   .matrix { --w: 480; max-width: 640px; }
-  .runway { --w: 870; --h: 396; }
-  .grid-shot { --y: 0; --w: 1525; --h: 645; }
+  .grid-shot { --y: 0; --h: 645; }
   .box { grid-template-columns: repeat(3, 1fr); }
   .dither img { width: 942px; left: calc(50% - 471px); height: 400px; }
 }
@@ -403,13 +416,13 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 
   .paper { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 40px; align-items: start; }
   .paper > * { grid-column: 1; }
-  .paper > .shot { grid-column: 2; grid-row: 1 / -1; width: 100%; margin-top: 0; }
+  .paper > .shot { grid-column: 2; grid-row: 1 / -1; max-width: none; margin-top: 0; }
 
   .free { --side: max(var(--gutter), (100% - 1280px) / 2); grid-template-columns: var(--side) calc((100% - 2 * var(--side)) * var(--share) + var(--inner)) minmax(0, 1fr) var(--side); gap: 0; }
   .free-text { grid-column: 2; width: auto; margin: 0 calc(2 * var(--inner)) 0 0; }
-  .free-text h2 { font-size: clamp(38px, 4vw, 58px); }
   .sky { grid-column: 3 / -1; display: grid; grid-template-columns: subgrid; align-content: start; }
-  .trails { grid-column: 1 / -1; }
+  /* Tall enough to end level with the button beside it. */
+  .trails { grid-column: 1 / -1; height: min(254px + 9.4vw, 389px); }
   .sky figcaption { grid-template-columns: auto minmax(0, 25em); justify-content: space-between; padding-inline: 0; }
   .sky figcaption p + p { padding-top: 12px; }
 
@@ -427,29 +440,30 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 
 @media (min-width: 1280px) {
   /* From here on every section shares three lines: the page edge, the inside of the seam, and the second price. */
-  :root { --share: 0.4166667; }
+  :root { --share: 0.425; }
   .box, .checkout { grid-template-columns: calc(100% * var(--share) + var(--inner) - var(--gap)) minmax(0, 1fr) minmax(0, 1fr); }
   .checkout > p, .checkout > .cap { grid-column: 1; }
 
-  /* The spread opens. Each script chart now sits beside its heading, so its own title and margins are cropped to make its labels larger. */
+  /* The spread opens. A script chart now sits under or beside its heading, so its own title and margins are cropped to make its labels larger. */
   .spread { display: block; }
   .row { display: grid; grid-template-columns: calc(var(--edge) + var(--page)) minmax(0, 1fr); }
-  .paper, .plate, .row:first-child > * { padding-block: 28px; }
+  .paper, .plate { padding-block: 28px; }
   .row:first-child > * { padding-top: 52px; }
-  .row:last-child > * { padding-bottom: 60px; }
-  .row:first-child .plate { padding-bottom: 0; }
+  .row:nth-child(2) .paper { padding-bottom: 60px; }
   .paper { display: block; padding-right: var(--inner); }
   .plate { padding-left: var(--inner); }
-  /* Workbook pictures may use the margin beside the seam: it is the same sheet of paper. */
-  .paper > .shot { width: calc(100% + var(--inner) - 20px); margin-top: 22px; }
-  .fourth { display: block; margin-top: 18px; }
-  .units { --iw: 920; --x: 82; --y: 58; --w: 764; --h: 380; }
+  .paper > .shot { margin-top: 22px; }
+  .row:not(:first-child) .plate > .chart { margin-top: 6px; }
+  /* Cash runway has no workbook picture, so its row is dark from edge to edge. */
+  .across { grid-column: 1 / -1; display: grid; grid-template-columns: calc(var(--page) + var(--inner)) minmax(0, 1fr); padding: 60px var(--edge); }
   .bridge-chart { --x: 86; --y: 56; --w: 780; --h: 390; }
   .matrix { --x: 44; --y: 38; --w: 466; --h: 274; }
   .runway { --x: 58; --y: 34; --w: 842; --h: 364; }
 
   /* Component pictures are drawn at their own size, 862px, and the caption shares a line with the title inside each one. */
   .sheet { padding-bottom: 0; }
+  .ledger + .specimen .cap, .ledger + .specimen .pan { margin-top: 36px; }
+  .specimen:last-child .pan img { margin-bottom: 36px; }
   .specimen { --left: 24px; --img: calc(var(--wrap) * 862 / 1280); grid-template-columns: minmax(0, 1fr) calc(var(--left) + var(--img) + var(--side)); }
   .specimen + .specimen { margin-top: 0; }
   .specimen .cap { padding: calc(36px + var(--img) * var(--base, 44) / 1724 - var(--h3) * 0.93) 24px 36px var(--side); }
