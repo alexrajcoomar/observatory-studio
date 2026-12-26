@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">
+<rect width="100%" height="100%" fill="#12161e"/>
+<text x="36" y="28" fill="#d4a259" font-family="Georgia, serif" font-size="18">Valuation Matrix  EV 312.6</text>
+<text x="84" y="78" text-anchor="end" fill="#a39c90" font-size="10" font-family="monospace">8.0%</text>
+<rect x="90" y="58" width="49" height="33" fill="#725f44"/>
+<text x="114" y="79" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">349</text>
+<rect x="142" y="58" width="49" height="33" fill="#856b48"/>
+<text x="166" y="79" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">372</text>
+<rect x="194" y="58" width="49" height="33" fill="#9a7a4c"/>
+<text x="218" y="79" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">399</text>
+<rect x="246" y="58" width="49" height="33" fill="#b48c52"/>
+<text x="270" y="79" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">432</text>
+<rect x="298" y="58" width="49" height="33" fill="#d4a259"/>
+<text x="322" y="79" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">472</text>
+<text x="84" y="114" text-anchor="end" fill="#a39c90" font-size="10" font-family="monospace">8.5%</text>
+<rect x="90" y="94" width="49" height="33" fill="#5e513f"/>
+<text x="114" y="115" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">323</text>
+<rect x="142" y="94" width="49" height="33" fill="#6e5c42"/>
+<text x="166" y="115" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">343</text>
+<rect x="194" y="94" width="49" height="33" fill="#806846"/>
+<text x="218" y="115" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">366</text>
+<rect x="246" y="94" width="49" height="33" fill="#95774b"/>
+<text x="270" y="115" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">393</text>
+<rect x="298" y="94" width="49" height="33" fill="#ae8851"/>
+<text x="322" y="115" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">425</text>
+<text x="84" y="150" text-anchor="end" fill="#a39c90" font-size="10" font-family="monospace">9.0%</text>
+<rect x="90" y="130" width="49" height="33" fill="#4d453b"/>
+<text x="114" y="151" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">301</text>
+<rect x="142" y="130" width="49" height="33" fill="#5a4e3e"/>
+<text x="166" y="151" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">318</text>
+<rect x="194" y="130" width="49" height="33" fill="#695941"/>
+<text x="218" y="151" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">337</text>
+<rect x="246" y="130" width="49" height="33" fill="#7b6545"/>
+<text x="270" y="151" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">359</text>
+<rect x="298" y="130" width="49" height="33" fill="#90734a"/>
+<text x="322" y="151" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">386</text>
+<text x="84" y="186" text-anchor="end" fill="#a39c90" font-size="10" font-family="monospace">9.5%</text>
+<rect x="90" y="166" width="49" height="33" fill="#3e3b38"/>
+<text x="114" y="187" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">282</text>
+<rect x="142" y="166" width="49" height="33" fill="#49423a"/>
+<text x="166" y="187" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">296</text>
+<rect x="194" y="166" width="49" height="33" fill="#564b3d"/>
+<text x="218" y="187" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">313</text>
+<rect x="246" y="166" width="49" height="33" fill="#655640"/>
+<text x="270" y="187" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">331</text>
+<rect x="298" y="166" width="49" height="33" fill="#766144"/>
+<text x="322" y="187" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">353</text>
+<text x="84" y="222" text-anchor="end" fill="#a39c90" font-size="10" font-family="monospace">10.0%</text>
+<rect x="90" y="202" width="49" height="33" fill="#313235"/>
+<text x="114" y="223" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">265</text>
+<rect x="142" y="202" width="49" height="33" fill="#3a3837"/>
+<text x="166" y="223" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">277</text>
+<rect x="194" y="202" width="49" height="33" fill="#45403a"/>
+<text x="218" y="223" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">291</text>
+<rect x="246" y="202" width="49" height="33" fill="#52483c"/>
+<text x="270" y="223" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">307</text>
+<rect x="298" y="202" width="49" height="33" fill="#615340"/>
+<text x="322" y="223" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">326</text>
+<text x="84" y="258" text-anchor="end" fill="#a39c90" font-size="10" font-family="monospace">10.5%</text>
+<rect x="90" y="238" width="49" height="33" fill="#252932"/>
+<text x="114" y="259" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">250</text>
+<rect x="142" y="238" width="49" height="33" fill="#2d2f34"/>
+<text x="166" y="259" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">261</text>
+<rect x="194" y="238" width="49" height="33" fill="#373636"/>
+<text x="218" y="259" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">273</text>
+<rect x="246" y="238" width="49" height="33" fill="#423d39"/>
+<text x="270" y="259" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">287</text>
+<rect x="298" y="238" width="49" height="33" fill="#4e463b"/>
+<text x="322" y="259" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">302</text>
+<text x="84" y="294" text-anchor="end" fill="#a39c90" font-size="10" font-family="monospace">11.0%</text>
+<rect x="90" y="274" width="49" height="33" fill="#1a2230"/>
+<text x="114" y="295" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">236</text>
+<rect x="142" y="274" width="49" height="33" fill="#212732"/>
+<text x="166" y="295" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">246</text>
+<rect x="194" y="274" width="49" height="33" fill="#2a2d33"/>
+<text x="218" y="295" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">257</text>
+<rect x="246" y="274" width="49" height="33" fill="#333336"/>
+<text x="270" y="295" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">268</text>
+<rect x="298" y="274" width="49" height="33" fill="#3e3b38"/>
+<text x="322" y="295" text-anchor="middle" fill="#f3efe6" font-size="10" font-family="monospace">282</text>
+<text x="114" y="52" text-anchor="middle" fill="#a39c90" font-size="10" font-family="monospace">1.5%</text>
+<text x="166" y="52" text-anchor="middle" fill="#a39c90" font-size="10" font-family="monospace">2.0%</text>
+<text x="218" y="52" text-anchor="middle" fill="#a39c90" font-size="10" font-family="monospace">2.5%</text>
+<text x="270" y="52" text-anchor="middle" fill="#a39c90" font-size="10" font-family="monospace">3.0%</text>
+<text x="322" y="52" text-anchor="middle" fill="#a39c90" font-size="10" font-family="monospace">3.5%</text>
+<text x="430" y="52" fill="#a39c90" font-size="11" font-family="sans-serif">Tornado</text>
+<text x="430" y="80" fill="#a39c90" font-size="12" font-family="sans-serif">WACC</text>
+<text x="430" y="98" fill="#d4a259" font-size="11" font-family="monospace">273 to 366</text>
+<text x="430" y="130" fill="#a39c90" font-size="12" font-family="sans-serif">Terminal g</text>
+<text x="430" y="148" fill="#d4a259" font-size="11" font-family="monospace">296 to 331</text>
+<text x="430" y="180" fill="#a39c90" font-size="12" font-family="sans-serif">Growth</text>
+<text x="430" y="198" fill="#d4a259" font-size="11" font-family="monospace">287 to 340</text>
+<text x="430" y="230" fill="#a39c90" font-size="12" font-family="sans-serif">FCF</text>
+<text x="430" y="248" fill="#d4a259" font-size="11" font-family="monospace">281 to 344</text>
+</svg>

@@ -1,9 +1,10 @@
 // Observatory Studio storefront. No dependencies, no tracking, no network calls.
-// The page reads fine without this file: it adds the theme switch and the draggable numbers.
+// The page reads fine without this file: it adds the theme switch and the things you can drag.
 
 const root = document.documentElement;
 const $ = (selector) => document.querySelector(selector);
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 root.classList.add('js');
 
@@ -11,37 +12,45 @@ root.classList.add('js');
 
 const themeButton = $('.theme');
 
-function showTheme() {
-  const light = root.dataset.look === 'light';
-  themeButton.textContent = light ? 'Dark' : 'Light';
-  themeButton.setAttribute('aria-label', `Switch to ${light ? 'dark' : 'light'} theme`);
+function colourBrowser() {
   $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
 }
 
-themeButton.addEventListener('click', () => {
+function switchTheme() {
   root.dataset.look = root.dataset.look === 'light' ? 'dark' : 'light';
   try { localStorage.setItem('observatory-theme', root.dataset.look); } catch {}
-  showTheme();
+  colourBrowser();
+}
+
+// The new theme is drawn in along a seam, from the button side of the page.
+themeButton.addEventListener('click', () => {
+  if (document.startViewTransition && !calm.matches) document.startViewTransition(switchTheme);
+  else switchTheme();
 });
 themeButton.hidden = false;
-showTheme();
+colourBrowser();
 
-/* Draggable numbers: pointer, arrow keys, Page Up and Page Down, Home and End. */
+/* Anything draggable: pointer, arrow keys, Page Up and Page Down, Home and End. */
 
-function draggable(el, { label, vertical, step, page, unitsPerPixel, describe, onChange, grips = [] }) {
+function draggable(el, { label, vertical, step, page, unitsPerPixel, describe, onChange, read, grips = [] }) {
   const min = Number(el.dataset.min);
   const max = Number(el.dataset.max);
-  let value = Number(el.dataset.value);
+  let value = read ? read() : Number(el.dataset.value);
+
+  function show() {
+    el.setAttribute('aria-valuenow', value);
+    el.setAttribute('aria-valuetext', describe(value));
+  }
 
   function set(next) {
     value = clamp(Math.round(next / step) * step, min, max);
-    el.setAttribute('aria-valuenow', value);
-    el.setAttribute('aria-valuetext', describe(value));
+    show();
     onChange(value);
   }
 
   function grab(event) {
     if (event.button !== 0) return;
+    if (read) value = read();
     const grip = event.currentTarget;
     const origin = vertical ? event.clientY : event.clientX;
     const start = value;
@@ -67,11 +76,12 @@ function draggable(el, { label, vertical, step, page, unitsPerPixel, describe, o
   el.addEventListener('keydown', (event) => {
     if (!keys[event.key] || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
+    if (read) value = read();
     set(keys[event.key]());
   });
   el.addEventListener('pointerdown', grab);
-  // Bars can be pulled with a mouse. On touch they are left alone so the page still scrolls.
-  for (const grip of grips) grip.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') grab(e); });
+  // Large areas can be pulled with a mouse. On touch they are left alone so the page still scrolls.
+  for (const grip of grips) grip.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && !el.contains(e.target)) grab(e); });
 
   el.tabIndex = 0;
   el.setAttribute('role', 'slider');
@@ -79,7 +89,7 @@ function draggable(el, { label, vertical, step, page, unitsPerPixel, describe, o
   el.setAttribute('aria-orientation', vertical ? 'vertical' : 'horizontal');
   el.setAttribute('aria-valuemin', min);
   el.setAttribute('aria-valuemax', max);
-  set(value);
+  show();
   return set;
 }
 
@@ -160,6 +170,25 @@ reset.addEventListener('click', () => {
   drivers[0].el.focus({ preventScroll: true });
 });
 $('.hint').hidden = false;
+
+/* The seam between Obsidian and Parchment. The stylesheet places it, and a drag takes over from there. */
+
+const band = $('.band');
+const seam = $('.seam');
+
+draggable(seam, {
+  label: 'Where Obsidian ends and Parchment begins',
+  vertical: false,
+  step: 1,
+  page: 10,
+  unitsPerPixel: () => 100 / band.clientWidth,
+  read: () => Math.round((seam.offsetLeft / band.clientWidth) * 1000) / 10,
+  describe: (n) => `${Math.round(n)}% Obsidian, ${100 - Math.round(n)}% Parchment`,
+  onChange: (n) => band.style.setProperty('--at', `${n}%`),
+  grips: [band],
+});
+band.addEventListener('dragstart', (event) => event.preventDefault());
+$('.themes-hint').hidden = false;
 
 /* The star plate: exposure length sets how much of each circle is drawn. */
 
