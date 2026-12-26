@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Observatory Studio: workbooks, scripts and components for financial exhibits</title>
-  <meta name="claude:search" content="A one-page online store for Observatory Studio. It sells Exhibit Studio (Excel workbooks, Python scripts and an AI skill file for financial exhibits) and Observatory UI Kit (interface components in a dark and a light theme), and links to a free open-source Claude skill. Visitors drag gold numbers on a live operating profit bridge chart, see one profit bridge drawn half in a workbook and half by a script, compare tiers, licenses and prices, and follow links to checkout. Also called a storefront, landing page or product page.">
+  <meta name="claude:search" content="A one-page online store for Observatory Studio. It sells Exhibit Studio (Excel workbooks, Python scripts and an AI skill file for financial exhibits) and Observatory UI Kit (interface components in a dark and a light theme), and links to a free open-source Claude skill. Visitors drag the numbers on a live operating profit bridge chart, see the same sample figures charted by a workbook and by a script, compare tiers, licenses and prices, and follow links to checkout. Also called a storefront, landing page or product page.">
   <meta name="description" content="Excel workbooks and Python scripts for financial exhibits from $24, a UI kit in two themes from $29, and a free open-source Claude skill. One payment, no subscription.">
   <meta name="theme-color" content="#0b0d10">
 
@@ -60,7 +60,7 @@
     <h1>Show what moved <br>the number.</h1>
     <p class="lead">Excel workbooks and Python scripts for financial exhibits, and interface components in two themes. <span class="nb">From $24, paid once.</span></p>
 
-    <!-- Live exhibit. The markup holds the starting state; site.js makes the gold numbers draggable. -->
+    <!-- Live exhibit. The markup holds the starting state; site.js makes the underlined numbers draggable. -->
     <figure class="exhibit">
       <figcaption class="exhibit-head">
         <p class="exhibit-title" aria-live="polite">Operating profit rises 28%, led by volume.</p>
@@ -153,8 +153,13 @@
         <div class="paper">
           <h3 class="count">3 Excel workbooks</h3>
           <p>Live formulas, no macros. Change a gold cell and the workbook recalculates.</p>
-          <img class="inputs" src="assets/exhibit-studio/workbook-bridge-inputs.webp" width="666" height="406" alt="Gold input cells in the profit bridge workbook: prior year EBITDA 48.6, volume 5.2, price 2.8, mix -1.4, COGS -3.6, OpEx -2.1. Below them, current year EBITDA works out at 49.5.">
-          <p class="note">Inputs of the profit bridge workbook. Sample figures, CAD millions.</p>
+          <figure class="shot sheet-shot">
+            <picture>
+              <source media="(min-width: 600px)" srcset="assets/exhibit-studio/workbook-bridge-sheet.webp" width="1026" height="871">
+              <img src="assets/exhibit-studio/workbook-bridge-inputs.webp" width="666" height="406" alt="The profit bridge workbook. Gold input cells hold prior year EBITDA 48.6, volume 5.2, price 2.8, mix -1.4, COGS -3.6 and OpEx -2.1. Current year EBITDA works out at 49.5.">
+            </picture>
+            <figcaption class="note">The profit bridge workbook. Sample figures, CAD millions.</figcaption>
+          </figure>
         </div>
         <div class="plate">
           <h3 class="count">6 Python scripts</h3>
@@ -167,6 +172,10 @@
             <li>Unit economics</li>
             <li>Ontario self-employment tax, 2026 <small>Prints an illustration. Not tax advice.</small></li>
           </ul>
+          <figure class="fourth">
+            <div class="crop units"><img src="assets/exhibit-studio/script-unit-economics.svg" width="920" height="460" alt="The unit economics chart saved by a script: revenue per customer 120.0, delivery -28.0, fees -3.6, support -6.0, leaving a contribution of 82.4."></div>
+            <figcaption class="note">Unit economics. Sample figures.</figcaption>
+          </figure>
         </div>
       </div>
 
@@ -174,13 +183,17 @@
         <div class="paper">
           <h3>Profit bridge</h3>
           <p class="ask">What moved profit?</p>
-          <p>Volume and price added 8.0. Mix, COGS and OpEx took back 7.1. The workbook and a script each draw this bridge.</p>
-          <img class="chart-shot" src="assets/exhibit-studio/workbook-bridge-chart.webp" width="1026" height="462" alt="The chart in the profit bridge workbook, titled Profit bridge: bronze adds, black takes away. It runs from 48.6 in the prior year to 49.5 in the current year.">
-          <p class="note">Sample figures, CAD millions.</p>
+          <p>In this sample, volume and price added 8.0. Mix, COGS and OpEx took back 7.1. The workbook and a script both draw it.</p>
+          <figure class="shot chart-shot">
+            <img src="assets/exhibit-studio/workbook-bridge-chart.webp" width="1026" height="462" alt="The chart in the profit bridge workbook, titled Profit bridge: bronze adds, black takes away. It runs from 48.6 in the prior year to 49.5 in the current year.">
+            <figcaption class="note">Sample figures, CAD millions.</figcaption>
+          </figure>
         </div>
         <div class="plate">
-          <div class="pan"><div class="crop bridge-chart"><img src="assets/exhibit-studio/script-profit-bridge.svg" width="920" height="460" alt="The same bridge as the script saves it: prior year 48.6, volume +5.2, price +2.8, mix -1.4, COGS -3.6, OpEx -2.1, current year 49.5. Sample figures."></div></div>
-          <p class="swipe">Swipe for the rest.</p>
+          <figure>
+            <div class="pan"><div class="crop bridge-chart"><img src="assets/exhibit-studio/script-profit-bridge.svg" width="920" height="460" alt="The same bridge as the script saves it: prior year 48.6, volume +5.2, price +2.8, mix -1.4, COGS -3.6, OpEx -2.1, current year 49.5."></div></div>
+            <figcaption class="note">Profit bridge. Sample figures, CAD millions.<span class="swipe" aria-hidden="true">Swipe</span></figcaption>
+          </figure>
         </div>
       </div>
 
@@ -188,12 +201,17 @@
         <div class="paper">
           <h3>Valuation</h3>
           <p class="ask">What is the business worth?</p>
-          <p>An enterprise value of 312.6, at a 9.5% discount rate and 2.5% terminal growth. The workbook also has the DCF behind it, over 1 to 10 years, and a tornado driver chart.</p>
-          <div class="crop grid-shot"><img src="assets/exhibit-studio/workbook-rate-grid.webp" width="1066" height="451" alt="The rate grid in the valuation workbook: enterprise value by discount rate and terminal growth, with the 312.6 base case outlined."></div>
-          <p class="note">Sample figures.</p>
+          <p>An enterprise value of 312.6 in this sample, at a 9.5% discount rate and 2.5% terminal growth. The workbook also has the DCF behind it, over 1 to 10 years, and a tornado driver chart.</p>
+          <figure class="shot">
+            <div class="crop grid-shot"><img src="assets/exhibit-studio/workbook-rate-grid.webp" width="1066" height="451" alt="The rate grid in the valuation workbook: enterprise value by discount rate and terminal growth, with the 312.6 base case outlined."></div>
+            <figcaption class="note">Sample figures.</figcaption>
+          </figure>
         </div>
         <div class="plate">
-          <div class="crop matrix"><img src="assets/exhibit-studio/script-valuation-matrix.svg" width="920" height="520" alt="The same grid as the valuation script saves it, gold on near-black, with the range each driver covers. Sample figures."></div>
+          <figure>
+            <div class="crop matrix"><img src="assets/exhibit-studio/script-valuation-matrix.svg" width="920" height="520" alt="The same grid as the valuation script saves it, gold on near-black, with the range each driver covers."></div>
+            <figcaption class="note">Valuation. Sample figures.</figcaption>
+          </figure>
         </div>
       </div>
 
@@ -201,11 +219,13 @@
         <div class="paper">
           <h3>Cash runway</h3>
           <p class="ask">When does the cash run out?</p>
-          <p>In month 11, where the cash line crosses zero. The workbook covers 48 months, finds that month and charts it.</p>
-          <p class="note">Sample figures.</p>
+          <p>In month 11 of this sample, where the cash line crosses zero. The workbook covers 48 months, finds that month and charts it.</p>
         </div>
         <div class="plate">
-          <div class="crop runway"><img src="assets/exhibit-studio/script-runway.svg" width="920" height="460" alt="The cash runway chart saved by a script: a gold line falls through zero at month 11. Sample figures."></div>
+          <figure>
+            <div class="crop runway"><img src="assets/exhibit-studio/script-runway.svg" width="920" height="460" alt="The cash runway chart saved by a script: a gold line falls through zero at month 11."></div>
+            <figcaption class="note">Cash runway. Sample figures.</figcaption>
+          </figure>
         </div>
       </div>
     </div>
@@ -269,81 +289,83 @@
       <div><dt>A prompt for each</dt><dd>They work with Claude, Cursor or Codex. Design tokens and one Claude skill for the whole kit are included too.</dd></div>
     </dl>
 
-    <!-- One component, both themes, stacked. site.js moves the seam between them. -->
-    <div class="wipe">
-      <div class="cap">
-        <h3><span class="no">1</span> Ledger</h3>
-        <p class="ask">Did we beat the budget?</p>
-        <p>Yes. Operating profit reached 1,393, which is 98 over.</p>
-        <p class="themes">Two themes: Obsidian and Parchment.<span class="themes-hint" hidden> Drag the gold line to compare.</span></p>
-      </div>
-      <div class="band">
-        <div class="layer on-dark">
-          <img src="assets/ui-kit/ledger-obsidian.webp" width="1724" height="788" alt="Ledger, shown half in each theme: actual against budget from product revenue down to operating profit of 1,393, with variances marked F or U. Sample data.">
-          <p class="theme-name">Obsidian</p>
-        </div>
-        <div class="layer on-paper" aria-hidden="true">
-          <img src="assets/ui-kit/ledger-parchment.webp" width="1724" height="788" alt="">
-          <p class="theme-name">Parchment</p>
-        </div>
-        <span class="seam" data-min="4" data-max="96"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 16v12l-8-6zM27 16v12l8-6z"/></svg></span>
-      </div>
-    </div>
-
-    <div class="sheet wrap">
-      <figure class="specimen">
+    <!-- Each row is a caption and a picture. show is how much of the picture, in its own pixels, a phone shows before a swipe. base is where its title sits, so the caption can share the line. -->
+    <div class="sheet">
+      <!-- One component, both themes, stacked. site.js moves the seam between them. -->
+      <figure class="specimen ledger" style="--show:1080">
         <figcaption class="cap">
-          <h3><span class="no">2</span> KPI Ticker</h3>
+          <h3><span class="no">1</span>Ledger<span class="swipe" aria-hidden="true">Swipe</span></h3>
+          <p class="ask">Did we beat the budget?</p>
+          <p>Yes. Operating profit reached 1,393, against a budget of 1,295.</p>
+          <p class="themes">Two themes: Obsidian and Parchment.<span class="themes-hint" hidden> Drag the gold handle to compare.</span></p>
+        </figcaption>
+        <div class="pan">
+          <div class="band">
+            <div class="layer on-dark">
+              <img src="assets/ui-kit/ledger-obsidian.webp" width="1724" height="788" alt="Ledger, shown half in each theme: actual against budget from product revenue down to operating profit of 1,393, with variances marked F or U. Sample data.">
+              <p class="theme-name">Obsidian</p>
+            </div>
+            <div class="layer on-paper" aria-hidden="true">
+              <img src="assets/ui-kit/ledger-parchment.webp" width="1724" height="788" alt="">
+              <p class="theme-name">Parchment</p>
+            </div>
+            <span class="seam" data-min="4" data-max="96"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 16v12l-8-6zM27 16v12l8-6z"/></svg></span>
+          </div>
+        </div>
+      </figure>
+      <figure class="specimen sensitivity" style="--show:1150">
+        <figcaption class="cap">
+          <h3><span class="no">2</span>Sensitivity<span class="swipe" aria-hidden="true">Swipe</span></h3>
+          <p class="ask">What is the business worth?</p>
+          <p>1,577 in the base case. Tinted cells are 1,500 or more.</p>
+        </figcaption>
+        <div class="pan"><img class="in-dark" src="assets/ui-kit/sensitivity-obsidian.webp" width="1724" height="744" alt="Sensitivity: a grid of values by discount rate and long-term growth, with the 1,577 base case ruled in gold. Sample data."><img class="in-light" src="assets/ui-kit/sensitivity-parchment.webp" width="1724" height="744" alt="Sensitivity: a grid of values by discount rate and long-term growth, with the 1,577 base case ruled in bronze. Sample data."></div>
+      </figure>
+      <figure class="specimen" style="--show:862">
+        <figcaption class="cap">
+          <h3><span class="no">3</span>KPI Ticker<span class="swipe" aria-hidden="true">Swipe</span></h3>
           <p class="ask">How is the quarter going?</p>
-          <p>Revenue is up 4.1%. Gross margin is down 1.2 points. <span class="swipe">Swipe for the rest.</span></p>
+          <p>Revenue is up 4.1%. Gross margin is down 1.2 points.</p>
         </figcaption>
         <div class="pan"><img src="assets/ui-kit/kpi-ticker-obsidian.webp" width="1724" height="420" alt="KPI Ticker: revenue $6,185k, gross margin 60.0%, operating profit $1,393k and 41 days to collect, each with its change on last quarter. Sample data."></div>
       </figure>
-      <figure class="specimen">
+      <figure class="specimen" style="--base:66">
         <figcaption class="cap">
-          <h3><span class="no">3</span> Readout</h3>
+          <h3><span class="no">4</span>Readout</h3>
           <p class="ask">How much cash is on hand?</p>
           <p>$48,210 thousand, in this sample.</p>
         </figcaption>
         <div class="pan"><div class="fit"><img src="assets/ui-kit/readout-obsidian.webp" width="1724" height="482" alt="Readout: cash on hand of $48,210 thousand, spelled out in gold squares on a dot matrix. Sample data."></div></div>
       </figure>
-      <figure class="specimen">
+      <figure class="specimen" style="--show:950">
         <figcaption class="cap">
-          <h3><span class="no">4</span> Bridge</h3>
+          <h3><span class="no">5</span>Bridge<span class="swipe" aria-hidden="true">Swipe</span></h3>
           <p class="ask">What moved operating profit?</p>
-          <p>Price added 310 and volume 265. Mix and costs took most of it back. <span class="swipe">Swipe for the rest.</span></p>
+          <p>Price added 310, volume 265. Mix and costs took most back.</p>
         </figcaption>
         <div class="pan"><img src="assets/ui-kit/bridge-obsidian.webp" width="1724" height="826" alt="Bridge: operating profit from 1,295 last year to 1,393 this year, with green steps up and red steps down. Sample data."></div>
       </figure>
-      <figure class="specimen variance">
+      <figure class="specimen" style="--show:1060">
         <figcaption class="cap">
-          <h3><span class="no">5</span> Variance Table</h3>
+          <h3><span class="no">6</span>Variance Table<span class="swipe" aria-hidden="true">Swipe</span></h3>
           <p class="ask">Which departments overspent?</p>
-          <p>Support and Sales. The other four came in under budget. <span class="swipe">Swipe for the rest.</span></p>
+          <p>Support and Sales. The other four came in under budget.</p>
         </figcaption>
         <div class="pan"><img src="assets/ui-kit/variance-table-obsidian.webp" width="1724" height="804" alt="Variance Table: operating costs by department against budget, sorted by variance, with a bar for each row. Sample data."></div>
       </figure>
-      <figure class="specimen">
+      <figure class="specimen" style="--show:1090;--base:105">
         <figcaption class="cap">
-          <h3><span class="no">6</span> Precision Slider</h3>
+          <h3><span class="no">7</span>Precision Slider<span class="swipe" aria-hidden="true">Swipe</span></h3>
           <p class="ask">What if the rate moves?</p>
-          <p>Low 8.0%, base 9.0%, high 11.0%. Sample rates. <span class="swipe">Swipe for the rest.</span></p>
+          <p>Low 8.0%, base 9.0%, high 11.0%. Sample rates.</p>
         </figcaption>
         <div class="pan"><img src="assets/ui-kit/precision-slider-obsidian.webp" width="1724" height="400" alt="Precision Slider: a discount rate of 9.0% on a ruled scale from 6.0% to 14.0%, with low, base and high marks. Sample data."></div>
       </figure>
-      <figure class="specimen sensitivity">
+      <figure class="specimen" style="--show:940;--base:68">
         <figcaption class="cap">
-          <h3><span class="no">7</span> Sensitivity</h3>
-          <p class="ask">What is the business worth?</p>
-          <p>1,500 or more in every tinted cell. <span class="swipe">Swipe for the rest.</span></p>
-        </figcaption>
-        <div class="pan"><img class="in-dark" src="assets/ui-kit/sensitivity-obsidian.webp" width="1724" height="744" alt="Sensitivity: a grid of values by discount rate and long-term growth, with the 1,577 base case ruled in gold. Sample data."><img class="in-light" src="assets/ui-kit/sensitivity-parchment.webp" width="1724" height="744" alt="Sensitivity: a grid of values by discount rate and long-term growth, with the 1,577 base case ruled in bronze. Sample data."></div>
-      </figure>
-      <figure class="specimen">
-        <figcaption class="cap">
-          <h3><span class="no">8</span> Command Palette</h3>
+          <h3><span class="no">8</span>Command Palette<span class="swipe" aria-hidden="true">Swipe</span></h3>
           <p class="ask">Where is the profit bridge?</p>
-          <p>The first command on the list. <span class="swipe">Swipe for the rest.</span></p>
+          <p>The first command on the list.</p>
         </figcaption>
         <div class="pan"><img src="assets/ui-kit/command-palette-obsidian.webp" width="1724" height="970" alt="Command Palette: a search field above grouped commands, with Open profit bridge selected."></div>
       </figure>
@@ -353,7 +375,7 @@
 
     <div class="checkout wrap">
       <div class="cap">
-        <h3><span class="no">9</span> Dither Field</h3>
+        <h3><span class="no">9</span>Dither Field</h3>
         <p>A gold pixel shader in WebGL. Studio only.</p>
       </div>
       <a class="offer" href="https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy"><span class="offer-name">Buy <span class="vh">UI Kit </span>Solo</span> <span class="offer-for">1 to 8, one person</span> <b>$29</b></a>
@@ -372,7 +394,7 @@
       <svg class="trails" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g transform="translate(470 265) scale(-1 1)"><g class="ma"><circle r="260" transform="rotate(124)" pathLength="24"/><circle r="313" transform="rotate(96)" pathLength="24"/><circle r="369" transform="rotate(239)" pathLength="24"/><circle r="374" transform="rotate(83)" pathLength="24"/><circle r="405" transform="rotate(211)" pathLength="24"/><circle r="411" transform="rotate(340)" pathLength="24"/><circle r="414" transform="rotate(200)" pathLength="24"/><circle r="471" transform="rotate(11)" pathLength="24"/><circle r="535" transform="rotate(176)" pathLength="24"/></g><g class="mb"><circle r="7" transform="rotate(252)" pathLength="24"/><circle r="146" transform="rotate(67)" pathLength="24"/><circle r="252" transform="rotate(330)" pathLength="24"/><circle r="262" transform="rotate(44)" pathLength="24"/><circle r="269" transform="rotate(276)" pathLength="24"/><circle r="274" transform="rotate(269)" pathLength="24"/><circle r="284" transform="rotate(288)" pathLength="24"/><circle r="308" transform="rotate(280)" pathLength="24"/><circle r="309" transform="rotate(125)" pathLength="24"/><circle r="323" transform="rotate(89)" pathLength="24"/><circle r="334" transform="rotate(112)" pathLength="24"/><circle r="336" transform="rotate(244)" pathLength="24"/><circle r="347" transform="rotate(27)" pathLength="24"/><circle r="354" transform="rotate(21)" pathLength="24"/><circle r="413" transform="rotate(354)" pathLength="24"/><circle r="425" transform="rotate(215)" pathLength="24"/><circle r="439" transform="rotate(259)" pathLength="24"/><circle r="451" transform="rotate(243)" pathLength="24"/><circle r="458" transform="rotate(344)" pathLength="24"/><circle r="460" transform="rotate(231)" pathLength="24"/><circle r="475" transform="rotate(96)" pathLength="24"/><circle r="486" transform="rotate(200)" pathLength="24"/><circle r="500" transform="rotate(273)" pathLength="24"/><circle r="506" transform="rotate(258)" pathLength="24"/><circle r="515" transform="rotate(338)" pathLength="24"/><circle r="523" transform="rotate(216)" pathLength="24"/><circle r="535" transform="rotate(176)" pathLength="24"/><circle r="535" transform="rotate(231)" pathLength="24"/><circle r="537" transform="rotate(40)" pathLength="24"/></g><g class="mc"><circle r="114" transform="rotate(295)" pathLength="24"/><circle r="159" transform="rotate(15)" pathLength="24"/><circle r="167" transform="rotate(60)" pathLength="24"/><circle r="179" transform="rotate(328)" pathLength="24"/><circle r="206" transform="rotate(2)" pathLength="24"/><circle r="219" transform="rotate(308)" pathLength="24"/><circle r="223" transform="rotate(33)" pathLength="24"/><circle r="236" transform="rotate(79)" pathLength="24"/><circle r="242" transform="rotate(261)" pathLength="24"/><circle r="248" transform="rotate(147)" pathLength="24"/><circle r="259" transform="rotate(339)" pathLength="24"/><circle r="269" transform="rotate(162)" pathLength="24"/><circle r="285" transform="rotate(142)" pathLength="24"/><circle r="286" transform="rotate(59)" pathLength="24"/><circle r="291" transform="rotate(313)" pathLength="24"/><circle r="293" transform="rotate(317)" pathLength="24"/><circle r="296" transform="rotate(278)" pathLength="24"/><circle r="303" transform="rotate(106)" pathLength="24"/><circle r="305" transform="rotate(22)" pathLength="24"/><circle r="314" transform="rotate(247)" pathLength="24"/><circle r="329" transform="rotate(200)" pathLength="24"/><circle r="332" transform="rotate(281)" pathLength="24"/><circle r="337" transform="rotate(1)" pathLength="24"/><circle r="352" transform="rotate(358)" pathLength="24"/><circle r="353" transform="rotate(147)" pathLength="24"/><circle r="365" transform="rotate(312)" pathLength="24"/><circle r="381" transform="rotate(266)" pathLength="24"/><circle r="386" transform="rotate(155)" pathLength="24"/><circle r="388" transform="rotate(234)" pathLength="24"/><circle r="388" transform="rotate(113)" pathLength="24"/><circle r="394" transform="rotate(154)" pathLength="24"/><circle r="398" transform="rotate(347)" pathLength="24"/><circle r="405" transform="rotate(25)" pathLength="24"/><circle r="415" transform="rotate(243)" pathLength="24"/><circle r="419" transform="rotate(123)" pathLength="24"/><circle r="424" transform="rotate(334)" pathLength="24"/><circle r="433" transform="rotate(136)" pathLength="24"/><circle r="436" transform="rotate(234)" pathLength="24"/><circle r="439" transform="rotate(305)" pathLength="24"/><circle r="446" transform="rotate(134)" pathLength="24"/><circle r="449" transform="rotate(213)" pathLength="24"/><circle r="450" transform="rotate(214)" pathLength="24"/><circle r="456" transform="rotate(65)" pathLength="24"/><circle r="470" transform="rotate(39)" pathLength="24"/><circle r="471" transform="rotate(244)" pathLength="24"/><circle r="476" transform="rotate(72)" pathLength="24"/><circle r="478" transform="rotate(331)" pathLength="24"/><circle r="489" transform="rotate(31)" pathLength="24"/><circle r="512" transform="rotate(150)" pathLength="24"/><circle r="516" transform="rotate(187)" pathLength="24"/><circle r="521" transform="rotate(7)" pathLength="24"/><circle r="522" transform="rotate(61)" pathLength="24"/><circle r="524" transform="rotate(120)" pathLength="24"/><circle r="527" transform="rotate(5)" pathLength="24"/></g><g class="md"><circle r="31" transform="rotate(27)" pathLength="24"/><circle r="34" transform="rotate(273)" pathLength="24"/><circle r="73" transform="rotate(39)" pathLength="24"/><circle r="80" transform="rotate(146)" pathLength="24"/><circle r="112" transform="rotate(54)" pathLength="24"/><circle r="113" transform="rotate(348)" pathLength="24"/><circle r="132" transform="rotate(73)" pathLength="24"/><circle r="162" transform="rotate(259)" pathLength="24"/><circle r="172" transform="rotate(15)" pathLength="24"/><circle r="182" transform="rotate(353)" pathLength="24"/><circle r="186" transform="rotate(102)" pathLength="24"/><circle r="190" transform="rotate(117)" pathLength="24"/><circle r="218" transform="rotate(216)" pathLength="24"/><circle r="233" transform="rotate(319)" pathLength="24"/><circle r="248" transform="rotate(343)" pathLength="24"/><circle r="249" transform="rotate(282)" pathLength="24"/><circle r="266" transform="rotate(324)" pathLength="24"/><circle r="272" transform="rotate(214)" pathLength="24"/><circle r="277" transform="rotate(238)" pathLength="24"/><circle r="287" transform="rotate(324)" pathLength="24"/><circle r="289" transform="rotate(50)" pathLength="24"/><circle r="291" transform="rotate(186)" pathLength="24"/><circle r="303" transform="rotate(316)" pathLength="24"/><circle r="308" transform="rotate(347)" pathLength="24"/><circle r="321" transform="rotate(272)" pathLength="24"/><circle r="322" transform="rotate(89)" pathLength="24"/><circle r="323" transform="rotate(89)" pathLength="24"/><circle r="343" transform="rotate(246)" pathLength="24"/><circle r="351" transform="rotate(74)" pathLength="24"/><circle r="362" transform="rotate(264)" pathLength="24"/><circle r="365" transform="rotate(228)" pathLength="24"/><circle r="372" transform="rotate(243)" pathLength="24"/><circle r="374" transform="rotate(323)" pathLength="24"/><circle r="375" transform="rotate(249)" pathLength="24"/><circle r="383" transform="rotate(226)" pathLength="24"/><circle r="385" transform="rotate(236)" pathLength="24"/><circle r="386" transform="rotate(237)" pathLength="24"/><circle r="389" transform="rotate(346)" pathLength="24"/><circle r="389" transform="rotate(228)" pathLength="24"/><circle r="389" transform="rotate(313)" pathLength="24"/><circle r="393" transform="rotate(273)" pathLength="24"/><circle r="401" transform="rotate(296)" pathLength="24"/><circle r="402" transform="rotate(45)" pathLength="24"/><circle r="404" transform="rotate(76)" pathLength="24"/><circle r="405" transform="rotate(200)" pathLength="24"/><circle r="409" transform="rotate(327)" pathLength="24"/><circle r="415" transform="rotate(48)" pathLength="24"/><circle r="420" transform="rotate(295)" pathLength="24"/><circle r="424" transform="rotate(6)" pathLength="24"/><circle r="430" transform="rotate(295)" pathLength="24"/><circle r="431" transform="rotate(164)" pathLength="24"/><circle r="438" transform="rotate(41)" pathLength="24"/><circle r="444" transform="rotate(155)" pathLength="24"/><circle r="447" transform="rotate(266)" pathLength="24"/><circle r="448" transform="rotate(102)" pathLength="24"/><circle r="448" transform="rotate(221)" pathLength="24"/><circle r="449" transform="rotate(336)" pathLength="24"/><circle r="466" transform="rotate(331)" pathLength="24"/><circle r="468" transform="rotate(202)" pathLength="24"/><circle r="468" transform="rotate(2)" pathLength="24"/><circle r="474" transform="rotate(276)" pathLength="24"/><circle r="475" transform="rotate(247)" pathLength="24"/><circle r="477" transform="rotate(1)" pathLength="24"/><circle r="481" transform="rotate(316)" pathLength="24"/><circle r="482" transform="rotate(9)" pathLength="24"/><circle r="484" transform="rotate(59)" pathLength="24"/><circle r="485" transform="rotate(21)" pathLength="24"/><circle r="489" transform="rotate(6)" pathLength="24"/><circle r="489" transform="rotate(150)" pathLength="24"/><circle r="490" transform="rotate(133)" pathLength="24"/><circle r="496" transform="rotate(15)" pathLength="24"/><circle r="499" transform="rotate(230)" pathLength="24"/><circle r="505" transform="rotate(351)" pathLength="24"/><circle r="513" transform="rotate(127)" pathLength="24"/><circle r="517" transform="rotate(256)" pathLength="24"/><circle r="518" transform="rotate(281)" pathLength="24"/><circle r="523" transform="rotate(318)" pathLength="24"/><circle r="525" transform="rotate(352)" pathLength="24"/><circle r="531" transform="rotate(234)" pathLength="24"/><circle r="536" transform="rotate(178)" pathLength="24"/><circle r="539" transform="rotate(57)" pathLength="24"/></g></g></svg>
       <figcaption>
         <p class="exposure">Exposure <span class="drag" data-value="3" data-min="0.5" data-max="24">3 hours</span></p>
-        <p>Star trails</p>
+        <p>Star trails: each arc is how far one star moves in that time. Drawn for this page, not part of the skill.</p>
       </figcaption>
     </figure>
   </section>
