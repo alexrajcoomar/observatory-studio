@@ -1,6 +1,6 @@
 /* Observatory Studio storefront.
    Colour rule: gold only marks something you can move or something you can buy.
-   Layout rule: light and dark meet on a seam. Neither one ever sits inside the other. */
+   Layout rule: workbooks sit on paper, script charts sit on dark, and the two meet on one seam. */
 
 @font-face { font-family: "Inria Serif"; src: url("fonts/inria-serif.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Special Gothic"; src: url("fonts/special-gothic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
