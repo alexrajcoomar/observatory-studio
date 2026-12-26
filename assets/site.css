@@ -124,7 +124,7 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 .exhibit-title { font-family: var(--serif); font-size: clamp(21px, 6.2vw, 24px); line-height: 1.2; min-height: 2.4em; }
 .exhibit-sub { color: var(--muted); font-size: 15px; }
 
-.plot { --lab: 44px; --cols: 8px; position: relative; display: grid; grid-template-columns: repeat(6, 1fr); column-gap: var(--cols); height: clamp(190px, 27svh, 320px); margin-top: 40px; border-bottom: 2px solid var(--ink); }
+.plot { --lab: 44px; --cols: 8px; position: relative; display: grid; grid-template-columns: repeat(6, 1fr); column-gap: var(--cols); height: clamp(190px, 27vh, 320px); height: clamp(190px, 27svh, 320px); margin-top: 40px; border-bottom: 2px solid var(--ink); }
 .col { position: relative; --lo: min(var(--from), var(--to)); --hi: max(var(--from), var(--to)); --lean: clamp(-1, (var(--to) - var(--from)) / 60, 1); }
 .bar { position: absolute; inset-inline: 0; bottom: calc(var(--lo) / var(--max) * 100%); height: max(2px, calc((var(--hi) - var(--lo)) / var(--max) * 100%)); background: var(--ink); }
 .up .bar { background: var(--up); }
@@ -136,7 +136,7 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 .name { position: absolute; top: 100%; left: 0; padding-top: 10px; font-size: clamp(11px, 3.35vw, 13px); line-height: 1.2; color: var(--muted); }
 .total .name { color: var(--ink); }
 
-.drag { color: var(--gold); cursor: ns-resize; user-select: none; -webkit-user-select: none; touch-action: none; text-decoration: underline dotted 1.5px; text-underline-offset: 0.24em; }
+.drag { color: var(--gold); cursor: ns-resize; user-select: none; -webkit-user-select: none; touch-action: none; text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; }
 .value.drag { min-width: 44px; padding-bottom: 6px; }
 .drag::after { content: ""; flex: none; width: max(6px, 0.34em); height: max(12px, 0.68em); background: currentColor; clip-path: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%); }
 .dragging, .dragging * { cursor: ns-resize !important; }
@@ -144,7 +144,7 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 
 .exhibit-foot { display: flex; justify-content: space-between; align-items: start; gap: var(--gap); min-height: 44px; margin-top: 44px; font-size: 15px; color: var(--muted); }
 .hint { padding-top: 10px; }
-.reset { min-height: 44px; padding: 0 2px; color: var(--ink); text-decoration: underline 1px; text-underline-offset: 5px; }
+.reset { min-height: 44px; padding: 0 2px; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 @media (hover: none) { .keys { display: none; } }
 
 .settle .bar { transition: bottom 0.48s var(--ease), height 0.48s var(--ease); }
@@ -164,16 +164,16 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 
 .shelf { display: grid; gap: 28px var(--gap); margin-top: 12px; }
 .shelf-name { font-family: var(--serif); font-size: clamp(24px, 2vw, 28px); line-height: 1.15; }
-.shelf-name a { padding-block: 9px; text-decoration: underline 1px transparent; text-underline-offset: 6px; transition: text-decoration-color 0.12s; }
+.shelf-name a { padding-block: 9px; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: text-decoration-color 0.12s; }
 .shelf-name a:hover { text-decoration-color: currentColor; }
 .shelf-name a::after { content: "\00a0\2193"; content: "\00a0\2193" / ""; font-family: var(--sans); font-size: 0.68em; color: var(--muted); }
 .shelf-what { margin: 4px 0 12px; color: var(--muted); font-size: 16px; line-height: 1.4; }
 .offer { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 10px; min-height: 46px; border-top: 1px solid var(--line); text-decoration: none; line-height: 1.2; }
 .offer-name { font-weight: 600; }
 .offer-for { color: var(--muted); font-size: 16px; }
-.offer b, .prices b { color: var(--gold); font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums lining-nums; text-decoration: underline 1.5px; text-underline-offset: 0.2em; }
+.offer b, .prices b { color: var(--gold); font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums lining-nums; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
 .offer:hover b, .prices a:hover b { color: var(--gold-hover); text-decoration-thickness: 3px; }
-.offer:hover .offer-name { text-decoration: underline 1px; text-underline-offset: 5px; }
+.offer:hover .offer-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .is-free b, .is-free:hover b, .prices .is-free:hover b { color: var(--ink); }
 
 /* Products. The running head waits behind the product header and shows once the header has scrolled away. */
@@ -204,10 +204,9 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 .paper, .plate { background: var(--bg); color: var(--ink); padding: 36px var(--edge); }
 .paper img { mix-blend-mode: multiply; }
 .row p { max-width: 46ch; }
-.row h3 + p { margin-top: 8px; }
 .row .note { margin-top: 10px; }
 
-.cap h3 + p { margin-top: 8px; }
+.row h3 + p, .cap h3 + p { margin-top: 8px; }
 .cap p + p:not(.note, .ask + p) { margin-top: 10px; }
 
 .inputs { width: min(100%, 333px); margin-top: 22px; }
@@ -218,7 +217,7 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 /* Crops are given in the units of the source image: --iw is its width, then the box to show. */
 .crop { position: relative; overflow: hidden; aspect-ratio: var(--w) / var(--h); }
 .crop img { position: absolute; max-width: none; width: calc(var(--iw) / var(--w) * 100%); left: calc(var(--x) / var(--w) * -100%); top: calc(var(--y) / var(--h) * -100%); }
-.matrix { --iw: 920; --x: 44; --y: 38; --w: 306; --h: 272; }
+.matrix { --iw: 920; --x: 44; --y: 38; --w: 306; --h: 272; max-width: 420px; }
 .grid-shot { --iw: 1525; --x: 0; --y: 205; --w: 1044; --h: 440; margin-top: 24px; }
 .runway .crop { --iw: 920; --x: 56; --y: 34; --w: 420; --h: 330; }
 
@@ -226,7 +225,7 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 .bridge .paper { padding-top: 0; padding-right: 0; padding-bottom: 24px; }
 .bridge .plate { padding-left: 0; }
 .bridge-start { width: 100%; }
-.bridge-end { --s: calc((100cqi - var(--edge)) / 346); position: relative; overflow: hidden; width: calc(346 * var(--s)); height: calc(386 * var(--s)); }
+.bridge-end { --s: min(1.09px, calc((100cqi - var(--edge)) / 346)); position: relative; overflow: hidden; width: calc(346 * var(--s)); height: calc(386 * var(--s)); }
 .bridge-end img { position: absolute; max-width: none; width: calc(920 * var(--s)); left: calc(-533.7 * var(--s)); top: calc(-60 * var(--s)); }
 .bridge .cap { padding: 20px 0 0 var(--edge); }
 
@@ -254,6 +253,7 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 /* On narrow screens a component keeps its reading size and can be swiped sideways inside its own frame. */
 .pan { overflow-x: auto; overscroll-behavior-x: contain; margin-right: calc(-1 * var(--gutter)); scrollbar-width: none; }
 .pan img { width: 680px; max-width: none; }
+.variance .pan img { width: 606px; }
 
 /* The wipe: two copies of one component, one in each theme, and a seam that says how much of each to show.
    --at is empty until somebody drags the seam. Until then it rests between two columns of the table. */
@@ -314,7 +314,7 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 .prices-name { font-weight: 600; }
 .prices-for { grid-row: 2; color: var(--muted); font-size: 16px; }
 .prices b { grid-area: 1 / 2 / 3 / 3; font-size: 32px; }
-.prices a:hover .prices-name { text-decoration: underline 1px; text-underline-offset: 5px; }
+.prices a:hover .prices-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 .foot { display: grid; gap: 12px var(--gap); margin-top: var(--section); padding-block: 28px 40px; border-top: 2px solid var(--ink); }
 .foot-note { color: var(--muted); font-size: 16px; }
@@ -324,10 +324,10 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
   .long { display: none; }
   .kit .ask, .kit .ask + p { display: inline; }
   .kit .cap h3 { margin-bottom: 6px; }
-  /* The dot matrix fits whole: only its empty left end is cropped. */
+  /* The dot matrix fits whole. Only its heading and its empty left end are cropped. */
   .readout .pan { position: relative; margin-right: 0; aspect-ratio: 1436 / 324; overflow: hidden; }
   .readout .pan img { position: absolute; width: calc(1724 / 1436 * 100%); left: calc(-288 / 1436 * 100%); top: calc(-128 / 324 * 100%); }
-  .running { --running: 60px; height: 60px; }
+  :root { --running: 60px; }
   .running .btn { padding-inline: 12px; }
 }
 
@@ -343,19 +343,20 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
   .name { font-size: clamp(14px, 1.3vw, 17px); }
   .exhibit-title { min-height: 1.2em; font-size: clamp(24px, 2.4vw, 32px); }
   .shelf li { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
+  .layer .pan img { width: 150%; }
+  .wipe > * { --rest: calc(var(--wrap) * 0.764); }
 }
 
 @media (min-width: 720px) {
   .pan { margin-right: 0; }
-  .pan img, .layer .pan img { width: 100%; }
+  .pan img, .variance .pan img, .layer .pan img { width: 100%; }
   .wipe > * { --rest: calc(var(--wrap) * 0.509); }
   .theme-name { display: block; }
   .runway .crop { --x: 40; --w: 860; --h: 350; }
   .bridge-start { width: min(100%, 560px); margin-left: auto; }
-  .bridge-end { --s: 1.09px; }
   .bridge .plate { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 36px; }
   .bridge .cap { padding: 0; }
-  .matrix { --w: 466; }
+  .matrix { --w: 466; max-width: 640px; }
   .grid-shot { --y: 0; --w: 1525; --h: 645; }
   .box { grid-template-columns: repeat(3, 1fr); }
   .dither img { width: 942px; left: calc(50% - 471px); height: 400px; }
@@ -375,8 +376,8 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
   .hero { padding-top: 16px; }
 
   .plot { --cols: var(--gap); }
-  .shelf { grid-template-columns: repeat(3, 1fr); }
-  .shelf li { display: block; }
+  .shelf { grid-template-columns: repeat(3, 1fr); row-gap: 0; }
+  .shelf li { grid-row: span 2; grid-template-columns: none; grid-template-rows: subgrid; }
 
   /* Every two-column section shares one axis: the seam, plus the margin inside it. */
   .head > .wrap, .close { grid-template-columns: calc(100% * var(--share) + var(--inner)) minmax(0, 1fr); }
@@ -400,7 +401,6 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
   .row.checkout .offer { border-top: 1px solid var(--line); }
 
   .runway .crop { --x: 56; --w: 560; --h: 330; margin-right: calc(-1 * var(--edge)); }
-
 
   .free { --side: max(var(--gutter), (100% - 1280px) / 2); grid-template-columns: var(--side) calc((100% - 2 * var(--side)) * var(--share) + var(--inner)) minmax(0, 1fr) var(--side); gap: 0; }
   .free-text { grid-column: 2; width: auto; margin: 0 calc(2 * var(--inner)) 0 0; }
