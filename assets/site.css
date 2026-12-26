@@ -294,9 +294,8 @@ h1 em.again { cursor: pointer; }
 /* Crops are given in the units of the source image: --iw is its width, then the box to show. */
 .crop { position: relative; overflow: hidden; aspect-ratio: var(--w) / var(--h); }
 .crop img { position: absolute; max-width: none; width: calc(var(--iw) / var(--w) * 100%); left: calc(var(--x) / var(--w) * -100%); top: calc(var(--y) / var(--h) * -100%); }
-.bridge-chart { --iw: 920; --x: 30; --y: 4; --w: 840; --h: 442; width: 760px; }
-.matrix { --iw: 920; --x: 30; --y: 6; --w: 322; --h: 306; max-width: 420px; }
-.runway { --iw: 920; --x: 30; --y: 4; --w: 870; --h: 396; width: 725px; }
+.bridge-chart, .runway { --iw: 920; --x: 0; --y: 0; --w: 920; --h: 540; width: 760px; }
+.matrix { --iw: 920; --x: 24; --y: 98; --w: 474; --h: 368; max-width: 474px; }
 .grid-shot { --iw: 1525; --x: 0; --y: 205; --w: 1525; --h: 440; width: 520px; }
 
 /* What follows the spread belongs to both halves, so it returns to the page. */
@@ -501,7 +500,7 @@ h1 em.again { cursor: pointer; }
   .band { --rest: 0.509; }
   .layer { padding-bottom: 60px; }
   .slide { display: block; margin-inline: var(--side); }
-  .matrix { --w: 480; max-width: 640px; }
+  .matrix { --x: 0; --y: 0; --w: 920; --h: 540; max-width: none; }
   .grid-shot { --y: 0; --h: 645; }
   .box { grid-template-columns: repeat(3, 1fr); }
   .dither img { width: 942px; left: calc(50% - 471px); height: 400px; }
@@ -572,7 +571,7 @@ h1 em.again { cursor: pointer; }
   .box, .checkout { grid-template-columns: calc(100% * var(--share) + var(--inner) - var(--gap)) minmax(0, 1fr) minmax(0, 1fr); }
   .checkout > p, .checkout > .cap { grid-column: 1; }
 
-  /* The spread opens. A script chart now sits under or beside its heading, so its own title and margins are cropped to make its labels larger. */
+  /* The spread opens. */
   .spread { display: block; }
   .row { display: grid; grid-template-columns: calc(var(--edge) + var(--half)) minmax(0, 1fr); }
   .paper, .plate { padding-block: 32px; }
@@ -584,9 +583,6 @@ h1 em.again { cursor: pointer; }
   .row:not(:first-child) .plate > .chart { margin-top: 6px; }
   /* Cash runway has no workbook picture, so its row is dark from edge to edge. */
   .across { grid-column: 1 / -1; display: grid; grid-template-columns: calc(var(--half) + var(--inner)) minmax(0, 1fr); padding: 72px var(--edge); }
-  .bridge-chart { --x: 86; --y: 56; --w: 780; --h: 390; }
-  .matrix { --x: 44; --y: 38; --w: 466; --h: 274; }
-  .runway { --x: 58; --y: 34; --w: 842; --h: 364; }
 
   /* The index stands beside the rail, which runs off the right edge of the window. Pictures are drawn at their own size, 862px. */
   .cabinet { display: grid; grid-template-columns: calc(max(var(--gutter), (100% - var(--page)) / 2) + 236px) minmax(0, 1fr); }
