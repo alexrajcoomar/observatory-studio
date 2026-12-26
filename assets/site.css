@@ -245,7 +245,7 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 
 .no { margin-right: 0.3em; color: var(--muted); font-variant-numeric: lining-nums; }
 .themes { margin-top: 10px; }
-.swipe { color: var(--muted); }
+.swipe { color: var(--muted); white-space: nowrap; }
 .sheet { display: grid; gap: 56px; padding-block: 56px; }
 .specimen { display: grid; gap: 18px 0; }
 
@@ -348,6 +348,8 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 }
 
 @media (min-width: 720px) {
+  .top .nav { margin-inline: auto 32px; }
+  .top .nav a:not(:last-child) { display: inline-flex; }
   .swipe { display: none; }
   .pan { margin-inline: 0; padding-inline: 0; }
   .pan > img, .variance .pan > img, .layer img, .bridge-chart { width: 100%; }
@@ -369,7 +371,6 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
 @media (min-width: 900px) {
   .top { padding-block: 14px 0; }
   .top .nav { margin-inline: auto 40px; }
-  .top .nav a:not(:last-child) { display: inline-flex; }
 
   h1 { font-size: min(6.4vw, 94px); font-size: calc(100cqi / 13.5); }
   h1 br { display: none; }
@@ -379,24 +380,13 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
   .shelf { grid-template-columns: repeat(3, 1fr); row-gap: 0; }
   .shelf li { grid-row: span 2; grid-template-columns: none; grid-template-rows: subgrid; }
 
-  /* From here on every section shares three lines: the page edge, the seam's inner margin, and the second price. */
   .head > .wrap, .after, .close { grid-template-columns: calc(100% * var(--share) + var(--inner)) minmax(0, 1fr); }
-  .box, .checkout { grid-template-columns: calc(100% * var(--share) + var(--inner) - var(--gap)) minmax(0, 1fr) minmax(0, 1fr); }
-  .checkout > p, .checkout > .cap { grid-column: 1; }
   .head-text { padding-right: 24px; }
 
-  .spread { display: block; }
-  .row { display: grid; grid-template-columns: calc(var(--edge) + var(--page)) minmax(0, 1fr); }
-  .paper, .plate, .row:first-child > * { padding-block: 26px; }
-  .row:first-child > * { padding-top: 52px; }
-  .row:last-child > * { padding-bottom: 60px; }
-  .paper { padding-right: var(--inner); }
-  .plate { padding-left: var(--inner); }
-  /* Workbook pictures may use the margin beside the seam: it is the same sheet of paper. */
-  .chart-shot { width: calc(100% + var(--inner) - 20px); max-width: none; }
-  .grid-shot { max-width: none; margin-right: calc(-1 * var(--inner)); }
-  .matrix { --w: 322; max-width: 420px; }
-  .runway { --w: 560; --h: 372; }
+  .paper { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 40px; align-items: start; }
+  .paper > * { grid-column: 1; }
+  .paper > img, .paper > .crop { grid-column: 2; grid-row: 1 / -1; margin-top: 0; }
+  .chart-shot, .grid-shot { width: 100%; max-width: none; }
 
   .free { --side: max(var(--gutter), (100% - 1280px) / 2); grid-template-columns: var(--side) calc((100% - 2 * var(--side)) * var(--share) + var(--inner)) minmax(0, 1fr) var(--side); gap: 0; }
   .free-text { grid-column: 2; width: auto; margin: 0 calc(2 * var(--inner)) 0 0; }
@@ -417,11 +407,27 @@ h1 { font-size: 11.4vw; font-size: calc(100cqi / 7.945); line-height: 0.98; lett
   .exhibit-head { grid-template-columns: 1fr auto; align-items: baseline; }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
+  /* From here on every section shares three lines: the page edge, the inside of the seam, and the second price. */
   :root { --share: 0.4166667; }
+  .box, .checkout { grid-template-columns: calc(100% * var(--share) + var(--inner) - var(--gap)) minmax(0, 1fr) minmax(0, 1fr); }
+  .checkout > p, .checkout > .cap { grid-column: 1; }
 
-  .matrix { --w: 480; max-width: 640px; }
-  .runway { --w: 870; --h: 396; }
+  /* The spread opens. Each script chart now sits beside its heading, so its own title and margins are cropped to make its labels larger. */
+  .spread { display: block; }
+  .row { display: grid; grid-template-columns: calc(var(--edge) + var(--page)) minmax(0, 1fr); }
+  .paper, .plate, .row:first-child > * { padding-block: 28px; }
+  .row:first-child > * { padding-top: 52px; }
+  .row:last-child > * { padding-bottom: 60px; }
+  .paper { display: block; padding-right: var(--inner); }
+  .plate { padding-left: var(--inner); }
+  /* Workbook pictures may use the margin beside the seam: it is the same sheet of paper. */
+  .paper > img, .paper > .crop { margin-top: 22px; }
+  .chart-shot { width: calc(100% + var(--inner) - 20px); }
+  .grid-shot { width: auto; margin-right: calc(-1 * var(--inner)); }
+  .bridge-chart { --x: 86; --y: 56; --w: 780; --h: 390; }
+  .matrix { --x: 44; --y: 38; --w: 466; --h: 274; }
+  .runway { --x: 58; --y: 34; --w: 842; --h: 364; }
 
   .specimen { grid-template-columns: calc(100% * var(--share) + var(--inner)) minmax(0, 1fr); gap: 0; }
   .specimen .cap { padding-right: 60px; }
