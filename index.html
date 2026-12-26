@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Observatory Studio: financial exhibits and dark-mode UI components</title>
-  <meta name="claude:search" content="A one-page online store for Observatory Studio. It sells Excel workbooks and Python scripts for financial exhibits and a dark-mode UI kit, and links to a free open-source Claude skill. Visitors drag gold numbers on a live operating profit bridge chart, compare tiers, licenses and prices, and follow links to checkout. Near-black page with a large serif headline, off-white bars and gold figures. Also called a storefront, landing page or product page.">
-  <meta name="description" content="Excel workbooks and Python scripts for financial exhibits from $24, a dark-mode UI kit from $29, and a free open-source Claude skill. Pay once, download right after checkout.">
+  <title>Observatory Studio: workbooks, scripts and components for financial exhibits</title>
+  <meta name="claude:search" content="A one-page online store for Observatory Studio. It sells Exhibit Studio (Excel workbooks, Python scripts and an AI skill file for financial exhibits) and Observatory UI Kit (interface components in a dark and a light theme), and links to a free open-source Claude skill. Visitors drag gold numbers on a live operating profit bridge chart, see one profit bridge drawn half in a workbook and half by a script, compare tiers, licenses and prices, and follow links to checkout. Also called a storefront, landing page or product page.">
+  <meta name="description" content="Excel workbooks and Python scripts for financial exhibits from $24, a UI kit in two themes from $29, and a free open-source Claude skill. One payment, no subscription.">
   <meta name="theme-color" content="#0b0d10">
 
-  <!-- Social preview. build.mjs makes the image URL absolute and adds the canonical and og:url tags for the live domain. -->
+  <!-- Social preview. og:image is a full URL on purpose. Every other asset path stays relative. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Observatory Studio">
   <meta property="og:title" content="Observatory Studio: show what moved the number">
-  <meta property="og:description" content="Excel workbooks and Python scripts for financial exhibits, a dark-mode UI kit, and a free open-source Claude skill. Pay once, download right after checkout.">
+  <meta property="og:description" content="Excel workbooks and Python scripts for financial exhibits, a UI kit in two themes, and a free open-source Claude skill. One payment, no subscription.">
   <meta property="og:image" content="https://alexrajcoomar.github.io/observatory-studio/assets/img/og.png">
   <meta property="og:url" content="https://alexrajcoomar.github.io/observatory-studio/">
   <link rel="canonical" href="https://alexrajcoomar.github.io/observatory-studio/">
@@ -39,9 +39,6 @@
     <g clip-path="url(#dome)" fill="currentColor"><path d="M2 14h4v15H2zM8 14h4v15H8zM14 14h4v15h-4zM26 14h4v15h-4z"/></g>
     <path class="mark-gold" d="M20 3l4 1.6V29h-4z"/>
   </symbol>
-  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-    <path d="M0 0h1.5v5H0z" fill="currentColor"/>
-  </pattern>
 </svg>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -61,13 +58,7 @@
 
   <section class="hero wrap">
     <h1>Show what moved <br>the number.</h1>
-    <div class="hero-row">
-      <p class="lead">Observatory Studio makes Excel workbooks and Python scripts for financial exhibits, and dark-mode components for the interfaces around them. Pay once, download right after checkout.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#products">See the products</a>
-        <a class="link" href="#claude-skill">Free Claude skill</a>
-      </div>
-    </div>
+    <p class="lead">Excel workbooks, Python scripts and interface components for financial exhibits. <span class="nb">From $24, paid once.</span></p>
 
     <!-- Live exhibit. The markup holds the starting state; site.js makes the gold numbers draggable. -->
     <figure class="exhibit">
@@ -75,7 +66,7 @@
         <p class="exhibit-title" aria-live="polite">Operating profit rises 28%, led by volume.</p>
         <p class="exhibit-sub">Operating profit bridge, USD thousands. Sample data.</p>
       </figcaption>
-      <div class="plot intro" style="--max:2500">
+      <div class="plot intro" style="--max:2300">
         <div class="col total" style="--from:0;--to:1200;--i:0"><span class="name">Prior year</span><span class="bar"></span><span class="value">1,200</span></div>
         <div class="col up" style="--from:1200;--to:1720;--i:1"><span class="name">Volume</span><span class="bar"></span><span class="value drag" data-value="520" data-min="-100" data-max="600">+520</span></div>
         <div class="col up" style="--from:1720;--to:2100;--i:2"><span class="name">Price and mix</span><span class="bar"></span><span class="value drag" data-value="380" data-min="-100" data-max="500">+380</span></div>
@@ -88,206 +79,348 @@
         <button class="reset" type="button" hidden>Reset</button>
       </div>
     </figure>
-  </section>
 
-  <section class="index wrap" id="products" aria-label="Products and prices">
-    <ul>
-      <li><a href="#exhibit-studio">
-        <span class="index-name">Exhibit Studio</span>
-        <span class="index-what">Excel workbooks, Python scripts and an AI skill file for financial exhibits.</span>
-        <span class="index-price">from <b>$24</b></span>
-      </a></li>
-      <li><a href="#ui-kit">
-        <span class="index-name">Observatory UI Kit</span>
-        <span class="index-what">Up to nine production-ready <span class="nb">dark-mode</span> UI components.</span>
-        <span class="index-price">from <b>$29</b></span>
-      </a></li>
-      <li><a href="#claude-skill">
-        <span class="index-name">Observatory Claude Skill</span>
-        <span class="index-what">Open-source Claude skill for dark editorial UI and exhibits.</span>
-        <span class="index-price"><b>Free</b></span>
-      </a></li>
-    </ul>
-  </section>
-
-  <section class="product wrap" id="exhibit-studio" aria-labelledby="exhibit-studio-title">
-    <div class="product-head">
-      <h2 id="exhibit-studio-title">Exhibit Studio</h2>
-      <p class="lead">Three Excel workbooks, six Python scripts and one AI skill file for building financial exhibits. Change a gold cell and the workbook recalculates, chart included.</p>
-    </div>
-
-    <div class="shots">
-      <img src="assets/shots/exhibit-studio-1.png" width="1600" height="1000" loading="lazy" decoding="async" alt="The profit bridge workbook: gold input cells, the bridge table, and a chart from 48.6 to 49.5. Sample figures.">
-      <img src="assets/shots/exhibit-studio-2.png" width="1600" height="1000" loading="lazy" decoding="async" alt="The valuation workbook: a grid of enterprise value by discount rate and terminal growth, with the base case outlined. Sample figures.">
-      <img src="assets/shots/exhibit-studio-3.png" width="1600" height="1000" loading="lazy" decoding="async" alt="A budget to actual bridge saved as SVG by one of the Python scripts. Sample figures.">
-    </div>
-
-    <h3 class="label types-title">Exhibits you can build</h3>
-    <ul class="types">
+    <ul class="shelf" id="products" aria-label="Products and prices">
       <li>
-        <svg viewBox="0 0 240 120" aria-hidden="true"><path class="s-solid" d="M0 56h30v56H0zM210 40h30v72h-30z"/><path class="s-tint" d="M42 34h30v22H42zM84 18h30v16H84z"/><path class="s-hatch" d="M126 18h30v14h-30zM168 32h30v8h-30z"/><path class="s-line" d="M30 56h12M72 34h12M114 18h12M156 32h12M198 40h12M0 112h240"/></svg>
-        <h4>Profit bridge</h4>
-        <p>What moved profit between two periods. Workbook and script.</p>
+        <div class="shelf-item">
+          <p class="shelf-name"><a href="#exhibit-studio">Exhibit Studio</a></p>
+          <p class="shelf-what">3 Excel workbooks, 6 Python scripts and <span class="nb">1 AI skill file.</span></p>
+        </div>
+        <div class="offers">
+          <a class="offer" href="https://buy.polar.sh/polar_cl_QApxKniRWfBBrCgHqtdszWry1XMXAVYzkdDH64aXXyD"><span class="offer-name">Buy <span class="vh">Exhibit Studio </span>Pro</span> <span class="offer-for">one person</span> <b>$24</b></a>
+          <a class="offer" href="https://buy.polar.sh/polar_cl_sGg2jLWY2jHWpLoDO6xJFQOtzWegWw47Wqps82srF1F"><span class="offer-name">Buy <span class="vh">Exhibit Studio </span>Team</span> <span class="offer-for">up to 5 people</span> <b>$49</b></a>
+        </div>
       </li>
       <li>
-        <svg viewBox="0 0 240 120" aria-hidden="true"><path class="s-solid" d="M198 60h24v52h-24z"/><path class="s-open" d="M.75 22.75h22.5v89H.75z"/><path class="s-hatch" d="M33 22h24v18H33zM99 32h24v24H99zM165 50h24v10h-24z"/><path class="s-tint" d="M66 32h24v8H66zM132 50h24v6h-24z"/><path class="s-dash" d="M58 22h170"/><path class="s-line" d="M0 112h240M234 22v38M229 22h10M229 60h10"/></svg>
-        <h4>Budget-to-actual waterfall</h4>
-        <p>Where actuals parted from the budget. Script.</p>
+        <div class="shelf-item">
+          <p class="shelf-name"><a href="#ui-kit">Observatory UI Kit</a></p>
+          <p class="shelf-what">9 interface components, each one JavaScript file.</p>
+        </div>
+        <div class="offers">
+          <a class="offer" href="https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy"><span class="offer-name">Buy <span class="vh">UI Kit </span>Solo</span> <span class="offer-for">8 components</span> <b>$29</b></a>
+          <a class="offer" href="https://buy.polar.sh/polar_cl_ZLHTiAEI6zRo3X5F1WQW1wwsdoNuvP4uqcEkM478rRL"><span class="offer-name">Buy <span class="vh">UI Kit </span>Studio</span> <span class="offer-for">all 9</span> <b>$49</b></a>
+        </div>
       </li>
       <li>
-        <svg viewBox="0 0 240 120" aria-hidden="true"><g class="s-cells"><path d="M0 8h32v18.8h-32z" opacity="0.47"/><path d="M34.7 8h32v18.8h-32z" opacity="0.54"/><path d="M69.3 8h32v18.8h-32z" opacity="0.62"/><path d="M104 8h32v18.8h-32z" opacity="0.69"/><path d="M138.7 8h32v18.8h-32z" opacity="0.77"/><path d="M173.3 8h32v18.8h-32z" opacity="0.84"/><path d="M208 8h32v18.8h-32z" opacity="0.92"/><path d="M0 29.3h32v18.8h-32z" opacity="0.38"/><path d="M34.7 29.3h32v18.8h-32z" opacity="0.45"/><path d="M69.3 29.3h32v18.8h-32z" opacity="0.53"/><path d="M104 29.3h32v18.8h-32z" opacity="0.6"/><path d="M138.7 29.3h32v18.8h-32z" opacity="0.68"/><path d="M173.3 29.3h32v18.8h-32z" opacity="0.75"/><path d="M208 29.3h32v18.8h-32z" opacity="0.83"/><path d="M0 50.6h32v18.8h-32z" opacity="0.28"/><path d="M34.7 50.6h32v18.8h-32z" opacity="0.36"/><path d="M69.3 50.6h32v18.8h-32z" opacity="0.43"/><path d="M104 50.6h32v18.8h-32z" opacity="0.51"/><path d="M138.7 50.6h32v18.8h-32z" opacity="0.59"/><path d="M173.3 50.6h32v18.8h-32z" opacity="0.66"/><path d="M208 50.6h32v18.8h-32z" opacity="0.74"/><path d="M0 71.9h32v18.8h-32z" opacity="0.19"/><path d="M34.7 71.9h32v18.8h-32z" opacity="0.27"/><path d="M69.3 71.9h32v18.8h-32z" opacity="0.34"/><path d="M104 71.9h32v18.8h-32z" opacity="0.42"/><path d="M138.7 71.9h32v18.8h-32z" opacity="0.49"/><path d="M173.3 71.9h32v18.8h-32z" opacity="0.57"/><path d="M208 71.9h32v18.8h-32z" opacity="0.64"/><path d="M0 93.2h32v18.8h-32z" opacity="0.1"/><path d="M34.7 93.2h32v18.8h-32z" opacity="0.18"/><path d="M69.3 93.2h32v18.8h-32z" opacity="0.25"/><path d="M104 93.2h32v18.8h-32z" opacity="0.33"/><path d="M138.7 93.2h32v18.8h-32z" opacity="0.4"/><path d="M173.3 93.2h32v18.8h-32z" opacity="0.48"/><path d="M208 93.2h32v18.8h-32z" opacity="0.55"/></g><path class="s-open" d="M104 50.6h32v18.8h-32z"/></svg>
-        <h4>Two-variable sensitivity matrix</h4>
-        <p>One result across two assumptions. Workbook and script.</p>
-      </li>
-      <li>
-        <svg viewBox="0 0 240 120" aria-hidden="true"><path class="s-solid" d="M1 8.500h213v14H1zM1 26.500h81v14H1zM1 44.500h121v14H1zM1 62.500h144v14H1zM1 80.500h37v14H1z"/><path class="s-line" d="M1 2v100"/></svg>
-        <h4>Tornado driver chart</h4>
-        <p>Which assumptions matter most. Workbook.</p>
+        <div class="shelf-item">
+          <p class="shelf-name"><a href="#claude-skill">Observatory Claude Skill</a></p>
+          <p class="shelf-what">Teaches Claude to build interfaces in the Observatory style.</p>
+        </div>
+        <div class="offers">
+          <a class="offer is-free" href="https://github.com/alexrajcoomar/observatory-claude-skill"><span class="offer-name">Get <span class="vh">the Claude skill </span>on GitHub</span> <span class="offer-for">MIT license</span> <b>Free</b></a>
+        </div>
       </li>
     </ul>
+  </section>
 
-    <div class="split">
-      <div>
-        <h3 class="label">What you get</h3>
-        <dl class="does">
-          <div><dt>3 Excel workbooks</dt><dd>Profit bridge, valuation and cash runway. Live formulas, no macros.</dd></div>
-          <div><dt>6 Python scripts</dt><dd>Five save a chart as SVG: profit bridge, budget to actual, valuation, cash runway and unit economics. One prints an Ontario self-employment tax illustration, which is not tax advice.</dd></div>
-          <div><dt>1 AI skill file</dt><dd>Gives Claude, Cursor or ChatGPT the rules for building an exhibit from your own figures.</dd></div>
-      </dl>
+  <section class="product" id="exhibit-studio" aria-labelledby="exhibit-studio-title">
+    <!-- Running head: slides out from under the product header once the header has scrolled away. Its links repeat the ones in the header. -->
+    <div class="running" aria-hidden="true">
+      <div class="wrap">
+        <span class="running-name">Exhibit Studio</span>
+        <a class="btn btn-buy" tabindex="-1" href="https://buy.polar.sh/polar_cl_QApxKniRWfBBrCgHqtdszWry1XMXAVYzkdDH64aXXyD"><span><span class="long">Buy </span>Pro, $24</span></a>
+        <a class="btn btn-buy" tabindex="-1" href="https://buy.polar.sh/polar_cl_sGg2jLWY2jHWpLoDO6xJFQOtzWegWw47Wqps82srF1F"><span><span class="long">Buy </span>Team, $49</span></a>
+      </div>
+    </div>
+
+    <div class="head">
+      <div class="wrap">
+        <div class="head-text">
+          <h2 id="exhibit-studio-title">Exhibit Studio</h2>
+          <p class="lead">Three Excel workbooks, six Python scripts and one AI skill file for building financial exhibits. The files are the same in both tiers.</p>
+        </div>
+        <div class="tiers">
+          <div class="tier">
+            <h3>Pro</h3>
+            <p class="price">$24</p>
+            <p class="tier-for">Commercial license for one person.</p>
+            <a class="btn btn-buy" href="https://buy.polar.sh/polar_cl_QApxKniRWfBBrCgHqtdszWry1XMXAVYzkdDH64aXXyD">Buy Pro, $24<span class="vh"> (Exhibit Studio)</span></a>
+          </div>
+          <div class="tier">
+            <h3>Team</h3>
+            <p class="price">$49</p>
+            <p class="tier-for">Commercial license for up to 5 people.</p>
+            <a class="btn btn-buy" href="https://buy.polar.sh/polar_cl_sGg2jLWY2jHWpLoDO6xJFQOtzWegWw47Wqps82srF1F">Buy Team, $49<span class="vh"> (Exhibit Studio)</span></a>
+          </div>
+          <p class="tiers-note">Client work is included. If a workbook opens with a formula error, you get a fix or a refund within 7 days.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The spread: workbooks on paper, script charts on dark, the same sample figures on both sides of the seam. -->
+    <div class="spread">
+      <div class="row">
+        <div class="paper">
+          <h3>3 Excel workbooks</h3>
+          <p>Live formulas, no macros. Change a gold cell and the workbook recalculates.</p>
+          <img class="inputs" src="assets/exhibit-studio/workbook-bridge-inputs.webp" width="666" height="406" alt="Gold input cells in the profit bridge workbook: prior year EBITDA 48.6, volume 5.2, price 2.8, mix -1.4, COGS -3.6, OpEx -2.1. Below them, current year EBITDA works out at 49.5. Sample figures.">
+        </div>
+        <div class="plate">
+          <h3>6 Python scripts</h3>
+          <p>They need Python 3 and nothing else. Five save a chart as SVG.</p>
+          <ul class="scripts">
+            <li>Profit bridge</li>
+            <li>Budget to actual</li>
+            <li>Valuation</li>
+            <li>Cash runway</li>
+            <li>Unit economics</li>
+            <li>Ontario self-employment tax, 2026 <small>Prints an illustration. Not tax advice.</small></li>
+          </ul>
+        </div>
       </div>
 
-      <table class="tiers">
-        <caption class="label">Compare Pro and Team</caption>
-        <thead>
-          <tr><td></td><th scope="col">Pro</th><th scope="col">Team</th></tr>
-        </thead>
-        <tbody>
-          <tr class="price"><th scope="row"><span class="nb">One-time</span> price, USD</th><td>$24</td><td>$49</td></tr>
-          <tr><th scope="row">License</th><td>Commercial use for one person (single seat)</td><td>Commercial use for up to 5 people (5 seats)</td></tr>
-          <tr class="both"><th scope="row">Same in both</th><td colspan="2">
-            <ul>
-              <li>3 macro-free Excel workbooks</li>
-              <li>6 Python scripts</li>
-              <li>1 AI skill file</li>
-              <li>Instant download through Polar</li>
-            </ul>
-          </td></tr>
-        </tbody>
-        <tfoot>
-          <tr><td></td>
-            <td><a class="btn btn-buy" href="https://buy.polar.sh/polar_cl_QApxKniRWfBBrCgHqtdszWry1XMXAVYzkdDH64aXXyD">Buy Pro<span class="btn-price">, $24</span><span class="vh"> (Exhibit Studio)</span></a></td>
-            <td><a class="btn btn-buy" href="https://buy.polar.sh/polar_cl_sGg2jLWY2jHWpLoDO6xJFQOtzWegWw47Wqps82srF1F">Buy Team<span class="btn-price">, $49</span><span class="vh"> (Exhibit Studio)</span></a></td>
-          </tr>
-        </tfoot>
-      </table>
+      <div class="row bridge">
+        <div class="paper">
+          <img class="bridge-start" src="assets/exhibit-studio/workbook-bridge-chart.webp" width="1066" height="662" alt="The first half of a profit bridge, from the Excel workbook: prior year 48.6, then volume, price and mix. Sample figures.">
+        </div>
+        <div class="plate">
+          <div class="bridge-end"><img src="assets/exhibit-studio/script-profit-bridge.svg" width="920" height="460" alt="The second half of the same bridge, from the chart a Python script saves: COGS -3.6, OpEx -2.1 and current year 49.5. Sample figures."></div>
+          <div class="cap">
+            <h3>Profit bridge</h3>
+            <p class="ask">What moved profit?</p>
+            <p>Volume and price added 8.0. Mix, COGS and OpEx took back 7.1.</p>
+            <p>This bridge starts in the workbook and ends in the chart a script saves.</p>
+            <p class="note">Sample figures, CAD millions.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row valuation">
+        <div class="paper">
+          <div class="cap">
+            <h3>Valuation</h3>
+            <p class="ask">What is the business worth?</p>
+            <p>312.6, at a 9.5% discount rate and 2.5% terminal growth. The workbook also has the DCF behind it, over 1 to 10 years, and a tornado driver chart.</p>
+            <p class="note">Sample figures.</p>
+          </div>
+          <div class="crop grid-shot"><img src="assets/exhibit-studio/workbook-rate-grid.webp" width="1066" height="451" alt="The rate grid in the valuation workbook: enterprise value by discount rate and terminal growth, with the 312.6 base case outlined. Sample figures."></div>
+        </div>
+        <div class="plate">
+          <div class="crop matrix"><img src="assets/exhibit-studio/script-valuation-matrix.svg" width="920" height="520" alt="The same grid as the valuation script saves it, gold on near-black, beside the range each driver covers. Sample figures."></div>
+        </div>
+      </div>
+
+      <div class="row runway">
+        <div class="paper">
+          <div class="cap">
+            <h3>Cash runway</h3>
+            <p class="ask">When does the cash run out?</p>
+            <p>In month 11. The workbook covers 48 months, finds the month the cash runs out and charts it.</p>
+            <p class="note">Sample figures.</p>
+          </div>
+        </div>
+        <div class="plate">
+          <div class="crop"><img src="assets/exhibit-studio/script-runway.svg" width="920" height="460" alt="The cash runway chart saved by a script: a gold line falls through zero at month 11. Sample figures."></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="paper">
+          <h3>1 AI skill file</h3>
+          <p>Gives Claude, Cursor or ChatGPT the rules for building an exhibit from your own figures.</p>
+        </div>
+        <div class="plate">
+          <blockquote class="request">
+            <p>Build a profit bridge in CAD millions. <span class="nb">Prior year 48.6,</span> <span class="nb">volume 5.2,</span> <span class="nb">price 2.8,</span> <span class="nb">mix -1.4,</span> <span class="nb">COGS -3.6,</span> <span class="nb">OpEx -2.1.</span></p>
+          </blockquote>
+          <p class="note">An example request, with the sample figures from above.</p>
+        </div>
+      </div>
+
+      <div class="row checkout">
+        <div class="paper">
+          <a class="offer" href="https://buy.polar.sh/polar_cl_QApxKniRWfBBrCgHqtdszWry1XMXAVYzkdDH64aXXyD"><span class="offer-name">Buy <span class="vh">Exhibit Studio </span>Pro</span> <span class="offer-for">one person</span> <b>$24</b></a>
+        </div>
+        <div class="plate">
+          <a class="offer" href="https://buy.polar.sh/polar_cl_sGg2jLWY2jHWpLoDO6xJFQOtzWegWw47Wqps82srF1F"><span class="offer-name">Buy <span class="vh">Exhibit Studio </span>Team</span> <span class="offer-for">up to 5 people</span> <b>$49</b></a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="product flip wrap" id="ui-kit" aria-labelledby="ui-kit-title">
-    <div class="product-head">
-      <h2 id="ui-kit-title">Observatory UI Kit</h2>
-      <p class="lead">Nine production-ready <span class="nb">dark-mode</span> UI components for financial and analytical interfaces: eight in Solo, all nine in Studio.</p>
-    </div>
-
-    <div class="shots">
-      <img src="assets/shots/ui-kit-1.png" width="1600" height="1000" loading="lazy" decoding="async" alt="The UI Kit catalog: the Ledger component, operating profit against budget, with its live controls. Sample figures.">
-      <img src="assets/shots/ui-kit-2.png" width="1600" height="1000" loading="lazy" decoding="async" alt="Dither Field, the gold pixel shader included in Studio, with its live controls.">
-      <img src="assets/shots/ui-kit-3.png" width="1600" height="1000" loading="lazy" decoding="async" alt="The Sensitivity component in the catalog, with the Copy component code and Copy LLM prompt buttons. Sample figures.">
-    </div>
-
-    <div class="split">
-      <div>
-        <h3 class="label">How you use it</h3>
-        <dl class="does">
-          <div><dt>Drop in</dt><dd>Each component is a single file with no dependencies and no build step.</dd></div>
-          <div><dt>Copy the code</dt><dd>Paste a component into your project and make it yours.</dd></div>
-          <div><dt>Copy the prompt</dt><dd>Every component has a prompt for Claude, Cursor or Codex, so new screens keep the same look.</dd></div>
-      </dl>
+  <section class="product kit on-dark" id="ui-kit" aria-labelledby="ui-kit-title">
+    <div class="running" aria-hidden="true">
+      <div class="wrap">
+        <span class="running-name"><span class="long">Observatory </span>UI Kit</span>
+        <a class="btn btn-buy" tabindex="-1" href="https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy"><span><span class="long">Buy </span>Solo, $29</span></a>
+        <a class="btn btn-buy" tabindex="-1" href="https://buy.polar.sh/polar_cl_ZLHTiAEI6zRo3X5F1WQW1wwsdoNuvP4uqcEkM478rRL"><span><span class="long">Buy </span>Studio, $49</span></a>
       </div>
+    </div>
 
-      <table class="tiers">
-        <caption class="label">Compare Solo and Studio</caption>
-        <thead>
-          <tr><td></td><th scope="col">Solo</th><th scope="col">Studio</th></tr>
-        </thead>
-        <tbody>
-          <tr class="price"><th scope="row"><span class="nb">One-time</span> price, USD</th><td>$29</td><td>$49</td></tr>
-          <tr class="count"><th scope="row">Components</th><td>8</td><td>All 9</td></tr>
-          <tr><th scope="row">Dither Field</th><td class="no">Not included</td><td>Gold pixel shader, Studio only</td></tr>
-          <tr><th scope="row">License</th><td>Commercial use for one person (single seat)</td><td>Commercial use for a studio or team (multi-seat)</td></tr>
-          <tr class="both"><th scope="row">Same in both</th><td colspan="2">
-            <ul>
-              <li>Component code, ready to copy</li>
-              <li>A prompt for each component</li>
-              <li>Instant download through Polar</li>
-            </ul>
-          </td></tr>
-        </tbody>
-        <tfoot>
-          <tr><td></td>
-            <td><a class="btn btn-buy" href="https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy">Buy Solo<span class="btn-price">, $29</span><span class="vh"> (UI Kit)</span></a></td>
-            <td><a class="btn btn-buy" href="https://buy.polar.sh/polar_cl_ZLHTiAEI6zRo3X5F1WQW1wwsdoNuvP4uqcEkM478rRL">Buy Studio<span class="btn-price">, $49</span><span class="vh"> (UI Kit)</span></a></td>
-          </tr>
-        </tfoot>
-      </table>
+    <div class="head">
+      <div class="wrap">
+        <div class="head-text">
+          <h2 id="ui-kit-title">Observatory <span class="nb">UI Kit</span></h2>
+          <p class="lead">Nine interface components for financial figures, in a dark theme and a light one. Shown here with sample data.</p>
+        </div>
+        <div class="tiers">
+          <div class="tier">
+            <h3>Solo</h3>
+            <p class="price">$29</p>
+            <p class="tier-for">8 components. Commercial license for one person.</p>
+            <a class="btn btn-buy" href="https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy">Buy Solo, $29<span class="vh"> (UI Kit)</span></a>
+          </div>
+          <div class="tier">
+            <h3>Studio</h3>
+            <p class="price">$49</p>
+            <p class="tier-for">All 9 components. Commercial license for everyone at the one company that buys it.</p>
+            <a class="btn btn-buy" href="https://buy.polar.sh/polar_cl_ZLHTiAEI6zRo3X5F1WQW1wwsdoNuvP4uqcEkM478rRL">Buy Studio, $49<span class="vh"> (UI Kit)</span></a>
+          </div>
+          <p class="tiers-note">Client work is included in both.</p>
+        </div>
+      </div>
+    </div>
+
+    <dl class="box wrap">
+      <div><dt>One file each</dt><dd>JavaScript, with no dependencies and no build step.</dd></div>
+      <div><dt>A live catalog</dt><dd>Open it in a browser, adjust a component, then copy its code or its prompt.</dd></div>
+      <div><dt>A prompt for each</dt><dd>They work with Claude, Cursor or Codex. Design tokens and one Claude skill for the whole kit are included too.</dd></div>
+    </dl>
+
+    <!-- One component, both themes. The second layer is the same content in Parchment; site.js moves the seam. -->
+    <div class="wipe">
+      <div class="layer">
+        <div class="cap">
+          <h3><span class="no">1</span> Ledger</h3>
+          <p class="ask">Did we beat the budget?</p>
+          <p>Yes. Operating profit came in 98 over.</p>
+          <p class="themes">Two themes: Obsidian and Parchment.<span class="themes-hint" hidden> Drag the gold line to compare.</span></p>
+        </div>
+        <div class="pan">
+          <img src="assets/ui-kit/ledger-obsidian.webp" width="1724" height="788" alt="Ledger: actual against budget from product revenue down to operating profit of 1,393, with variances marked F or U. Sample data.">
+          <span class="theme-name">Obsidian</span>
+        </div>
+      </div>
+      <div class="layer on-paper" aria-hidden="true" inert>
+        <div class="cap">
+          <h3><span class="no">1</span> Ledger</h3>
+          <p class="ask">Did we beat the budget?</p>
+          <p>Yes. Operating profit came in 98 over.</p>
+          <p class="themes">Two themes: Obsidian and Parchment.<span class="themes-hint" hidden> Drag the gold line to compare.</span></p>
+        </div>
+        <div class="pan">
+          <img src="assets/ui-kit/ledger-parchment.webp" width="1724" height="788" alt="">
+          <span class="theme-name">Parchment</span>
+        </div>
+      </div>
+      <span class="seam" data-min="4" data-max="96"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M17 10v12l-8-6zM27 10v12l8-6z"/></svg></span>
+    </div>
+
+    <div class="sheet wrap">
+      <div class="group">
+        <figure class="specimen">
+          <figcaption class="cap">
+            <h3><span class="no">2</span> KPI Ticker</h3>
+            <p class="ask">How is the quarter going?</p>
+            <p>Revenue is up 4.1%. Gross margin is down 1.2 points.</p>
+          </figcaption>
+          <div class="pan"><img src="assets/ui-kit/kpi-ticker-obsidian.webp" width="1724" height="420" alt="KPI Ticker: revenue $6,185k, gross margin 60.0%, operating profit $1,393k and 41 days to collect, each with its change on last quarter. Sample data."></div>
+        </figure>
+        <figure class="specimen readout">
+          <figcaption class="cap">
+            <h3><span class="no">3</span> Readout</h3>
+            <p class="ask">How much cash is on hand?</p>
+            <p>$48,210 thousand.</p>
+          </figcaption>
+          <div class="pan"><img src="assets/ui-kit/readout-obsidian.webp" width="1724" height="482" alt="Readout: cash on hand of $48,210 thousand, spelled out in gold squares on a dot matrix. Sample data."></div>
+        </figure>
+      </div>
+      <div class="group">
+        <figure class="specimen">
+          <figcaption class="cap">
+            <h3><span class="no">4</span> Bridge</h3>
+            <p class="ask">What moved operating profit?</p>
+            <p>Price and volume added 575. Mix, input costs and overheads took back 477.</p>
+          </figcaption>
+          <div class="pan"><img src="assets/ui-kit/bridge-obsidian.webp" width="1724" height="826" alt="Bridge: operating profit from 1,295 last year to 1,393 this year, with green steps up and red steps down. Sample data."></div>
+        </figure>
+        <figure class="specimen">
+          <figcaption class="cap">
+            <h3><span class="no">5</span> Variance Table</h3>
+            <p class="ask">Which departments overspent?</p>
+            <p>Support and Sales. The other four came in under budget.</p>
+          </figcaption>
+          <div class="pan"><img src="assets/ui-kit/variance-table-obsidian.webp" width="1724" height="804" alt="Variance Table: operating costs by department against budget, sorted by variance, with a bar for each row. Sample data."></div>
+        </figure>
+      </div>
+      <div class="group">
+        <figure class="specimen">
+          <figcaption class="cap">
+            <h3><span class="no">6</span> Precision Slider</h3>
+            <p class="ask">What if the rate moves?</p>
+            <p>Low 8.0%, base 9.0%, high 11.0%.</p>
+          </figcaption>
+          <div class="pan"><img src="assets/ui-kit/precision-slider-obsidian.webp" width="1724" height="400" alt="Precision Slider: a discount rate of 9.0% on a ruled scale from 6.0% to 14.0%, with low, base and high marks. Sample data."></div>
+        </figure>
+        <figure class="specimen">
+          <figcaption class="cap">
+            <h3><span class="no">7</span> Sensitivity</h3>
+            <p class="ask">What is the business worth?</p>
+            <p>1,577 at a 9.0% discount rate and 2.5% growth.</p>
+          </figcaption>
+          <div class="pan"><img src="assets/ui-kit/sensitivity-obsidian.webp" width="1724" height="744" alt="Sensitivity: a grid of values by discount rate and long-term growth, with the 1,577 base case ruled in gold. Sample data."></div>
+        </figure>
+      </div>
+      <div class="group">
+        <figure class="specimen">
+          <figcaption class="cap">
+            <h3><span class="no">8</span> Command Palette</h3>
+            <p class="ask">Where is the profit bridge?</p>
+            <p>The first command on the list.</p>
+          </figcaption>
+          <div class="pan"><img src="assets/ui-kit/command-palette-obsidian.webp" width="1724" height="970" alt="Command Palette: a search field above grouped commands, with Open profit bridge selected."></div>
+        </figure>
+      </div>
+    </div>
+
+    <figure class="dither">
+      <div class="dither-frame"><img src="assets/ui-kit/dither-field-obsidian.webp" width="1884" height="1282" alt="Dither Field: concentric rings of gold pixels on near-black."></div>
+      <figcaption class="cap wrap"><h3><span class="no">9</span> Dither Field</h3><p>A gold pixel shader in WebGL. Studio only.</p></figcaption>
+    </figure>
+
+    <div class="checkout wrap">
+      <a class="offer" href="https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy"><span class="offer-name">Buy <span class="vh">UI Kit </span>Solo</span> <span class="offer-for">1 to 8, one person</span> <b>$29</b></a>
+      <a class="offer" href="https://buy.polar.sh/polar_cl_ZLHTiAEI6zRo3X5F1WQW1wwsdoNuvP4uqcEkM478rRL"><span class="offer-name">Buy <span class="vh">UI Kit </span>Studio</span> <span class="offer-for">all 9, one company</span> <b>$49</b></a>
     </div>
   </section>
 
   <section class="free" id="claude-skill" aria-labelledby="claude-skill-title">
     <div class="free-text">
       <h2 id="claude-skill-title">Start with the free Claude skill</h2>
-      <p>Observatory Claude Skill is an open-source Claude skill for Observatory-style dark editorial UI and exhibits. No checkout, no email form.</p>
-      <a class="btn" href="https://github.com/alexrajcoomar/observatory-claude-skill">View on GitHub (Free)</a>
+      <p>Observatory Claude Skill is open source under the MIT license. It teaches Claude to build financial and analytical interfaces in the Observatory style.</p>
+      <p>The repository has the skill, design tokens and three example pages. It does not contain any UI Kit component.</p>
+      <a class="btn" href="https://github.com/alexrajcoomar/observatory-claude-skill">Get it on GitHub, free</a>
     </div>
     <figure class="sky" style="--h:3">
       <svg class="trails" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g transform="translate(470 265) scale(-1 1)"><g class="ma"><circle r="260" transform="rotate(124)" pathLength="24"/><circle r="313" transform="rotate(96)" pathLength="24"/><circle r="369" transform="rotate(239)" pathLength="24"/><circle r="374" transform="rotate(83)" pathLength="24"/><circle r="405" transform="rotate(211)" pathLength="24"/><circle r="411" transform="rotate(340)" pathLength="24"/><circle r="414" transform="rotate(200)" pathLength="24"/><circle r="471" transform="rotate(11)" pathLength="24"/><circle r="535" transform="rotate(176)" pathLength="24"/></g><g class="mb"><circle r="7" transform="rotate(252)" pathLength="24"/><circle r="146" transform="rotate(67)" pathLength="24"/><circle r="252" transform="rotate(330)" pathLength="24"/><circle r="262" transform="rotate(44)" pathLength="24"/><circle r="269" transform="rotate(276)" pathLength="24"/><circle r="274" transform="rotate(269)" pathLength="24"/><circle r="284" transform="rotate(288)" pathLength="24"/><circle r="308" transform="rotate(280)" pathLength="24"/><circle r="309" transform="rotate(125)" pathLength="24"/><circle r="323" transform="rotate(89)" pathLength="24"/><circle r="334" transform="rotate(112)" pathLength="24"/><circle r="336" transform="rotate(244)" pathLength="24"/><circle r="347" transform="rotate(27)" pathLength="24"/><circle r="354" transform="rotate(21)" pathLength="24"/><circle r="413" transform="rotate(354)" pathLength="24"/><circle r="425" transform="rotate(215)" pathLength="24"/><circle r="439" transform="rotate(259)" pathLength="24"/><circle r="451" transform="rotate(243)" pathLength="24"/><circle r="458" transform="rotate(344)" pathLength="24"/><circle r="460" transform="rotate(231)" pathLength="24"/><circle r="475" transform="rotate(96)" pathLength="24"/><circle r="486" transform="rotate(200)" pathLength="24"/><circle r="500" transform="rotate(273)" pathLength="24"/><circle r="506" transform="rotate(258)" pathLength="24"/><circle r="515" transform="rotate(338)" pathLength="24"/><circle r="523" transform="rotate(216)" pathLength="24"/><circle r="535" transform="rotate(176)" pathLength="24"/><circle r="535" transform="rotate(231)" pathLength="24"/><circle r="537" transform="rotate(40)" pathLength="24"/></g><g class="mc"><circle r="114" transform="rotate(295)" pathLength="24"/><circle r="159" transform="rotate(15)" pathLength="24"/><circle r="167" transform="rotate(60)" pathLength="24"/><circle r="179" transform="rotate(328)" pathLength="24"/><circle r="206" transform="rotate(2)" pathLength="24"/><circle r="219" transform="rotate(308)" pathLength="24"/><circle r="223" transform="rotate(33)" pathLength="24"/><circle r="236" transform="rotate(79)" pathLength="24"/><circle r="242" transform="rotate(261)" pathLength="24"/><circle r="248" transform="rotate(147)" pathLength="24"/><circle r="259" transform="rotate(339)" pathLength="24"/><circle r="269" transform="rotate(162)" pathLength="24"/><circle r="285" transform="rotate(142)" pathLength="24"/><circle r="286" transform="rotate(59)" pathLength="24"/><circle r="291" transform="rotate(313)" pathLength="24"/><circle r="293" transform="rotate(317)" pathLength="24"/><circle r="296" transform="rotate(278)" pathLength="24"/><circle r="303" transform="rotate(106)" pathLength="24"/><circle r="305" transform="rotate(22)" pathLength="24"/><circle r="314" transform="rotate(247)" pathLength="24"/><circle r="329" transform="rotate(200)" pathLength="24"/><circle r="332" transform="rotate(281)" pathLength="24"/><circle r="337" transform="rotate(1)" pathLength="24"/><circle r="352" transform="rotate(358)" pathLength="24"/><circle r="353" transform="rotate(147)" pathLength="24"/><circle r="365" transform="rotate(312)" pathLength="24"/><circle r="381" transform="rotate(266)" pathLength="24"/><circle r="386" transform="rotate(155)" pathLength="24"/><circle r="388" transform="rotate(234)" pathLength="24"/><circle r="388" transform="rotate(113)" pathLength="24"/><circle r="394" transform="rotate(154)" pathLength="24"/><circle r="398" transform="rotate(347)" pathLength="24"/><circle r="405" transform="rotate(25)" pathLength="24"/><circle r="415" transform="rotate(243)" pathLength="24"/><circle r="419" transform="rotate(123)" pathLength="24"/><circle r="424" transform="rotate(334)" pathLength="24"/><circle r="433" transform="rotate(136)" pathLength="24"/><circle r="436" transform="rotate(234)" pathLength="24"/><circle r="439" transform="rotate(305)" pathLength="24"/><circle r="446" transform="rotate(134)" pathLength="24"/><circle r="449" transform="rotate(213)" pathLength="24"/><circle r="450" transform="rotate(214)" pathLength="24"/><circle r="456" transform="rotate(65)" pathLength="24"/><circle r="470" transform="rotate(39)" pathLength="24"/><circle r="471" transform="rotate(244)" pathLength="24"/><circle r="476" transform="rotate(72)" pathLength="24"/><circle r="478" transform="rotate(331)" pathLength="24"/><circle r="489" transform="rotate(31)" pathLength="24"/><circle r="512" transform="rotate(150)" pathLength="24"/><circle r="516" transform="rotate(187)" pathLength="24"/><circle r="521" transform="rotate(7)" pathLength="24"/><circle r="522" transform="rotate(61)" pathLength="24"/><circle r="524" transform="rotate(120)" pathLength="24"/><circle r="527" transform="rotate(5)" pathLength="24"/></g><g class="md"><circle r="31" transform="rotate(27)" pathLength="24"/><circle r="34" transform="rotate(273)" pathLength="24"/><circle r="73" transform="rotate(39)" pathLength="24"/><circle r="80" transform="rotate(146)" pathLength="24"/><circle r="112" transform="rotate(54)" pathLength="24"/><circle r="113" transform="rotate(348)" pathLength="24"/><circle r="132" transform="rotate(73)" pathLength="24"/><circle r="162" transform="rotate(259)" pathLength="24"/><circle r="172" transform="rotate(15)" pathLength="24"/><circle r="182" transform="rotate(353)" pathLength="24"/><circle r="186" transform="rotate(102)" pathLength="24"/><circle r="190" transform="rotate(117)" pathLength="24"/><circle r="218" transform="rotate(216)" pathLength="24"/><circle r="233" transform="rotate(319)" pathLength="24"/><circle r="248" transform="rotate(343)" pathLength="24"/><circle r="249" transform="rotate(282)" pathLength="24"/><circle r="266" transform="rotate(324)" pathLength="24"/><circle r="272" transform="rotate(214)" pathLength="24"/><circle r="277" transform="rotate(238)" pathLength="24"/><circle r="287" transform="rotate(324)" pathLength="24"/><circle r="289" transform="rotate(50)" pathLength="24"/><circle r="291" transform="rotate(186)" pathLength="24"/><circle r="303" transform="rotate(316)" pathLength="24"/><circle r="308" transform="rotate(347)" pathLength="24"/><circle r="321" transform="rotate(272)" pathLength="24"/><circle r="322" transform="rotate(89)" pathLength="24"/><circle r="323" transform="rotate(89)" pathLength="24"/><circle r="343" transform="rotate(246)" pathLength="24"/><circle r="351" transform="rotate(74)" pathLength="24"/><circle r="362" transform="rotate(264)" pathLength="24"/><circle r="365" transform="rotate(228)" pathLength="24"/><circle r="372" transform="rotate(243)" pathLength="24"/><circle r="374" transform="rotate(323)" pathLength="24"/><circle r="375" transform="rotate(249)" pathLength="24"/><circle r="383" transform="rotate(226)" pathLength="24"/><circle r="385" transform="rotate(236)" pathLength="24"/><circle r="386" transform="rotate(237)" pathLength="24"/><circle r="389" transform="rotate(346)" pathLength="24"/><circle r="389" transform="rotate(228)" pathLength="24"/><circle r="389" transform="rotate(313)" pathLength="24"/><circle r="393" transform="rotate(273)" pathLength="24"/><circle r="401" transform="rotate(296)" pathLength="24"/><circle r="402" transform="rotate(45)" pathLength="24"/><circle r="404" transform="rotate(76)" pathLength="24"/><circle r="405" transform="rotate(200)" pathLength="24"/><circle r="409" transform="rotate(327)" pathLength="24"/><circle r="415" transform="rotate(48)" pathLength="24"/><circle r="420" transform="rotate(295)" pathLength="24"/><circle r="424" transform="rotate(6)" pathLength="24"/><circle r="430" transform="rotate(295)" pathLength="24"/><circle r="431" transform="rotate(164)" pathLength="24"/><circle r="438" transform="rotate(41)" pathLength="24"/><circle r="444" transform="rotate(155)" pathLength="24"/><circle r="447" transform="rotate(266)" pathLength="24"/><circle r="448" transform="rotate(102)" pathLength="24"/><circle r="448" transform="rotate(221)" pathLength="24"/><circle r="449" transform="rotate(336)" pathLength="24"/><circle r="466" transform="rotate(331)" pathLength="24"/><circle r="468" transform="rotate(202)" pathLength="24"/><circle r="468" transform="rotate(2)" pathLength="24"/><circle r="474" transform="rotate(276)" pathLength="24"/><circle r="475" transform="rotate(247)" pathLength="24"/><circle r="477" transform="rotate(1)" pathLength="24"/><circle r="481" transform="rotate(316)" pathLength="24"/><circle r="482" transform="rotate(9)" pathLength="24"/><circle r="484" transform="rotate(59)" pathLength="24"/><circle r="485" transform="rotate(21)" pathLength="24"/><circle r="489" transform="rotate(6)" pathLength="24"/><circle r="489" transform="rotate(150)" pathLength="24"/><circle r="490" transform="rotate(133)" pathLength="24"/><circle r="496" transform="rotate(15)" pathLength="24"/><circle r="499" transform="rotate(230)" pathLength="24"/><circle r="505" transform="rotate(351)" pathLength="24"/><circle r="513" transform="rotate(127)" pathLength="24"/><circle r="517" transform="rotate(256)" pathLength="24"/><circle r="518" transform="rotate(281)" pathLength="24"/><circle r="523" transform="rotate(318)" pathLength="24"/><circle r="525" transform="rotate(352)" pathLength="24"/><circle r="531" transform="rotate(234)" pathLength="24"/><circle r="536" transform="rotate(178)" pathLength="24"/><circle r="539" transform="rotate(57)" pathLength="24"/></g></g></svg>
       <figcaption>
         <p class="exposure">Exposure <span class="drag" data-value="3" data-min="0.5" data-max="24">3 hours</span></p>
-        <p>Stars around the north celestial pole, plotted from the Yale Bright Star Catalogue. Each arc shows how far one star moves during the exposure.</p>
+        <p>Each arc is how far one star moves in that time.</p>
       </figcaption>
     </figure>
   </section>
 
-  <section class="faq split wrap" id="faq" aria-labelledby="faq-title">
+  <section class="close wrap" id="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">Before you buy</h2>
-    <div class="faq-list">
-      <details open>
-        <summary>How do I get my files?</summary>
-        <p>Right away. Checkout runs on Polar, and your download is waiting on the confirmation page as soon as you have paid. Polar emails you an order confirmation too.</p>
-      </details>
-      <details>
-        <summary>Can I download them again later?</summary>
-        <p>Yes. Sign in to Polar's customer portal with the email address you used at checkout. Polar sends you a six-digit code, so there is no password to set up.</p>
-      </details>
-      <details>
-        <summary>Is this a subscription?</summary>
-        <p>No. Every price here is a single payment in US dollars, and nothing renews.</p>
-      </details>
-      <details>
-        <summary>Which tier should I choose?</summary>
-        <p>Choose by how many people will use the files. For one person, that is Exhibit Studio Pro or UI Kit Solo. For a team, that is Exhibit Studio Team, for up to 5 people, or UI Kit Studio, for one company.</p>
-        <p>Exhibit Studio Pro and Team contain the same workbooks, scripts and skill file. UI Kit Solo has eight components. Studio has all nine, adding Dither Field, a gold pixel shader.</p>
-      </details>
-      <details>
-        <summary>Can I use the files for commercial work?</summary>
-        <p>Yes. Every paid tier includes commercial use. Exhibit Studio Pro and UI Kit Solo cover one person, on a single-seat commercial license. Exhibit Studio Team covers up to 5 people. UI Kit Studio covers everyone who works for the one company that bought it.</p>
-      </details>
-      <details>
-        <summary>How can I pay, and what about tax?</summary>
-        <p>Pay by credit or debit card, or with Apple Pay or Google Pay if your device supports it. Polar is the merchant of record: it works out any sales tax or VAT for your location and itemizes it at checkout.</p>
-      </details>
-      <details>
-        <summary>Can I get an invoice for my company?</summary>
-        <p>Yes. The customer portal has a receipt and an invoice for each order, and you can add your company name, tax ID or billing address to the invoice yourself.</p>
-      </details>
-      <details>
-        <summary>What do I need to use Exhibit Studio?</summary>
-        <p>Excel for the workbooks, and Python 3 for the scripts, with nothing else to install. The draggable chart at the top of this page is a demo and is not part of the download.</p>
-      </details>
-      <details>
-        <summary>Does the UI Kit need a framework?</summary>
-        <p>No. Each component is self-contained, with no dependencies and no build step. Copy the code yourself, or copy the prompt and let Claude, Cursor or Codex place it for you.</p>
-      </details>
+
+    <dl class="faq">
+      <div><dt>How do I pay and get the files?</dt><dd>Each price is one payment in US dollars, not a subscription. Checkout, sales tax and delivery are handled by Polar, and the files download after payment.</dd></div>
+      <div><dt>Can I use the files for client work?</dt><dd>Yes. Every paid tier has a commercial license, and client work is included.</dd></div>
+      <div><dt>What if a workbook has an error?</dt><dd>If an Exhibit Studio workbook opens with a formula error, you get a fix or a refund within 7 days.</dd></div>
+      <div><dt>What do I need to use Exhibit Studio?</dt><dd>Excel for the workbooks, and Python 3 for the scripts, with nothing else to install. It has not been tested in Google Sheets.</dd></div>
+      <div><dt>Is the chart at the top of the page included?</dt><dd>No. The draggable chart at the top of this page is a demo and is not part of the download.</dd></div>
+      <div><dt>Does the UI Kit need a framework?</dt><dd>No. Each component is one JavaScript file with no dependencies and no build step. The kit does not include React packages or Figma files.</dd></div>
+    </dl>
+
+    <div class="prices">
+      <h3>Choose by who will use it</h3>
+      <ul>
+        <li><a href="https://buy.polar.sh/polar_cl_QApxKniRWfBBrCgHqtdszWry1XMXAVYzkdDH64aXXyD"><span class="prices-name"><span class="vh">Buy </span>Exhibit Studio Pro</span> <span class="prices-for">One person</span> <b>$24</b></a></li>
+        <li><a href="https://buy.polar.sh/polar_cl_sGg2jLWY2jHWpLoDO6xJFQOtzWegWw47Wqps82srF1F"><span class="prices-name"><span class="vh">Buy </span>Exhibit Studio Team</span> <span class="prices-for">Up to 5 people</span> <b>$49</b></a></li>
+        <li><a href="https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy"><span class="prices-name"><span class="vh">Buy </span>UI Kit Solo</span> <span class="prices-for">One person, 8 components</span> <b>$29</b></a></li>
+        <li><a href="https://buy.polar.sh/polar_cl_ZLHTiAEI6zRo3X5F1WQW1wwsdoNuvP4uqcEkM478rRL"><span class="prices-name"><span class="vh">Buy </span>UI Kit Studio</span> <span class="prices-for">Everyone at one company, all 9</span> <b>$49</b></a></li>
+        <li><a class="is-free" href="https://github.com/alexrajcoomar/observatory-claude-skill"><span class="prices-name"><span class="vh">Get the </span>Claude Skill<span class="vh"> on GitHub</span></span> <span class="prices-for">MIT license</span> <b>Free</b></a></li>
+      </ul>
     </div>
   </section>
 
@@ -295,11 +428,11 @@
 
 <footer class="foot wrap">
   <p class="brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</p>
-  <p class="foot-note">Payment, tax and delivery are handled by Polar.</p>
+  <p class="foot-note">Checkout, sales tax and delivery are handled by Polar.</p>
   <nav class="nav" aria-label="Footer">
     <a href="#exhibit-studio">Exhibit Studio</a>
     <a href="#ui-kit">UI Kit</a>
-    <a href="https://github.com/alexrajcoomar/observatory-claude-skill">GitHub</a>
+    <a href="#claude-skill">Claude Skill</a>
     <a href="#faq">FAQ</a>
   </nav>
 </footer>
