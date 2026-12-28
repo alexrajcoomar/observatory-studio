@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-CA" data-look="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guides: bridge gaps, cash runway and DCF sensitivity | Observatory Studio</title>
+  <meta name="description" content="Three interactive Observatory Studio guides: why a bridge chart does not add up, which month cash runs out, and two ways to build a DCF sensitivity table in Excel.">
+  <link rel="canonical" href="https://observatory-studio.pages.dev/guides/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Guides: bridge gaps, cash runway and DCF sensitivity | Observatory Studio">
+  <meta property="og:description" content="Interactive static guides from Observatory Studio, under Observatory Labs. Synthetic Data, exact arithmetic, and no runtime dependencies.">
+  <meta property="og:url" content="https://observatory-studio.pages.dev/guides/">
+  <meta property="og:site_name" content="Observatory Studio">
+  <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/img/icon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/sourceserif4-chrome.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Observatory Studio Guides",
+    "description": "Interactive guides on bridge residuals, cash runway and DCF sensitivity tables.",
+    "url": "https://observatory-studio.pages.dev/guides/",
+    "publisher": { "@type": "Organization", "name": "Observatory Studio" },
+    "hasPart": [
+      {
+        "@type": "TechArticle",
+        "headline": "Why your bridge chart does not add up",
+        "url": "https://observatory-studio.pages.dev/guides/bridge-chart-does-not-add-up/"
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Cash runway calculator: which month does the cash run out?",
+        "url": "https://observatory-studio.pages.dev/guides/cash-runway-calculator/"
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "DCF sensitivity table in Excel: two ways to build it",
+        "url": "https://observatory-studio.pages.dev/guides/dcf-sensitivity-table-excel/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="guide">
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <clipPath id="dome"><circle cx="16" cy="29" r="14"/></clipPath>
+    <g clip-path="url(#dome)" fill="currentColor"><path d="M2 14h4v15H2zM8 14h4v15H8zM14 14h4v15h-4zM26 14h4v15h-4z"/></g>
+    <path class="mark-gold" d="M20 3l4 1.6V29h-4z"/>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</a>
+  <nav class="nav" aria-label="Main">
+    <a href="../">Store</a>
+    <a href="./">Guides</a>
+  </nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="rim" aria-hidden="true"></div>
+  <h1>Guides that keep the residual in view</h1>
+  <p class="lead">Three evergreen notes on exhibits that fail in public: a bridge that does not foot, a runway that ignores delay and steps, and a DCF table that hides a division by zero. Each page is a static file. The worked figures are Synthetic Data.</p>
+
+  <div class="guide-index">
+    <section>
+      <h2><a href="bridge-chart-does-not-add-up/">Why your bridge chart does not add up</a></h2>
+      <p>A live gap inspector walks the drivers in integer cents, then names the residual Not explained. The canonical Synthetic Data example leaves a gap of -7.2.</p>
+    </section>
+    <section>
+      <h2><a href="cash-runway-calculator/">Cash runway calculator: which month does the cash run out?</a></h2>
+      <p>An 18-month direct cash model with growth, receivables delay, hiring and capex. In the canonical Synthetic Data example, cash runs out in month 10.</p>
+    </section>
+    <section>
+      <h2><a href="dcf-sensitivity-table-excel/">DCF sensitivity table in Excel: two ways to build it</a></h2>
+      <p>A live 5x5 WACC versus terminal growth matrix. The canonical Synthetic Data base enterprise value is 320.5. Cells where WACC is at or below g stay unmarked as a value.</p>
+    </section>
+  </div>
+
+  <section class="guide-cta">
+    <h2>See the storefront</h2>
+    <p>These guides stand on their own. The Observatory Studio storefront holds the workbooks, scripts and interface components that draw the same kinds of exhibits.</p>
+    <div class="plain-actions">
+      <a class="btn" href="../">Open Observatory Studio</a>
+    </div>
+  </section>
+  <p class="disclaimer">Observatory Studio is a studio of Observatory Labs. The guides use Synthetic Data. They are teaching notes, not investment, tax, accounting or legal advice.</p>
+</main>
+<footer class="foot wrap">
+  <p class="brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</p>
+  <p class="foot-note">Observatory Labs. Static pages, no runtime network calls.</p>
+  <nav class="nav" aria-label="Footer">
+    <a href="../">Store</a>
+    <a href="./">Guides</a>
+  </nav>
+</footer>
+</body>
+</html>

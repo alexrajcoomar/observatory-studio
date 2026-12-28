@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-CA" data-look="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DCF sensitivity table in Excel: two ways to build it | Observatory Studio</title>
+  <meta name="description" content="Build a 5x5 WACC versus terminal growth DCF sensitivity table in Excel with a Data Table or an explicit grid. Gordon growth cells guard against WACC at or below g.">
+  <link rel="canonical" href="https://observatory-studio.pages.dev/guides/dcf-sensitivity-table-excel/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DCF sensitivity table in Excel: two ways to build it | Observatory Studio">
+  <meta property="og:description" content="Live Synthetic Data matrix. Base enterprise value 320.5. Standard Excel formulas, no macros.">
+  <meta property="og:url" content="https://observatory-studio.pages.dev/guides/dcf-sensitivity-table-excel/">
+  <meta property="og:site_name" content="Observatory Studio">
+  <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "DCF sensitivity table in Excel: two ways to build it",
+    "description": "Two ways to build a WACC versus terminal growth DCF sensitivity table in Excel, with a live 5x5 matrix.",
+    "mainEntityOfPage": "https://observatory-studio.pages.dev/guides/dcf-sensitivity-table-excel/",
+    "author": { "@type": "Organization", "name": "Observatory Studio" },
+    "publisher": { "@type": "Organization", "name": "Observatory Studio" }
+  }
+  </script>
+  <script src="../math.js" defer></script>
+  <script src="../dcf-lab.js" defer></script>
+</head>
+<body class="guide">
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <clipPath id="dome"><circle cx="16" cy="29" r="14"/></clipPath>
+    <g clip-path="url(#dome)" fill="currentColor"><path d="M2 14h4v15H2zM8 14h4v15H8zM14 14h4v15h-4zM26 14h4v15h-4z"/></g>
+    <path class="mark-gold" d="M20 3l4 1.6V29h-4z"/>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</a>
+  <nav class="nav" aria-label="Main">
+    <a href="../">Guides</a>
+    <a href="../../">Store</a>
+  </nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="rim" aria-hidden="true"></div>
+  <h1>DCF sensitivity table in Excel: two ways to build it</h1>
+  <p class="lead">A sensitivity table is a grid of the same valuation, recomputed at other rates. Build it with Excel's Data Table, or write the 25 formulas yourself. Either way, refuse a Gordon cell when WACC is at or below terminal growth.</p>
+
+  <section class="lab" id="dcf-lab" aria-labelledby="dcf-lab-title">
+    <div class="lab-head">
+      <div>
+        <h2 id="dcf-lab-title">Live 5x5 WACC vs terminal growth matrix</h2>
+      </div>
+      <p class="lab-tag">Synthetic Data</p>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-controls">
+        <div class="field"><label for="fcf">Free cash flow, year 1</label><input id="fcf" inputmode="decimal" value="25.64"></div>
+        <div class="field"><label for="growth">Forecast growth, %</label><input id="growth" inputmode="decimal" value="2"></div>
+        <div class="field"><label for="wacc">Base WACC, %</label><input id="wacc" inputmode="decimal" value="10"></div>
+        <div class="field"><label for="g">Base terminal growth, %</label><input id="g" inputmode="decimal" value="2"></div>
+        <div class="field"><label for="waccStep">WACC step, points</label><input id="waccStep" inputmode="decimal" value="1"></div>
+        <div class="field"><label for="gStep">Growth step, points</label><input id="gStep" inputmode="decimal" value="0.5"></div>
+        <div class="field"><label for="method">Terminal method</label>
+          <select id="method">
+            <option value="gordon">Gordon growth</option>
+            <option value="exit">Exit multiple</option>
+          </select>
+        </div>
+        <div class="field"><label for="multiple">Exit multiple of year-5 FCF</label><input id="multiple" inputmode="decimal" value="10"></div>
+        <div class="lab-actions">
+          <button class="btn btn-quiet" id="reset" type="button">Reset Synthetic Data</button>
+        </div>
+        <div class="readout">
+          <p>Base enterprise value</p>
+          <p class="figure is-ok" id="base-ev">320.5</p>
+          <p id="dcf-status">Base enterprise value 320.5. Each cell recomputes the same five-year model.</p>
+          <p id="gordon-formula">Gordon growth: TV = FCF5 x (1 + g) / (WACC - g). Guard: if WACC &lt;= g, the cell is n.m.</p>
+        </div>
+      </div>
+      <div>
+        <div class="table-wrap">
+          <table>
+            <caption>Synthetic Data. Enterprise value printed to one decimal. The gold cell is the base case, 320.5. n.m. means WACC is at or below terminal growth.</caption>
+            <thead id="dcf-head">
+              <tr><th>WACC \ g</th><th>1.0%</th><th>1.5%</th><th>2.0%</th><th>2.5%</th><th>3.0%</th></tr>
+            </thead>
+            <tbody id="dcf-rows">
+              <tr><th>8.0%</th><td>378.8</td><td>401.2</td><td>427.3</td><td>458.2</td><td>495.3</td></tr>
+              <tr><th>9.0%</th><td>331.2</td><td>347.6</td><td>366.3</td><td>387.9</td><td>413.1</td></tr>
+              <tr><th>10.0%</th><td>294.2</td><td>306.6</td><td class="is-base">320.5</td><td>336.3</td><td>354.4</td></tr>
+              <tr><th>11.0%</th><td>264.6</td><td>274.2</td><td>284.9</td><td>296.8</td><td>310.3</td></tr>
+              <tr><th>12.0%</th><td>240.4</td><td>248.0</td><td>256.4</td><td>265.7</td><td>276.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article class="guide-body">
+    <h2>The canonical base</h2>
+    <p>The Synthetic Data model takes year-1 free cash flow of 25.64, grows it 2 percent a year for five years, discounts at a WACC of 10 percent, and sets terminal growth at 2 percent. Cash arrives at the end of each year. Gordon growth capitalises year-6 cash flow at WACC minus g. The enterprise value is <strong>320.5</strong>. The live matrix prints that same 320.5 in the centre cell, and prints the other 24 cells from the same rules.</p>
+    <p>Move free cash flow, the WACC step or the growth step, or switch the terminal method to an exit multiple of year-5 free cash flow. Gordon cells where WACC is less than or equal to g show n.m. rather than a divide-by-zero result.</p>
+
+    <h2>The model behind each cell</h2>
+    <p>For year t from 1 to 5, free cash flow is year-1 FCF times (1 + forecast growth) to the power t minus 1. Present value is that cash flow divided by (1 + WACC) to the power t. Year-5 free cash flow then sets the terminal value. Enterprise value is the sum of the five present values plus the present value of the terminal value.</p>
+    <p>Gordon growth: terminal value = FCF5 x (1 + g) / (WACC - g). Exit multiple: terminal value = FCF5 x the multiple. The exit method does not divide by WACC minus g, so the WACC versus g grid still moves, but only through the discount rate.</p>
+
+    <h2>Way 1: Excel Data Table</h2>
+    <p>These are standard worksheet formulas and the Data Table command. They do not use macros.</p>
+    <ol>
+      <li>Put the assumptions in a small block: B1 year-1 FCF, B2 forecast growth, B3 WACC, B4 terminal growth.</li>
+      <li>In C8:G8 write the five explicit free cash flows. C8 can be <code>=$B$1</code>, D8 <code>=C8*(1+$B$2)</code>, and so on.</li>
+      <li>In C9:G9 write present values: <code>=C8/(1+$B$3)^1</code> through year 5.</li>
+      <li>Terminal value in B11: <code>=G8*(1+$B$4)/($B$3-$B$4)</code>. Guard it with <code>=IF($B$3&lt;=$B$4,"n.m.",G8*(1+$B$4)/($B$3-$B$4))</code>.</li>
+      <li>Enterprise value in B12: <code>=SUM(C9:G9)+B11/(1+$B$3)^5</code>.</li>
+      <li>Build the grid with WACC down the side and terminal growth across the top. In the corner cell, point at the enterprise value: <code>=B12</code>.</li>
+      <li>Select the whole grid, including the headers. Use Data, What-If Analysis, Data Table. Row input cell: terminal growth B4. Column input cell: WACC B3.</li>
+    </ol>
+    <p>Excel substitutes each header pair into B3 and B4, recalculates B12, and writes the 25 results. The Data Table is a standard What-If tool. It is not a macro.</p>
+
+    <h2>Way 2: an explicit 5x5 grid</h2>
+    <p>Write one formula in each result cell. If the corner of the grid is B16, WACC sits in A17 and terminal growth sits in C16, the Gordon cell is:</p>
+    <pre>=IF($A17&lt;=C$16,"n.m.",
+  $B$1/(1+$A17)
+  +$B$1*(1+$B$2)/(1+$A17)^2
+  +$B$1*(1+$B$2)^2/(1+$A17)^3
+  +$B$1*(1+$B$2)^3/(1+$A17)^4
+  +$B$1*(1+$B$2)^4/(1+$A17)^5
+  +($B$1*(1+$B$2)^4*(1+C$16)/($A17-C$16))/(1+$A17)^5)</pre>
+    <p>Copy that formula across and down. Each copy reads its own WACC from the row and its own g from the column. The explicit grid is longer to write, and it stays readable when the file is opened without a Data Table recalculation.</p>
+    <p>For the exit-multiple grid, replace the Gordon tail with <code>($B$1*(1+$B$2)^4*$B$5)/(1+$A17)^5</code>, where B5 holds the multiple.</p>
+
+    <div class="guide-note">
+      <p><strong>Checklist.</strong> Keep one forecast. Change only WACC and g in the grid. Guard every Gordon cell with WACC &lt;= g. Print one decimal, or more, and do not mix rounded cash flows with unrounded rates. Label the base cell.</p>
+    </div>
+  </article>
+
+  <section class="guide-cta">
+    <h2>Draw the exhibit</h2>
+    <p>A finished grid still needs a readable table. The Observatory Studio storefront holds the workbooks and scripts for that drawing.</p>
+    <div class="plain-actions">
+      <a class="btn" href="../../">Open Observatory Studio</a>
+      <a class="btn btn-quiet" href="../">All guides</a>
+    </div>
+    <p class="related">Related: <a href="../bridge-chart-does-not-add-up/">Why your bridge chart does not add up</a> and <a href="../cash-runway-calculator/">Cash runway calculator</a>.</p>
+  </section>
+  <p class="disclaimer">Synthetic Data. This page is a teaching exhibit from Observatory Studio, a studio of Observatory Labs. It is not investment, tax, accounting or legal advice, and it does not describe any real company.</p>
+</main>
+<footer class="foot wrap">
+  <p class="brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</p>
+  <p class="foot-note">Observatory Labs. Static pages, no runtime network calls.</p>
+  <nav class="nav" aria-label="Footer">
+    <a href="../">Guides</a>
+    <a href="../../">Store</a>
+  </nav>
+</footer>
+</body>
+</html>

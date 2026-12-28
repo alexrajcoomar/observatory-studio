@@ -1,0 +1,104 @@
+/* Observatory Studio guides. Tokens, type and the rim come from site.css.
+   Gold marks the figure a reader can take hold of, and the residual that needs a name. */
+
+.guide { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.guide main { flex: 1; padding-block: clamp(36px, 6vw, 80px) clamp(56px, 8vw, 112px); }
+.guide .top .nav a { display: inline-flex; }
+.guide h1 { margin-top: 28px; font-size: clamp(36px, 6.2vw, 68px); line-height: 1.04; letter-spacing: -0.03em; white-space: normal; margin-left: -0.03em; max-width: 16ch; }
+.guide .lead { margin-top: 20px; max-width: 62ch; }
+.guide-kicker { margin-top: 26px; color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+
+.guide-body { margin-top: clamp(40px, 6vw, 72px); max-width: 72ch; }
+.guide main, .lab, .lab-grid, .lab-grid > *, .lab-controls, .table-wrap { min-width: 0; max-width: 100%; }
+.guide-body h2 { font-size: clamp(28px, 3.2vw, 40px); margin-top: 2.1em; }
+.guide-body h3 { margin-top: 1.6em; }
+.guide-body p, .guide-body li { color: var(--muted); }
+.guide-body p { margin-top: 14px; }
+.guide-body strong { color: var(--ink); font-weight: 600; }
+.guide-body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.guide-body a:hover { color: var(--gold); }
+.guide-body ul, .guide-body ol { margin-top: 12px; padding-left: 1.25em; }
+.guide-body ul { list-style: disc; }
+.guide-body ol { list-style: decimal; }
+.guide-body li + li { margin-top: 8px; }
+.guide-body code, .guide-body pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; color: var(--ink); }
+.guide-body pre { margin-top: 16px; padding: 16px 18px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); line-height: 1.5; }
+.guide-note { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-top-color: var(--gold); background: var(--surface); color: var(--muted); }
+.guide-note strong { color: var(--ink); }
+
+.lab { margin-top: clamp(32px, 5vw, 52px); padding: clamp(18px, 3vw, 28px); background: var(--surface); border: 1px solid var(--line); }
+.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: end; }
+.lab h2 { font-size: clamp(24px, 2.4vw, 32px); max-width: 22ch; }
+.lab-tag { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.lab-grid { display: grid; gap: 22px; margin-top: 22px; }
+.lab-controls { display: flex; flex-direction: column; gap: 12px; }
+.lab-controls .readout { order: -1; margin-top: 0; margin-bottom: 8px; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8.5rem, 12.5rem); gap: 8px 12px; align-items: center; }
+.field label, .field .name { color: var(--muted); font-size: 15px; }
+.field input, .field select, .driver input { width: 100%; min-height: 44px; padding: 8px 10px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); font: inherit; font-variant-numeric: tabular-nums lining-nums; }
+.field input:focus, .field select:focus, .driver input:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+.driver { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem; gap: 8px; align-items: center; }
+.driver .name { color: var(--ink); }
+.driver .chip { width: 100%; }
+.chip { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.chip[aria-pressed="true"] { color: var(--on-gold); background: var(--gold); border-color: var(--gold); }
+.lab-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.btn-quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn-quiet:hover { background: var(--bg); }
+
+.readout { display: grid; gap: 8px; margin-top: 8px; }
+.readout .figure { font-family: var(--serif); font-size: clamp(36px, 5vw, 52px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums lining-nums; }
+.readout .figure.is-gap { color: var(--down); }
+.readout .figure.is-ok { color: var(--gold); }
+.readout p { color: var(--muted); }
+
+.chart { display: block; width: 100%; max-width: 100%; height: auto; margin-top: 8px; overflow: hidden; }
+.chart text { font-family: var(--sans); font-variant-numeric: tabular-nums lining-nums; }
+.chart .axis { stroke: var(--ink); stroke-width: 1.2; }
+.chart .hair { stroke: var(--line); stroke-width: 1; }
+.chart .bar { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.chart .bar-down { stroke: var(--down); }
+.chart .bar-gap { stroke: var(--gold); }
+.chart .join { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.chart .curve { fill: none; stroke: var(--ink); stroke-width: 2; }
+.chart .zero { stroke: var(--gold); stroke-width: 1.4; }
+.chart .mark { fill: var(--gold); stroke: var(--bg); stroke-width: 2; }
+.chart .label { fill: var(--muted); font-size: 12px; }
+.chart .value { fill: var(--ink); font-size: 13px; }
+.chart .gap-label { fill: var(--gold); font-size: 13px; }
+
+.table-wrap { margin-top: 18px; overflow-x: auto; overscroll-behavior-x: contain; }
+.guide table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+.guide th, .guide td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; color: var(--muted); white-space: nowrap; }
+.guide th:first-child, .guide td:first-child { text-align: left; }
+.guide th { color: var(--ink); font-weight: 600; }
+.guide td.is-base, .guide th.is-base { color: var(--gold); }
+.guide td.is-guard { color: var(--down); font-style: italic; }
+.guide caption { caption-side: bottom; margin-top: 8px; text-align: left; color: var(--muted); font-size: 14px; }
+.guide tr.is-out td { color: var(--down); }
+
+.guide-index { margin-top: clamp(36px, 5vw, 64px); border-top: 1px solid var(--line); }
+.guide-index section { padding: clamp(28px, 4vw, 44px) 0; border-bottom: 1px solid var(--line); }
+.guide-index h2 { font-size: clamp(26px, 2.6vw, 34px); margin-top: 10px; }
+.guide-index h2 a { color: var(--ink); text-decoration: none; }
+.guide-index h2 a:hover { color: var(--gold); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.guide-index p { margin-top: 10px; max-width: 68ch; color: var(--muted); }
+.guide-tag { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+
+.guide-cta { margin-top: clamp(48px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--line); }
+.guide-cta h2 { margin-top: 0; }
+.guide-cta p { margin-top: 12px; max-width: 62ch; color: var(--muted); }
+.guide-cta .plain-actions, .plain-actions { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 24px; }
+.related { margin-top: 28px; }
+.disclaimer { margin-top: 28px; color: var(--muted); font-size: 15px; max-width: 72ch; }
+
+@media (min-width: 900px) {
+  .lab-grid { grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); align-items: start; }
+}
+
+@media (max-width: 720px) {
+  .field { grid-template-columns: 1fr; }
+  .guide .top .wrap { flex-wrap: wrap; padding-block: 6px; }
+  .guide .top .nav { margin-inline: 0; column-gap: 20px; }
+  .guide th, .guide td { padding: 8px 8px; }
+}
