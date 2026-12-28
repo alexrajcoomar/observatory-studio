@@ -620,3 +620,6 @@ h1 em.again { cursor: pointer; }
   .running, .slide, .theme, .reset, .hint { display: none !important; }
   .rail { flex-wrap: wrap; overflow: visible; }
 }
+
+.head a.real-export {display:block;width:min(100%,360px);grid-column:1/-1;margin-top:0;color:var(--ink);font-size:14px;text-underline-offset:3px}
+.real-export img {display:block;width:100%;height:auto;margin-bottom:6px;border:1px solid var(--line)}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://observatory-studio.pages.dev/sitemap.xml

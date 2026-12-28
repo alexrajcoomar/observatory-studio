@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-look="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dark Mode CSS for Financial Dashboards and Data-Heavy Apps | Observatory Studio</title>
+  <meta name="description" content="Dark-mode CSS architecture for financial dashboards: an Obsidian surface hierarchy, tabular figures, hairline borders and muted semantic accents.">
+  <link rel="canonical" href="https://observatory-studio.pages.dev/guides/dark-mode-financial-dashboard-css/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dark Mode CSS for Financial Dashboards and Data-Heavy Apps | Observatory Studio">
+  <meta property="og:description" content="Dark-mode CSS architecture for financial dashboards: an Obsidian surface hierarchy, tabular figures, hairline borders and muted semantic accents.">
+  <meta property="og:url" content="https://observatory-studio.pages.dev/guides/dark-mode-financial-dashboard-css/">
+  <meta property="og:site_name" content="Observatory Studio">
+
+  <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/icon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="/assets/fonts/sourceserif4-chrome.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/plain.css">
+  <style>
+  .guide h1 { max-width: 18ch; }
+  .guide-body { margin-top: clamp(36px, 5vw, 64px); max-width: 72ch; }
+  .guide-body h2 { font-size: clamp(28px, 3.2vw, 40px); margin-top: 2.1em; }
+  .guide-body h3 { margin-top: 1.6em; }
+  .guide-body p, .guide-body li { color: var(--muted); }
+  .guide-body p { margin-top: 14px; }
+  .guide-body strong { color: var(--ink); font-weight: 600; }
+  .guide-body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  .guide-body a:hover { color: var(--gold); }
+  .guide-body ul, .guide-body ol { margin-top: 12px; padding-left: 1.25em; }
+  .guide-body ul { list-style: disc; }
+  .guide-body ol { list-style: decimal; }
+  .guide-body li + li { margin-top: 8px; }
+  .guide-body code, .guide-body pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; color: var(--ink); }
+  .guide-body pre { margin-top: 16px; padding: 16px 18px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); line-height: 1.5; }
+  .guide-body table { width: 100%; margin-top: 18px; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+  .guide-body th, .guide-body td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; color: var(--muted); }
+  .guide-body th:first-child, .guide-body td:first-child { text-align: left; }
+  .guide-body th { color: var(--ink); font-weight: 600; }
+  .guide-body caption { caption-side: bottom; margin-top: 8px; text-align: left; color: var(--muted); font-size: 14px; }
+  .guide-note { margin-top: 18px; padding: 14px 16px; border-left: 2px solid var(--gold); background: var(--surface); }
+  .guide-cta { margin-top: clamp(48px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--line); }
+  .guide-cta h2 { margin-top: 0; }
+  .related { margin-top: 28px; }
+</style>
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Dark Mode CSS for Financial Dashboards and Data-Heavy Apps",
+    "description": "Dark-mode CSS architecture for financial dashboards: an Obsidian surface hierarchy, tabular figures, hairline borders and muted semantic accents.",
+    "mainEntityOfPage": "https://observatory-studio.pages.dev/guides/dark-mode-financial-dashboard-css/",
+    "author": {
+      "@type": "Organization",
+      "name": "Observatory Studio"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Observatory Studio"
+    }
+  }
+  </script>
+  <script src="/assets/utm.js" defer></script>
+  <!-- PostHog analytics -->
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_m2hfS7EDQSDPp8uyHPhVuVfsn9oRcU34w8aJZS7kipfk', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-08-30',
+        person_profiles: 'identified_only',
+        autocapture: false,
+        capture_dead_clicks: false,
+        disable_session_recording: true,
+        mask_all_text: true,
+        mask_all_element_attributes: true,
+        capture_pageview: true,
+        capture_pageleave: true,
+    })
+  </script>
+  <script src="/assets/analytics.js" defer></script>
+</head>
+<body class="plain guide">
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <clipPath id="dome"><circle cx="16" cy="29" r="14"/></clipPath>
+    <g clip-path="url(#dome)" fill="currentColor"><path d="M2 14h4v15H2zM8 14h4v15H8zM14 14h4v15h-4zM26 14h4v15h-4z"/></g>
+    <path class="mark-gold" d="M20 3l4 1.6V29h-4z"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</a>
+  <nav class="nav" aria-label="Main">
+    <a href="/demos/exhibit-studio/">Exhibit Studio demo</a>
+    <a href="/demos/ui-kit/">UI Kit demo</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <div class="rim" aria-hidden="true"></div>
+  <div class="plain-head">
+    <p class="plain-kicker">Guide</p>
+    <h1>Dark Mode CSS Architecture for Financial Dashboards</h1>
+    <p class="lead">A dark financial dashboard works when the surfaces, figures, borders and accents each follow one rule. This guide sets out an Obsidian surface hierarchy, tabular figures, hairline borders and muted semantic accents, with CSS you can copy.</p>
+  </div>
+
+  <article class="guide-body">
+    <h2>Start with tokens, not colours in components</h2>
+    <p>A dark financial dashboard is easier to keep consistent when every colour is a named token on <code>:root</code>, and components only refer to the names. Changing a surface then means changing one line.</p>
+    <pre><code>:root {
+  color-scheme: dark;
+  --bg: #0b0d10;        /* page, the lowest layer */
+  --surface: #11151b;  /* panels, tables, cards */
+  --ink: #f0ede5;      /* primary text and figures */
+  --muted: #a3a9b1;    /* labels, units, secondary text */
+  --line: rgba(255, 255, 255, 0.15); /* hairline borders */
+  --gold: #dcb25f;     /* one accent, used sparingly */
+  --down: #ec9f8b;     /* unfavourable movement */
+}</code></pre>
+    <p>These are the Obsidian tokens used on this site. The exact values matter less than the roles: one page colour, one raised surface, two text levels, one border, and a small set of accents.</p>
+
+    <h2>An Obsidian surface hierarchy</h2>
+    <p>On a dark page, depth comes from small steps in lightness, not from shadows. Shadows barely show on near-black, and heavy ones look like smudges.</p>
+    <ul>
+      <li><strong>Page:</strong> the darkest layer, <code>--bg</code>. Avoid pure black. A near-black with a slight tint is easier on the eyes.</li>
+      <li><strong>Surface:</strong> panels and tables sit one step lighter, <code>--surface</code>. One step is enough for most dashboards.</li>
+      <li><strong>Overlay:</strong> menus, dialogs and command palettes can sit one step lighter again, with a hairline border to separate them from what is behind.</li>
+    </ul>
+    <p>Keep the steps small. A panel that is much lighter than the page draws attention to its box instead of to the figures inside it.</p>
+
+    <h2>Tabular figures for every number</h2>
+    <p>In many fonts, digits have different widths, so a column of figures shifts as values change and decimals do not line up. Set tabular figures on tables, KPI readouts, axes and chart labels:</p>
+    <pre><code>table,
+.kpi,
+.axis-label,
+.chart-label {
+  font-variant-numeric: tabular-nums lining-nums;
+}</code></pre>
+    <p><code>tabular-nums</code> gives every digit the same width. <code>lining-nums</code> keeps digits on the baseline at the same height, which suits tables better than old-style figures. Right-align numeric columns so the units line up.</p>
+
+    <h2>Hairline borders instead of boxes</h2>
+    <p>A one-pixel border at low opacity separates rows and panels without adding weight. Using a translucent white, as <code>--line</code> does, lets the border adapt to whatever surface is behind it.</p>
+    <pre><code>.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+tbody tr + tr td {
+  border-top: 1px solid var(--line);
+}</code></pre>
+    <p>In tables, horizontal rules between rows are usually enough. Vertical rules and full cell grids add clutter and compete with the figures.</p>
+
+    <h2>Muted semantic accents</h2>
+    <p>Financial screens use colour to mean something: favourable, unfavourable, selected, or a warning. Saturated colours that work on white glare on a dark surface, so use lighter, less saturated versions.</p>
+    <ul>
+      <li>Give each meaning one token, and use it only for that meaning.</li>
+      <li>Never rely on colour alone. Pair a fall with a minus sign or parentheses, and a rise with a plus sign.</li>
+      <li>Keep the main accent rare. If gold marks every heading, it stops marking anything.</li>
+      <li>Check contrast for text and figures against the surface they sit on, including muted labels.</li>
+    </ul>
+
+    <h2>Text on dark surfaces</h2>
+    <p>Pure white text on near-black can look harsh. A warm off-white, such as <code>--ink</code>, is softer for long reading. Use <code>--muted</code> for labels and units, but keep figures themselves in the primary text colour so the data stays the strongest thing on the page.</p>
+    <pre><code>body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.label, .unit, caption {
+  color: var(--muted);
+}</code></pre>
+
+    <h2>A short checklist</h2>
+    <ol>
+      <li>All colours come from tokens with clear roles.</li>
+      <li>Surfaces step up in small amounts of lightness, with hairline borders.</li>
+      <li>Every figure uses tabular lining numerals, and numeric columns are right-aligned.</li>
+      <li>Semantic colours are muted, and each is backed by a sign or a label.</li>
+      <li>Focus states are visible, for example a 2px outline in the accent colour.</li>
+      <li>If the app also has a light theme, the same token names hold the light values.</li>
+    </ol>
+
+    <section class="guide-cta">
+      <h2>See the components in Obsidian</h2>
+      <p>The free Observatory UI Kit demo shows nine interface components for financial tables, bridges, grids and readouts, in a dark theme and a light one. Adjust each one live. Shown with sample data.</p>
+      <div class="plain-actions">
+        <a class="btn" href="/demos/ui-kit/">Try the free UI Kit demo</a>
+        <a class="btn btn-buy" href="https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy">Buy Observatory UI Kit Solo, $29</a>
+      </div>
+      <p>Solo is a one-time payment for one person. It includes eight components: Ledger, Bridge, Sensitivity, Readout, Variance Table, KPI Ticker, Command Palette and Precision Slider, plus a Claude skill for the kit. Studio, at $49, adds Dither Field and covers a company.</p>
+    </section>
+
+    <nav class="related" aria-label="Related guides">
+      <p>Related: <a href="/guides/board-deck-chart-typography/">executive chart typography for board decks</a>, <a href="/guides/python-financial-waterfall-svg/">zero-dependency Python financial waterfall charts as SVG</a> and <a href="/guides/">all Observatory Studio guides</a>.</p>
+    </nav>
+  </article>
+</main>
+
+<footer class="foot wrap">
+  <p class="brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</p>
+  <p class="foot-note">Checkout, sales tax and delivery are handled by Polar.</p>
+  <nav class="nav" aria-label="Footer">
+    <a href="/">Store</a>
+    <a href="/demos/exhibit-studio/">Exhibit Studio demo</a>
+    <a href="/demos/ui-kit/">UI Kit demo</a>
+  </nav>
+</footer>
+
+</body>
+</html>
