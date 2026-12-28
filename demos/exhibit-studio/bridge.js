@@ -85,12 +85,22 @@
       return i ? `${i.name || "No name"}, ${S.show(i.amount, hw)} ${P.said(st)}` + (i.kind === "step" ? `, runs to ${S.show(i.to, hw)}` : "") : "";
     },
     now: (st, h) => P.level(amountOf(st, h.id), st.out),
+    // An amount created to cover a difference still deserves a source check after a rename.
+    reminder(st) {
+      if (st.rows.some(r => /^not explained\b/i.test(r.n.trim()))) return "Check the source for the amount marked Not explained.";
+      return st.rows.some(r => r.fromGap) ? "Check the new step against its source." : "";
+    },
     verdict(st) {
-      const br = S.bridge(st.rows, st.inn, st.follow), h = how(st), f = b => S.show(b, h);
-      if (br.follow) return `The steps come to ${f(br.sum)}.`;
-      if (br.foots) return `The steps come to ${f(br.sum)}. It foots.`;
-      if (br.gaps.length > 1) return `The sum fails in ${br.gaps.length} places.`;
-      return `The steps come to ${f(br.sum)} and the closing figure given is ${f(br.close)}. Not explained: ${P.label(br.gaps[0], b => S.show(b, h, true), h)}.`;
+      const br = S.bridge(st.rows, st.inn, st.follow);
+      const f = b => whole(st, b);
+      if (br.gaps.length > 1) return `Check ${br.gaps.length} differences separately.`;
+      if (br.gaps.length) {
+        const g = br.gaps[0], row = find(st, g.before);
+        const target = row.sub ? "subtotal" : "closing figure";
+        return `The steps reach ${f(g.from)}. The ${target} is ${f(g.to)}. Not explained · ${f(g.amount)}.`;
+      }
+      if (br.follow) return `The steps reach ${f(br.sum)}. Add a reported close to check them.`;
+      return this.reminder(st) || `The steps reach ${f(br.sum)}. The totals agree.`;
     },
 
     /* the line under the plate */
@@ -108,13 +118,14 @@
         if (r.sub && r.v != null) out.push(["do", "work", "Work the subtotal out"]);
         return out;
       }
-      if (br.follow) out.push(["", "The closing figure is worked out from the steps, so there is nothing to check it against."], ["do", "given", "Check a figure of my own"]);
+      if (br.follow && !br.gaps.length) out.push(["", "The closing figure is worked out from the steps, so there is nothing to check it against."], ["do", "given", "Check a figure of my own"]);
       else if (br.foots && br.items.every(i => i.amount === 0n)) out.push(["", "Type over the noughts and the names, or paste the lines from a sheet."]);
-      else if (br.foots) out.push(["", "It foots. Take hold of a bar and drag it, or type over any figure, name or heading."]);
+      else if (br.foots && this.reminder(st)) out.push(["red", this.reminder(st)]);
+      else if (br.foots) out.push(["", "The totals agree. Check the figures against the source."]);
       else if (br.gaps.length === 1) {
         const g = br.gaps[0], close = g.before === st.rows[st.rows.length - 1].id;
-        out.push(["red", `${S.size(g.amount, h)} is open.`], ["", "Drag a bar or type over a figure until it closes, or"]);
-        out.push(["do", "name", "name it as a step"], ["do", "accept", `take ${S.show(close ? br.sum : g.from, h)} as the ${close ? "closing figure" : "subtotal"}`]);
+        out.push(["red", `Not explained · ${whole(st, g.amount)}`], ["", "Check the source or"]);
+        out.push(["do", "name", "name it as a step"], ["do", "accept", `Use ${whole(st, g.from)} only if verified`]);
       } else out.push(["red", this.verdict(st)]);
       const odd = strange(st, br); if (odd) out.push(["", odd], ["do", "suggest", "Suggest a heading"]);
       return out;
@@ -135,7 +146,7 @@
       if (what === "suggest") st.head = null;
       if (what === "accept" || what === "name") {
         const br = S.bridge(st.rows, st.inn, st.follow), g = br.gaps[0], at = place(st, g.before);
-        if (what === "name") return { sel: fresh(at, S.plain(g.amount, st.inn)).id, type: "name" };
+        if (what === "name") { const step = fresh(at, S.plain(g.amount, st.inn)); step.fromGap = true; return { sel: step.id, type: "name" }; }
         st.rows[at].v = st.rows[at].sub ? null : S.plain(g.from, st.inn);
       }
       return {};
@@ -157,7 +168,7 @@
     /* the figures as a casting column */
     column(st) {
       const br = S.bridge(st.rows, st.inn, st.follow), h = how(st), last = st.rows.length - 1;
-      return { rows: st.rows.map((r, i) => { const it = br.items.find(x => x.id === r.id); return { id: r.id, n: r.n, v: whole(st, it.amount), runs: S.show(it.to, h), end: i === 0 ? "open" : i === last ? "close" : "", sub: !!r.sub, worked: (r.sub && r.v == null) || (i === last && st.follow), first: i === 1, last: i === last - 1, gap: br.gaps.find(g => g.before === r.id) ? P.label(br.gaps.find(g => g.before === r.id), b => S.show(b, h, true), h) : "" }; }), sum: S.show(br.sum, h), foots: br.foots, follow: br.follow };
+      return { rows: st.rows.map((r, i) => { const it = br.items.find(x => x.id === r.id); return { id: r.id, n: r.n, v: whole(st, it.amount), runs: S.show(it.to, h), end: i === 0 ? "open" : i === last ? "close" : "", sub: !!r.sub, worked: (r.sub && r.v == null) || (i === last && st.follow), first: i === 1, last: i === last - 1, gap: br.gaps.find(g => g.before === r.id) ? P.label(br.gaps.find(g => g.before === r.id), b => S.show(b, h, true), h) : "" }; }), sum: whole(st, br.sum), review: !!this.reminder(st), foots: br.foots, follow: br.follow };
     },
     settings: [
       ["inn", "The figures are in", "pick", [[0, "single units"], [3, "thousands"], [6, "millions"], [9, "billions"], ["pct", "per cent"]]],

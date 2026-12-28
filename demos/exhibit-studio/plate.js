@@ -171,7 +171,7 @@
 
   /* The sum in words and figures, for the foot of the plate. */
   function footing(st, br) {
-    const h = how(st), f = b => S.show(b, h), parts = [f(br.open)];
+    const f = checkText(st, br).fmt, parts = [f(br.open)];
     if (br.up !== 0n || br.down === 0n) parts.push(" + " + f(br.up));
     if (br.down !== 0n) parts.push(" \u2212 " + f(br.down));
     return parts.join("") + " = ";
@@ -179,7 +179,7 @@
   /* one quiet line about rounding, or nothing */
   function rounding(st, br) {
     const p = S.printed(br, how(st)), d = q => { const s = S.digits(q, st.dec); return q < 0n ? (st.neg === "minus" ? "\u2212" + s : "(" + s + ")") : s; };
-    if (p.adds && p.lines) return "";
+    if (p.adds && p.lines) return checkText(st, br).places > st.dec ? "The bars are rounded. The check uses the full amounts." : "";
     if (p.first) return `The figures are rounded: as printed they add to ${d(p.first.adds)}, not ${d(p.first.says)}. Unrounded, ${br.foots ? "they foot" : "the difference is the one shown"}.`;
     return "The figures are rounded, so a printed sum may differ in its last digit. Unrounded, " + (br.foots ? "they foot." : "the difference is the one shown.");
   }
@@ -253,7 +253,11 @@
   /* ------------------------------------------------------------ the wide plate, 1920 by 1080 */
   function bridgeWide(st, o) {
     const I = o.inks, W = 1920, H = 1080, L = 96, R = 96, out = [], hot = [];
-    const laid = o.laid || lay(st), br = laid.br, geo = o.geo || laid.geo, h = how(st), f = b => S.show(b, h, true);
+    const laid = o.laid || lay(st), br = laid.br, geo = o.geo || laid.geo;
+    // Keep small residuals legible. Very long labels stay rounded on the bars.
+    const printed = Math.max(st.dec, Math.min(3, checkText(st, br).places));
+    if (printed !== st.dec) st = { ...st, dec: printed };
+    const h = how(st), f = b => S.show(b, h, true);
     if (I.paper) out.push(box("paper", 0, 0, W, H, I.paper));
 
     const head = st.head == null ? S.heading(br, h) : st.head, sy = headWide(st, out, hot, head, said(st), I);
@@ -289,7 +293,7 @@
         const wy = scale(o.was.to);
         out.push(line("was", x0 - 22, wy, x1 + 22, wy, I.soft, 1.6, { "stroke-dasharray": "2 5" }));
       }
-      const s = label(i, f, h), ruled = i.kind === "close" && br.foots && !br.follow, ly = y0 - (ruled ? 26 : 16), lw = wide(s, fs, total || red ? 600 : 400);
+      const s = label(i, f, h), ruled = i.kind === "close" && br.foots && !br.follow && !root.Exhibits.bridge.reminder(st), ly = y0 - (ruled ? 26 : 16), lw = wide(s, fs, total || red ? 600 : 400);
       words.push(text("amt-" + i.id, cx, ly, s, fs, red ? I.red : ruled ? I.gold : I.ink, { at: "middle", weight: total || red ? 600 : undefined, halo: I.paper }));
       if (o.was && o.was.id === i.id) words.push(text("was-s", cx, ly - fs - 2, "was " + o.was.says, 21, I.soft, { at: "middle", italic: true, halo: I.paper }));
       if (ruled) words.push(line("dbl1", cx - lw / 2 - 3, ly + 8, cx + lw / 2 + 3, ly + 8, I.gold, 1.8, RULED), line("dbl2", cx - lw / 2 - 3, ly + 13, cx + lw / 2 + 3, ly + 13, I.gold, 1.8, RULED));
@@ -361,17 +365,27 @@
     }
     return out;
   }
+  // Match the precision of the two amounts being compared, even on a one-decimal chart.
+  function checkText(st, br) {
+    const h = how(st), g = br.gaps[0];
+    const amounts = [br.open,br.up,br.down,br.sum,br.close];
+    if (g) amounts.push(g.from,g.to,g.amount);
+    const extra = amounts.map(v => (S.plain(v,h.unit).split(".")[1] || "").length);
+    const fmt = b => S.show(b, { ...h, places: Math.max(h.places,...extra) });
+    return { fmt, places: Math.max(h.places,...extra), sub: g && st.rows.find(r => r.id === g.before)?.sub,
+      reminder: root.Exhibits.bridge.reminder(st) };
+  }
   function verdict(st, br, x, y, most, room, I) {
-    const h = how(st), f = b => S.show(b, h);
-    const says = br.gaps.length > 1 ? [["v1", "The sum fails in " + (["", "", "two", "three", "four"][br.gaps.length] || br.gaps.length) + " places.", I.red, {}]]
+    const { fmt: f, sub, reminder } = checkText(st, br);
+    const says = sub && br.gaps.length === 1 ? [["v1", `Subtotal · ${f(br.gaps[0].to)} reported, ${f(br.gaps[0].from)} calculated. Not explained · ${f(br.gaps[0].amount)}.`, I.red, {}]] : br.gaps.length > 1 ? [["v1", "The sum fails in " + (["", "", "two", "three", "four"][br.gaps.length] || br.gaps.length) + " places.", I.red, {}]]
       : [["v1", footing(st, br), I.ink, {}], ["v2", f(br.sum), I.ink, { weight: 600 }]].concat(br.follow ? [["v3", "The closing figure is worked out, not checked.", I.soft, { italic: true }, .5]]
-        : br.foots ? [["v3", "It foots.", I.ink, { italic: true }, .5]]
-          : [["v3", `The closing figure given is ${f(br.close)}.`, I.ink, {}, .5], ["v4", `Not explained: ${label(br.gaps[0], b => S.show(b, h, true), h)}.`, I.red, { italic: true }, .35]]);
+        : br.foots ? [["v3", reminder || "The totals agree.", reminder ? I.red : I.ink, { italic: true }, .5]]
+          : [["v3", `The closing figure given is ${f(br.close)}.`, I.ink, {}, .5], ["v4", `Not explained: ${f(br.gaps[0].amount)}.`, I.red, { italic: true }, .35]]);
     const long = z => says.reduce((t, [, s, , o, gap]) => t + (gap || 0) * z + wide(s, z, o.weight, o.italic), 0), size = Math.min(most, most * room / long(most)), out = [];
     let at = x;
     says.forEach(([k, s, ink, o, gap]) => {
       at += (gap || 0) * size; out.push(text(k, at, y, s, size, ink, o)); const w = wide(s, size, o.weight, o.italic);
-      if (k === "v2" && br.foots && !br.follow) out.push(line("v-d1", at, y + 6, at + w, y + 6, I.gold, 1.5, RULED), line("v-d2", at, y + 10, at + w, y + 10, I.gold, 1.5, RULED));
+      if (k === "v2" && br.foots && !br.follow && !root.Exhibits.bridge.reminder(st)) out.push(line("v-d1", at, y + 6, at + w, y + 6, I.gold, 1.5, RULED), line("v-d2", at, y + 10, at + w, y + 10, I.gold, 1.5, RULED));
       at += w;
     });
     return out;
@@ -400,7 +414,11 @@
   /* ------------------------------------------------------------ the same on its side, for a narrow page */
   function bridgeTall(st, o) {
     const I = o.inks, W = o.width, L = 16, R = 16, out = [], hot = [];
-    const laid = o.laid || lay(st), br = laid.br, geo = o.geo || laid.geo, h = how(st), f = b => S.show(b, h, true);
+    const laid = o.laid || lay(st), br = laid.br, geo = o.geo || laid.geo;
+    // Keep small residuals legible. Very long labels stay rounded on the bars.
+    const printed = Math.max(st.dec, Math.min(3, checkText(st, br).places));
+    if (printed !== st.dec) st = { ...st, dec: printed };
+    const h = how(st), f = b => S.show(b, h, true);
     const room = W - L - R, bg = box("paper", 0, 0, W, 10, I.paper);
     out.push(bg);
     const head = st.head == null ? S.heading(br, h) : st.head;
@@ -426,7 +444,7 @@
 
     const bh = 24, z = .74, rows = [];
     br.items.forEach(i => {
-      const red = i.kind === "gap", total = !red && i.kind !== "step", ruled = i.kind === "close" && br.foots && !br.follow, s = label(i, f, h), aw = wide(s, as, total || red ? 600 : 400);
+      const red = i.kind === "gap", total = !red && i.kind !== "step", ruled = i.kind === "close" && br.foots && !br.follow && !root.Exhibits.bridge.reminder(st), s = label(i, f, h), aw = wide(s, as, total || red ? 600 : 400);
       const nm = fit(i.name, room - aw - 16, [17, 16, 15], 2, { italic: red }), base = y + 32, ny = base + (nm.lines.length - 1) * 20, by = ny + 11;
       rows.push({ i, nm, s, aw, base, ny, by, red, total, ruled });
       y = by + bh;
@@ -465,15 +483,17 @@
     /* the foot */
     out.push(line("foot", L, y, W - R, y, I.hair, 1)); y += 28;
     const say = (k, s, size, ink, op) => { const l = wrap(s, room, size, op); out.push(...block(k, L, y, l, size, size * 1.35, ink, op)); y += l.length * size * 1.35; };
-    if (br.gaps.length > 1) say("v1", "The sum fails in " + (["", "", "two", "three", "four"][br.gaps.length] || br.gaps.length) + " places.", 18, I.red);
+    const check = checkText(st, br);
+    if (check.sub && br.gaps.length === 1) say("v1", `Subtotal · ${check.fmt(br.gaps[0].to)} reported, ${check.fmt(br.gaps[0].from)} calculated. Not explained · ${check.fmt(br.gaps[0].amount)}.`, 18, I.red);
+    else if (br.gaps.length > 1) say("v1", "The sum fails in " + (["", "", "two", "three", "four"][br.gaps.length] || br.gaps.length) + " places.", 18, I.red);
     else {
-      const lhs = footing(st, br), sum = S.show(br.sum, h), size = Math.min(19, 19 * room / wide(lhs + sum, 19, 600)), x = L + wide(lhs, size);
+      const lhs = footing(st, br), sum = check.fmt(br.sum), size = Math.min(19, 19 * room / wide(lhs + sum, 19, 600)), x = L + wide(lhs, size);
       out.push(text("v1", L, y, lhs, size, I.ink), text("v2", x, y, sum, size, I.ink, { weight: 600 }));
-      if (br.foots && !br.follow) { const e = x + wide(sum, size, 600); out.push(line("v-d1", x, y + 4, e, y + 4, I.gold, 1, RULED), line("v-d2", x, y + 6.6, e, y + 6.6, I.gold, 1, RULED)); }
+      if (br.foots && !br.follow && !root.Exhibits.bridge.reminder(st)) { const e = x + wide(sum, size, 600); out.push(line("v-d1", x, y + 4, e, y + 4, I.gold, 1, RULED), line("v-d2", x, y + 6.6, e, y + 6.6, I.gold, 1, RULED)); }
       y += 27;
       if (br.follow) say("v3", "The closing figure is worked out, not checked.", 16, I.soft, { italic: true });
-      else if (br.foots) say("v3", "It foots.", 17, I.ink, { italic: true });
-      else { say("v3", `The closing figure given is ${S.show(br.close, h)}.`, 17, I.ink); say("v4", `Not explained: ${label(br.gaps[0], b => S.show(b, h, true), h)}.`, 17, I.red, { italic: true }); }
+      else if (br.foots) say("v3", check.reminder || "The totals agree.", 17, check.reminder ? I.red : I.ink, { italic: true });
+      else { say("v3", `The closing figure given is ${check.fmt(br.close)}.`, 17, I.ink); say("v4", `Not explained: ${check.fmt(br.gaps[0].amount)}.`, 17, I.red, { italic: true }); }
     }
     y += 8;
     const kx = keyWidth(st, br, 15); out.push(...key(st, br, Math.min(W - R, L + kx), y, 15, I)); if (kx) y += 26;

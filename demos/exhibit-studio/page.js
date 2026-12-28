@@ -8,17 +8,30 @@
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   /* ------------------------------------------------------------ what is kept */
+  const route = new URLSearchParams(location.search);
+  const requested = new Map([["bridge","bridge"], ["worth","worth"], ["cash","lasts"]]).get(route.get("exhibit"));
+  // Campaign samples are temporary. An existing set of figures stays untouched.
+  const trial = !!requested && route.get("sample") === "1";
   let doc = load(), past = [], next = [], sel = null, notice = "", told = [], shown = null, moving = 0, held = null, typing = null;
+  if (requested) doc.tab = requested;
+  if (trial) {
+    $("forget").hidden = true;
+    const forget = $("forget"), footerNote = forget.parentElement;
+    footerNote.innerHTML = 'Sample edits stay on this page until you leave. <a class="lnk" href="./">Back to my saved figures</a>';
+    footerNote.append(forget);
+  }
   function load() {
-    try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && X[d.tab] && d.ex) return d; } catch (e) { /* a fresh start */ }
+    if (trial) return {tab: requested, ex: {}};
+    try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Object.hasOwn(X, d.tab) && d.ex && typeof d.ex === "object") return d; } catch (e) { /* a fresh start */ }
     return { tab: "bridge", ex: {} };
   }
   const kind = () => X[doc.tab], state = () => doc.ex[doc.tab] || (doc.ex[doc.tab] = kind().start());
-  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(doc)); } catch (e) { /* private window: it is simply not kept */ } };
+  const keep = () => { if (trial) return; try { localStorage.setItem(KEY, JSON.stringify(doc)); } catch (e) { /* private window: it is simply not kept */ } };
   /* Every change goes through here, so every change can be undone. */
   function change(fn, o) {
     const before = copy(doc), got = fn(state()) || {};
     if (JSON.stringify(before) === JSON.stringify(doc)) return got;
+    if (!o?.navigation) window.exhibitCounts?.edit();
     past.push(before); if (past.length > 200) past.shift(); next = [];
     keep(); if (!(o && o.quiet)) notice = ""; settle();
     return got;
@@ -38,6 +51,7 @@
   function draw(geo, laid) {
     const st = state(), k = kind(), o = { inks: onPaper || inks(), geo, laid, was: held && held.was, width: Math.max(280, Math.round(plate.clientWidth)) };
     const pl = narrow() ? k.tall(st, o) : k.wide(st, o);
+    if (root.dataset.countedTab !== doc.tab) { window.exhibitCounts?.show(doc.tab); root.dataset.countedTab = doc.tab; }
     shown = pl; const says = pl.head + ". " + k.verdict(st); if ($("art-says").textContent !== says) $("art-says").textContent = says;
     art.setAttribute("viewBox", `0 0 ${pl.w} ${pl.h}`);
     plate.style.aspectRatio = pl.w + "/" + pl.h;
@@ -236,7 +250,7 @@
     $("theme").textContent = root.dataset.theme === "dark" ? "Parchment" : "Obsidian";
     const tabs = Object.keys(X).map((k, i) => `<button type="button" data-tab="${k}"${k === doc.tab ? ' aria-current="page"' : ""}><i>${i + 1}</i> <span class="long">${esc(X[k].title)}</span><span class="short">${esc(X[k].short)}</span></button>`).join("");
     if ($("tabs")._was !== tabs) { $("tabs").innerHTML = tabs; $("tabs")._was = tabs; }
-    const k = kind(), acts = (k.paste ? button("paste", "Paste your figures", "main") : "") + (k.empty ? button("empty", "Start empty", "lnk") : "") +
+    const k = kind(), acts = (k.paste ? `<span class="paste-action">${button("paste", "Paste your figures", "main")}<span class="soft">Your figures stay on this machine</span></span>` : "") + (k.empty ? button("empty", "Start empty", "lnk") : "") +
       `<span class="samples">${k.samples.length > 1 ? `<span class="soft">Samples:</span> ` : ""}${k.samples.map((s, i) => button("sample-" + i, s[0], "lnk")).join(" ")}</span>`;
     if ($("acts")._was !== acts) { $("acts").innerHTML = acts; $("acts")._was = acts; }
     bench(); tell();
@@ -273,10 +287,10 @@
       if (document.activeElement !== n && n.value !== r.n) n.value = r.n;
       if (document.activeElement !== a && a.value !== r.v) a.value = r.v;
       a.classList.toggle("worked", r.worked);
-      const runs = tr.querySelector(".runs"), t = r.gap ? "gap " + r.gap : r.runs; if (runs.textContent !== t) { runs.textContent = t; runs.classList.toggle("red", !!r.gap); }
+      const runs = tr.querySelector(".runs"), t = r.gap ? "Not explained " + r.gap : r.runs; if (runs.textContent !== t) { runs.textContent = t; runs.classList.toggle("red", !!r.gap); }
     });
-    const f = $("bench").querySelector("tfoot"), says = c.follow ? "" : c.foots ? "It foots." : "It does not foot.";
-    f.querySelector(".sum").textContent = c.sum; f.querySelector(".says").textContent = says; f.classList.toggle("foots", c.foots && !c.follow); f.classList.toggle("fails", !c.foots);
+    const f = $("bench").querySelector("tfoot"), says = !c.foots ? "Check figures" : c.follow ? "" : c.review ? "Check source" : "Totals agree";
+    f.querySelector(".sum").textContent = c.sum; f.querySelector(".says").textContent = says; f.classList.toggle("foots", c.foots && !c.follow && !c.review); f.classList.toggle("fails", !c.foots || c.review);
   }
   const mirror = () => { tell(); };
   const paste = k => `<section class="paste" aria-labelledby="paste-h"><h2 id="paste-h"><label for="sheet">Paste from a sheet</label></h2><textarea id="sheet" rows="7" spellcheck="false" placeholder="${esc(k.HINT)}"></textarea><p class="soft">Names in one column, figures in the next. The first line is the opening figure, the last the closing one. Brackets or a minus take away.</p>${button("read", "Draw these figures", "main")}<ul id="read" aria-live="polite"></ul></section>`;
@@ -300,7 +314,7 @@
     let got; const before = copy(doc);
     change(st => { got = kind().paste(st, text); }, { quiet: true });
     if (!got.ok) doc = before;
-    told = got.said; sel = null; notice = got.said.join(" "); read(); chrome(); settle(); say(notice);
+    told = got.said; sel = null; notice = got.ok ? "" : got.said.join(" "); read(); chrome(); settle(); say(got.said.join(" "));
     if (got.ok) toPlate();
   }
   /* a new plate is laid down, like the next sheet of a report */
@@ -319,7 +333,7 @@
     const d = b.dataset.do; if (!d) return;
     if (d === "paste") { const e = $("sheet"); e.scrollIntoView({ behavior: slide(), block: "center" }); return e.focus({ preventScroll: true }); }
     if (d === "read") return $("sheet").value.trim() ? takeIn($("sheet").value) : $("sheet").focus();
-    if (d === "empty" || d.startsWith("sample-")) { const make = d === "empty" ? kind().empty : kind().samples[+d.slice(7)][1]; change(() => { doc.ex[doc.tab] = make(); }); sel = null; told = []; read(); chrome(); redraw(); return; }
+    if (d === "empty" || d.startsWith("sample-")) { const make = d === "empty" ? kind().empty : kind().samples[+d.slice(7)][1]; change(() => { doc.ex[doc.tab] = make(); }, { navigation: true }); sel = null; told = []; read(); chrome(); redraw(); return; }
     act(d);
   });
   $("undo").addEventListener("click", () => back(past, next));
@@ -370,5 +384,5 @@
 
   /* the type must be there before anything is measured */
   const faces = ["400 20px 'Source Serif 4'", "600 20px 'Source Serif 4'", "italic 400 20px 'Source Serif 4'"].map(f => document.fonts.load(f, "Aa1"));
-  Promise.all(faces).catch(() => 0).then(() => { try { settle(); } catch (e) { doc = { tab: "bridge", ex: {} }; geoNow = null; settle(); /* what was kept could not be read */ } root.classList.add("ready"); });
+  Promise.all(faces).catch(() => 0).then(() => { try { settle(); } catch (e) { doc = { tab: requested || "bridge", ex: {} }; geoNow = null; settle(); /* what was kept could not be read */ } root.classList.add("ready"); });
 })();
