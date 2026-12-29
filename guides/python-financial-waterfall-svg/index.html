@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-look="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero-Dependency Python Financial Waterfall Charts as Clean SVG | Observatory Studio</title>
+  <meta name="description" content="Draw a financial waterfall chart in Python with the standard library only, and save clean SVG. Running totals, floating bars, editable text, and a footing check.">
+  <link rel="canonical" href="https://observatory-studio.pages.dev/guides/python-financial-waterfall-svg/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Zero-Dependency Python Financial Waterfall Charts as Clean SVG | Observatory Studio">
+  <meta property="og:description" content="Draw a financial waterfall chart in Python with the standard library only, and save clean SVG. Running totals, floating bars, editable text, and a footing check.">
+  <meta property="og:url" content="https://observatory-studio.pages.dev/guides/python-financial-waterfall-svg/">
+  <meta property="og:site_name" content="Observatory Studio">
+
+  <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/icon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="/assets/fonts/sourceserif4-chrome.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/plain.css">
+  <style>
+  .guide h1 { max-width: 18ch; }
+  .guide-body { margin-top: clamp(36px, 5vw, 64px); max-width: 72ch; }
+  .guide-body h2 { font-size: clamp(28px, 3.2vw, 40px); margin-top: 2.1em; }
+  .guide-body h3 { margin-top: 1.6em; }
+  .guide-body p, .guide-body li { color: var(--muted); }
+  .guide-body p { margin-top: 14px; }
+  .guide-body strong { color: var(--ink); font-weight: 600; }
+  .guide-body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  .guide-body a:hover { color: var(--gold); }
+  .guide-body ul, .guide-body ol { margin-top: 12px; padding-left: 1.25em; }
+  .guide-body ul { list-style: disc; }
+  .guide-body ol { list-style: decimal; }
+  .guide-body li + li { margin-top: 8px; }
+  .guide-body code, .guide-body pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; color: var(--ink); }
+  .guide-body pre { margin-top: 16px; padding: 16px 18px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); line-height: 1.5; }
+  .guide-body table { width: 100%; margin-top: 18px; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+  .guide-body th, .guide-body td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; color: var(--muted); }
+  .guide-body th:first-child, .guide-body td:first-child { text-align: left; }
+  .guide-body th { color: var(--ink); font-weight: 600; }
+  .guide-body caption { caption-side: bottom; margin-top: 8px; text-align: left; color: var(--muted); font-size: 14px; }
+  .guide-note { margin-top: 18px; padding: 14px 16px; border-left: 2px solid var(--gold); background: var(--surface); }
+  .guide-cta { margin-top: clamp(48px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--line); }
+  .guide-cta h2 { margin-top: 0; }
+  .related { margin-top: 28px; }
+</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Zero-Dependency Python Financial Waterfall Charts as Clean SVG",
+    "description": "Draw a financial waterfall chart in Python with the standard library only, and save clean SVG. Running totals, floating bars, editable text, and a footing check.",
+    "mainEntityOfPage": "https://observatory-studio.pages.dev/guides/python-financial-waterfall-svg/",
+    "author": { "@type": "Organization", "name": "Observatory Studio" },
+    "publisher": { "@type": "Organization", "name": "Observatory Studio" }
+  }
+  </script>
+  <script src="/assets/utm.js" defer></script>
+  <!-- PostHog analytics -->
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_m2hfS7EDQSDPp8uyHPhVuVfsn9oRcU34w8aJZS7kipfk', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-08-30',
+        person_profiles: 'identified_only',
+        autocapture: false,
+        capture_dead_clicks: false,
+        disable_session_recording: true,
+        mask_all_text: true,
+        mask_all_element_attributes: true,
+        capture_pageview: true,
+        capture_pageleave: true,
+    })
+  </script>
+  <script src="/assets/analytics.js" defer></script>
+</head>
+<body class="plain guide">
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <clipPath id="dome"><circle cx="16" cy="29" r="14"/></clipPath>
+    <g clip-path="url(#dome)" fill="currentColor"><path d="M2 14h4v15H2zM8 14h4v15H8zM14 14h4v15h-4zM26 14h4v15h-4z"/></g>
+    <path class="mark-gold" d="M20 3l4 1.6V29h-4z"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</a>
+  <nav class="nav" aria-label="Main">
+    <a href="/demos/exhibit-studio/">Exhibit Studio demo</a>
+    <a href="/demos/ui-kit/">UI Kit demo</a>
+  </nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <div class="rim" aria-hidden="true"></div>
+  <div class="plain-head">
+    <p class="plain-kicker">Guide</p>
+    <h1>Zero-Dependency Python Financial Waterfall Charts as Clean SVG</h1>
+    <p class="lead">A financial waterfall does not need matplotlib. Python 3 can compute the running totals and write the SVG itself, with labels kept as text.</p>
+  </div>
+
+  <article class="guide-body">
+    <h2>Why write the SVG directly</h2>
+    <p>Matplotlib can export SVG, but it turns text into paths unless you set <code>svg.fonttype</code> to <code>none</code>. Paths are hard to edit later. A small script that writes <code>&lt;text&gt;</code> elements keeps the labels as text.</p>
+    <p>The standard library is enough: no plotting package, no browser, and no build step. The output is one SVG file that a browser, a slide, or a document can open.</p>
+
+    <h2>The running total behind each bar</h2>
+    <p>Each floating bar starts where the previous step ended. For a step with amount <code>v</code>:</p>
+    <ul>
+      <li><code>start</code> is the running total before the step.</li>
+      <li><code>end</code> is <code>start + v</code>.</li>
+      <li>The bar runs from <code>min(start, end)</code> to <code>max(start, end)</code>.</li>
+      <li>A total bar runs from zero to the total.</li>
+    </ul>
+    <p>After the last driver, compare the running total with the closing figure you were given. If they differ, draw the gap as its own step, labelled Not explained.</p>
+
+    <h2>A minimal standard-library sketch</h2>
+    <p>This sketch shows the layout logic. It is not the Exhibit Studio script. It writes one rectangle per step.</p>
+    <pre><code>from xml.sax.saxutils import escape
+
+steps = [
+    ("Prior year", 48.6, True),
+    ("Volume", 5.2, False),
+    ("Price", 2.8, False),
+    ("Mix", -1.4, False),
+    ("COGS", -3.6, False),
+    ("OpEx", -2.1, False),
+    ("Current year", 49.5, True),
+]
+
+run = 0.0
+bars = []
+for label, value, total in steps:
+    if total:
+        start, end = 0.0, value
+        run = value
+    else:
+        start, end = run, run + value
+        run = end
+    bars.append((label, value, min(start, end), max(start, end), total))
+
+# Map values to y positions, then write rect and text elements.
+# Keep labels as text, not paths.</code></pre>
+    <p>The sample foots: 48.6 + 5.2 + 2.8 - 1.4 - 3.6 - 2.1 = 49.5. Escape every label with <code>escape()</code> before writing it into the SVG.</p>
+
+    <h2>What the Exhibit Studio scripts do</h2>
+    <p>Exhibit Studio includes six Python scripts. They need Python 3 and nothing else. Five of them save a chart as SVG. The profit bridge script is the drawing base, and the budget to actual script calls it.</p>
+    <pre><code>cd pack/python
+python3 profit_bridge.py
+python3 variance_bridge.py</code></pre>
+    <p>The profit bridge run prints <code>current year 49.5</code>. The variance run prints <code>actual 12615</code>. An optional CSV can replace the profit bridge sample:</p>
+    <pre><code>python3 profit_bridge.py --csv figures.csv --out profit-bridge.svg</code></pre>
+    <p>The CSV uses labels such as prior year, volume, price, mix, COGS and OpEx. The script calculates current year from those inputs.</p>
+    <ul>
+      <li>When every level is far above zero, the scale starts higher so the steps can be seen. The bars are drawn broken, and the foot says where the scale starts. On the sample profit bridge, the scale starts at 40.</li>
+      <li>If a closing total does not match the running total, the chart shows the gap as Not explained.</li>
+      <li>With the page folder still beside the pack, the SVG carries its typeface inside the file. Without that folder, the chart uses Georgia.</li>
+    </ul>
+
+    <h2>Keep the SVG editable</h2>
+    <ol>
+      <li>Write labels as <code>&lt;text&gt;</code>, not as outlines.</li>
+      <li>If the chart must look the same on a machine without the font, embed the font in the SVG.</li>
+      <li>Use tabular figures for the amounts so columns of numbers line up.</li>
+      <li>Put the footing line on the chart, for example 48.6 + 8.0 - 7.1 = 49.5, so a reader can check it.</li>
+    </ol>
+
+    <section class="guide-cta">
+      <h2>Try the bridge before you buy</h2>
+      <p>The free Exhibit Studio demo is the same browser page without saving. Drag a figure and the exhibit redraws. It works offline, and nothing you type is sent anywhere.</p>
+      <p>The free demo draws the exhibit in the browser, and the paid pack adds the Python scripts that save SVG, plus Excel files with live formulas.</p>
+      <div class="plain-actions">
+        <a class="btn" href="/demos/exhibit-studio/">Try the free Exhibit Studio demo</a>
+        <a class="btn btn-buy" href="https://buy.polar.sh/polar_cl_QApxKniRWfBBrCgHqtdszWry1XMXAVYzkdDH64aXXyD">Buy Exhibit Studio Pro, $24</a>
+      </div>
+      <p>Pro is a one-time payment for one person, including client work. It adds saving as PNG, SVG or Excel, three Excel workbooks, six Python scripts and one AI skill file. Team, at $49, is the same files for up to 5 people.</p>
+    </section>
+
+    <nav class="related" aria-label="Related guides">
+      <p>Related: <a href="/guides/ebitda-profit-bridge/">EBITDA profit bridge waterfall chart that foots</a> and <a href="/guides/budget-to-actual-variance/">budget to actual variance waterfall chart</a>. See <a href="/guides/">all Observatory Studio guides</a>.</p>
+    </nav>
+  </article>
+</main>
+
+<footer class="foot wrap">
+  <p class="brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</p>
+  <p class="foot-note">Checkout, sales tax and delivery are handled by Polar.</p>
+  <nav class="nav" aria-label="Footer">
+    <a href="/">Store</a>
+    <a href="/demos/exhibit-studio/">Exhibit Studio demo</a>
+    <a href="/demos/ui-kit/">UI Kit demo</a>
+  </nav>
+</footer>
+
+</body>
+</html>

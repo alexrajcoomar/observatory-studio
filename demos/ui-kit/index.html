@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Observatory UI Kit: components for financial interfaces</title>
-<meta name="description" content="Single-file components for financial tables, bridges, grids and readouts. Adjust each one live, then copy it."><meta name="color-scheme" content="dark light">
+<title>Observatory UI Kit | Nine components for finance dashboards</title>
+<meta name="description" content="Try nine single-file finance components in two themes. Copy the Ledger table free under MIT. Get the other JavaScript files with a paid license."><meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://observatory-studio.pages.dev/demos/ui-kit/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Observatory Studio">
-<meta property="og:title" content="Observatory UI Kit: components for financial interfaces">
-<meta property="og:description" content="Single-file components for financial tables, bridges, grids and readouts. Adjust each one live, then copy it.">
+<meta property="og:title" content="Observatory UI Kit | Nine components for finance dashboards">
+<meta property="og:description" content="Try nine single-file finance components in two themes. Copy the Ledger table free under MIT. Get the other JavaScript files with a paid license.">
 <meta property="og:url" content="https://observatory-studio.pages.dev/demos/ui-kit/">
 <meta property="og:image" content="https://observatory-studio.pages.dev/demos/ui-kit/share-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Observatory UI Kit. Financial components, set like print. A field of gold pixels on near-black.">
+<meta property="og:image:alt" content="Observatory UI Kit. A sample Ledger table shows revenue, costs and the operating result against budget.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0d10'/%3E%3Cpath d='M3 3h2v2H3zM7 3h2v2H7zM11 3h2v2h-2zM5 5h2v2H5zM9 5h2v2H9zM3 7h2v2H3zM7 7h2v2H7zM5 9h2v2H5zM7 11h2v2H7z' fill='%23d4a853'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -156,7 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 }
 @media (max-width:760px){
  .wrap{padding-inline:20px}
- .bar .wrap{gap:16px;height:60px}.bar nav{display:none}
+ .bar .wrap{gap:12px;height:60px}.brand{font-size:18px}.bar nav{display:flex;gap:12px;font-size:14px}.bar nav a:not([href="#license"]){display:none}.bar nav a[href="#license"]{color:var(--obs-ink);font-weight:500;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}#theme{min-width:auto;padding:0 12px}
  h1{font-size:40px;line-height:1.05}h2{font-size:30px}
  .hero{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
  .hero .show{height:160px;order:-1;border-bottom:1px solid var(--obs-line)}.sheet{display:none}
@@ -179,13 +179,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  .tiers{grid-template-columns:minmax(0,1fr)}.t,.t:first-child,.t:last-child{padding:28px 0}.t+.t{border-left:0;border-top:1px solid var(--obs-ink)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
-</style></head><body>
+</style><script src="../../assets/utm.js" defer></script>
+  <!-- PostHog analytics -->
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_m2hfS7EDQSDPp8uyHPhVuVfsn9oRcU34w8aJZS7kipfk', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-08-30',
+        person_profiles: 'identified_only',
+        autocapture: false,
+        capture_dead_clicks: false,
+        disable_session_recording: true,
+        mask_all_text: true,
+        mask_all_element_attributes: true,
+        capture_pageview: true,
+        capture_pageleave: true,
+    })
+  </script>
+  <script src="/assets/analytics.js" defer></script>
+</head><body>
 <div class="bar"><div class="wrap"><a class="brand" href="#top">Observatory UI Kit</a><nav aria-label="Page"><a href="#catalog">Components</a><a href="#skill">Free skill</a><a href="#license">Pricing</a><a href="https://observatory-studio.pages.dev/">Store</a></nav>
 <button id="theme" type="button" aria-label="Switch between obsidian and parchment"><i aria-hidden="true"></i><span>Obsidian</span></button></div></div>
 <main id="top">
 <div class="hero"><div class="say"><h1>Financial components, set like print.</h1>
-<p>Tables that foot, bridges that show their gaps, grids you can read. Adjust each one live, then copy it into Claude Code, Cursor or a plain HTML page.</p>
-<div class="acts"><a class="btn main" href="#catalog">Open the catalog</a><a href="#skill">Get the free Claude skill</a></div></div>
+<p>Switch off the F and U marks in Ledger. Can you still spot the overrun? Copy the table free under MIT. Try the other eight components here before buying the files.</p>
+<div class="acts"><a class="btn main" href="#catalog">Try the components</a><a href="#skill">Get the free Claude skill</a></div></div>
 <div class="show"><obs-dither-field id="hero-field" pattern="aperture" pixel="3" tones="3" focus-x="100" focus-y="4" scale="72" amount="50" speed="40"></obs-dither-field><div class="sheet"><obs-bridge
   caption="What moved operating profit"
   unit="$ thousands"
@@ -206,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   </script>
 </obs-bridge></div><button id="hold" type="button">Pause motion</button></div></div>
 <section id="catalog"><div class="wrap"><div class="lead"><h2>Turn the controls. The code follows.</h2>
-<p>Each component is one JavaScript file with no dependencies and no build step. Set it up here and the markup below it updates as you go. All figures are sample data.</p></div>
+<p>Each component is one JavaScript file with no dependencies and no build step. Change a control and the markup below updates. Copy the full Ledger code for free. The other examples copy markup for use with the paid component files. All figures are sample data.</p></div>
 <ul class="index" style="--n:5"><li><a href="#obs-ledger"><span class="no">01</span>Ledger</a></li><li><a href="#obs-bridge"><span class="no">02</span>Bridge</a></li><li><a href="#obs-sensitivity"><span class="no">03</span>Sensitivity</a></li><li><a href="#obs-readout"><span class="no">04</span>Readout</a></li><li><a href="#obs-variance-table"><span class="no">05</span>Variance Table</a></li><li><a href="#obs-kpi-ticker"><span class="no">06</span>KPI Ticker</a></li><li><a href="#obs-command-palette"><span class="no">07</span>Command Palette</a></li><li><a href="#obs-precision-slider"><span class="no">08</span>Precision Slider</a></li><li><a href="#obs-dither-field"><span class="no">09</span>Dither Field</a></li></ul>
 <article class="plate" id="obs-ledger" aria-labelledby="obs-ledger-t">
 <header><span class="no">01</span><h3 id="obs-ledger-t">Ledger</h3><span class="tier">Free, with the skill</span><p>Actual against budget. Totals add themselves up, so they always foot.</p></header>
@@ -265,7 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section id="skill"><div class="wrap skill"><div class="txt"><h2>Start with the free Claude skill</h2>
 <p>Editorial Ledger teaches Claude to set financial tables properly: figures that line up, totals that add up, units stated once, and every variance marked in words as well as colour.</p>
 <p>It includes the Ledger component above under the MIT license. Use it anywhere, including paid work.</p>
-<div class="acts"><a class="btn" href="https://github.com/alexrajcoomar/observatory-claude-skill">Get it on GitHub</a></div></div>
+<div class="acts"><a class="btn" href="/assets/observatory-skills.zip">Download skills (ZIP)</a></div></div>
 <div><div class="file"><h3>Install in Claude Code</h3><pre id="install">mkdir -p ~/.claude/skills
 cp -R skills/editorial-ledger ~/.claude/skills/</pre></div>
 <div class="file"><h3>From the skill</h3><pre>Rules for figures
@@ -277,7 +295,7 @@ cp -R skills/editorial-ledger ~/.claude/skills/</pre></div>
 - Put negatives in parentheses: (1,240). Keep the digits aligned by reserving the width of the closing bracket on positive figures.
 - Mark a variance with a sign or bracket and a letter: F for favourable, U for unfavourable. Colour alone is not enough.</pre></div></div></div></section>
 <section id="license"><div class="wrap"><div class="lead"><h2>Pay once. Keep the files.</h2><p>No subscription and no account needed to use the components. Prices are in US dollars.</p></div>
-<div class="tiers"><div class="t"><h3>Free skill</h3><p class="price">$0</p><p class="muted">MIT license</p><ul><li>Editorial Ledger skill for Claude</li><li>Ledger component</li><li>Design tokens</li></ul><a class="btn" href="https://github.com/alexrajcoomar/observatory-claude-skill">Get it on GitHub</a></div>
+<div class="tiers"><div class="t"><h3>Free skill</h3><p class="price">$0</p><p class="muted">MIT license</p><ul><li>Editorial Ledger skill for Claude</li><li>Ledger component</li><li>Design tokens</li></ul><a class="btn" href="/assets/observatory-skills.zip">Download skills (ZIP)</a></div>
 <div class="t"><h3>Solo</h3><p class="price">$29</p><p class="muted">One person, one payment</p><ul><li>Eight components: Ledger, Bridge, Sensitivity, Readout, Variance Table, KPI Ticker, Command Palette and Precision Slider</li><li>This catalog, copying full component code</li><li>A Claude skill for the whole kit, plus a prompt for each component</li><li>Use in your own and client projects</li></ul><a class="btn main" href="https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy">Buy Solo</a></div>
 <div class="t"><h3>Studio</h3><p class="price">$49</p><p class="muted">One company, one payment</p><ul><li>Everything in Solo</li><li>Dither Field, the WebGL shader component</li><li>Everyone in your company can use it</li><li>Hand over source to clients with the finished work</li></ul><a class="btn" href="https://buy.polar.sh/polar_cl_ZLHTiAEI6zRo3X5F1WQW1wwsdoNuvP4uqcEkM478rRL">Buy Studio</a></div></div></div></section>
 </main><footer><div class="wrap"><span>Observatory UI Kit, from <a href="https://observatory-studio.pages.dev/">Observatory Studio</a></span><span>All figures shown are sample data.</span></div></footer>

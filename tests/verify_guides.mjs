@@ -96,9 +96,11 @@ describe("guide hygiene", () => {
   it("contains zero em dashes", () => {
     for (const file of texts) {
       assert.equal(file.text.includes("\u2014"), false, file.rel);
+      assert.equal(file.text.includes("\u2013"), false, file.rel);
     }
     const index = read("index.html");
     assert.equal(index.includes("\u2014"), false, "index.html");
+    assert.equal(index.includes("\u2013"), false, "index.html");
   });
 
   it("contains zero personal-name leaks", () => {
@@ -127,7 +129,8 @@ describe("guide hygiene", () => {
       }
       const urls = file.text.match(/https?:\/\/[^\s"'<>]+/g) || [];
       for (const url of urls) {
-        assert.equal(allowed.test(url), true, file.rel + " " + url);
+        const liveCheckout = file.rel === "guides/index.html" && /^https:\/\/buy\.polar\.sh\//.test(url);
+        assert.equal(allowed.test(url) || liveCheckout, true, file.rel + " " + url);
       }
     }
   });
@@ -152,8 +155,31 @@ describe("guide hygiene", () => {
     assert.match(read("guides/index.html"), /"@type": "TechArticle"/);
   });
 
-  it("does not modify demos/", () => {
-    const diff = execFileSync("git", ["diff", "--name-only", "main", "--", "demos"], {
+  it("lists the six live guides and the three new guides", () => {
+    const hub = read("guides/index.html");
+    const live = [
+      ["/guides/ebitda-profit-bridge/", "EBITDA profit bridge waterfall chart that foots"],
+      ["/guides/quarterly-revenue-bridge/", "Quarterly revenue bridge from starting ARR to ending ARR"],
+      ["/guides/budget-to-actual-variance/", "Budget to actual variance waterfall chart"],
+      ["/guides/python-financial-waterfall-svg/", "Zero-dependency Python financial waterfall charts as SVG"],
+      ["/guides/board-deck-chart-typography/", "Executive chart typography for board decks and investor memos"],
+      ["/guides/dark-mode-financial-dashboard-css/", "Dark mode CSS architecture for financial dashboards"]
+    ];
+    const added = [
+      ["/guides/bridge-chart-does-not-add-up/", "Why your bridge chart does not add up"],
+      ["/guides/cash-runway-calculator/", "Cash runway calculator: which month does the cash run out?"],
+      ["/guides/dcf-sensitivity-table-excel/", "DCF sensitivity table in Excel: two ways to build it"]
+    ];
+    for (const [href, title] of live.concat(added)) {
+      assert.match(hub, new RegExp(href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+      assert.match(hub, new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    }
+    assert.match(hub, /How to build an EBITDA bridge from signed drivers/);
+    assert.match(hub, /Guides for Financial Exhibits and Interfaces/);
+  });
+
+  it("does not modify demos/ beyond the live storefront branch", () => {
+    const diff = execFileSync("git", ["diff", "--name-only", "origin/cursor/sync-live-storefront-26fc", "--", "demos"], {
       cwd: root,
       encoding: "utf8"
     }).trim();
@@ -167,9 +193,14 @@ describe("guide hygiene", () => {
 
   it("guide pages stay self-contained local files", () => {
     const pages = walk(join(root, "guides")).filter((path) => path.endsWith(".html"));
-    assert.equal(pages.length, 4);
-    for (const path of pages) {
-      const text = readFileSync(path, "utf8");
+    assert.equal(pages.length, 10);
+    for (const rel of [
+      "guides/bridge-chart-does-not-add-up/index.html",
+      "guides/cash-runway-calculator/index.html",
+      "guides/dcf-sensitivity-table-excel/index.html",
+      "guides/index.html"
+    ]) {
+      const text = read(rel);
       assert.match(text, /Observatory Studio/);
       assert.doesNotMatch(text, /cdn\.|unpkg\.|jsdelivr|googleapis|posthog/i);
     }

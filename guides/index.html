@@ -1,35 +1,108 @@
 <!doctype html>
-<html lang="en-CA" data-look="dark">
+<html lang="en" data-look="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Guides: bridge gaps, cash runway and DCF sensitivity | Observatory Studio</title>
-  <meta name="description" content="Three interactive Observatory Studio guides: why a bridge chart does not add up, which month cash runs out, and two ways to build a DCF sensitivity table in Excel.">
+  <title>Guides: Financial Exhibits, Waterfall Charts and Dashboard CSS | Observatory Studio</title>
+  <meta name="description" content="Nine Observatory Studio guides on EBITDA and ARR bridges, budget to actual variance, Python SVG waterfall charts, dark-mode dashboard CSS, board deck chart typography, bridge residuals, cash runway and DCF sensitivity tables.">
   <link rel="canonical" href="https://observatory-studio.pages.dev/guides/">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#0b0d10">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Guides: bridge gaps, cash runway and DCF sensitivity | Observatory Studio">
-  <meta property="og:description" content="Interactive static guides from Observatory Studio, under Observatory Labs. Synthetic Data, exact arithmetic, and no runtime dependencies.">
+  <meta property="og:title" content="Guides: Financial Exhibits, Waterfall Charts and Dashboard CSS | Observatory Studio">
+  <meta property="og:description" content="Nine Observatory Studio guides on EBITDA and ARR bridges, budget to actual variance, Python SVG waterfall charts, dark-mode dashboard CSS, board deck chart typography, bridge residuals, cash runway and DCF sensitivity tables.">
   <meta property="og:url" content="https://observatory-studio.pages.dev/guides/">
   <meta property="og:site_name" content="Observatory Studio">
-  <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/img/icon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="preload" href="../assets/fonts/sourceserif4-chrome.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="guides.css">
+
+  <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/icon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="/assets/fonts/sourceserif4-chrome.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/InterVariable-sub.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/plain.css">
+  <style>
+  .guide h1 { max-width: 18ch; }
+  .guide-body { margin-top: clamp(36px, 5vw, 64px); max-width: 72ch; }
+  .guide-body h2 { font-size: clamp(28px, 3.2vw, 40px); margin-top: 2.1em; }
+  .guide-body h3 { margin-top: 1.6em; }
+  .guide-body p, .guide-body li { color: var(--muted); }
+  .guide-body p { margin-top: 14px; }
+  .guide-body strong { color: var(--ink); font-weight: 600; }
+  .guide-body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  .guide-body a:hover { color: var(--gold); }
+  .guide-body ul, .guide-body ol { margin-top: 12px; padding-left: 1.25em; }
+  .guide-body ul { list-style: disc; }
+  .guide-body ol { list-style: decimal; }
+  .guide-body li + li { margin-top: 8px; }
+  .guide-body code, .guide-body pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; color: var(--ink); }
+  .guide-body pre { margin-top: 16px; padding: 16px 18px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); line-height: 1.5; }
+  .guide-body table { width: 100%; margin-top: 18px; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+  .guide-body th, .guide-body td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; color: var(--muted); }
+  .guide-body th:first-child, .guide-body td:first-child { text-align: left; }
+  .guide-body th { color: var(--ink); font-weight: 600; }
+  .guide-body caption { caption-side: bottom; margin-top: 8px; text-align: left; color: var(--muted); font-size: 14px; }
+  .guide-note { margin-top: 18px; padding: 14px 16px; border-left: 2px solid var(--gold); background: var(--surface); }
+  .guide-cta { margin-top: clamp(48px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--line); }
+  .guide-cta h2 { margin-top: 0; }
+  .related { margin-top: 28px; }
+
+  .guide-index { margin-top: clamp(36px, 5vw, 64px); border-top: 1px solid var(--line); }
+  .guide-index section { padding: clamp(28px, 4vw, 44px) 0; border-bottom: 1px solid var(--line); }
+  .guide-index h2 { font-size: clamp(26px, 2.6vw, 34px); }
+  .guide-index h2 a { color: var(--ink); text-decoration: none; }
+  .guide-index h2 a:hover { color: var(--gold); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+  .guide-index p { margin-top: 10px; max-width: 68ch; color: var(--muted); }
+  .guide-tag { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  .guide-index .guide-tag { margin-top: 0; }
+  .guide-index h2 { margin-top: 10px; }
+  .guide-demos { margin-top: clamp(48px, 6vw, 72px); }
+  .guide-demos p { margin-top: 14px; max-width: 68ch; color: var(--muted); }
+</style>
   <script type="application/ld+json">
-  {
+{
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Observatory Studio Guides",
-    "description": "Interactive guides on bridge residuals, cash runway and DCF sensitivity tables.",
+    "description": "Nine Observatory Studio guides on EBITDA and ARR bridges, budget to actual variance, Python SVG waterfall charts, dark-mode dashboard CSS, board deck chart typography, bridge residuals, cash runway and DCF sensitivity tables.",
     "url": "https://observatory-studio.pages.dev/guides/",
-    "publisher": { "@type": "Organization", "name": "Observatory Studio" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Observatory Studio"
+    },
     "hasPart": [
+      {
+        "@type": "Article",
+        "headline": "EBITDA profit bridge waterfall chart that foots",
+        "url": "https://observatory-studio.pages.dev/guides/ebitda-profit-bridge/"
+      },
+      {
+        "@type": "Article",
+        "headline": "Quarterly revenue bridge from starting ARR to ending ARR",
+        "url": "https://observatory-studio.pages.dev/guides/quarterly-revenue-bridge/"
+      },
+      {
+        "@type": "Article",
+        "headline": "Budget to actual variance waterfall chart",
+        "url": "https://observatory-studio.pages.dev/guides/budget-to-actual-variance/"
+      },
+      {
+        "@type": "Article",
+        "headline": "Zero-dependency Python financial waterfall charts as SVG",
+        "url": "https://observatory-studio.pages.dev/guides/python-financial-waterfall-svg/"
+      },
+      {
+        "@type": "Article",
+        "headline": "Executive chart typography for board decks and investor memos",
+        "url": "https://observatory-studio.pages.dev/guides/board-deck-chart-typography/"
+      },
+      {
+        "@type": "Article",
+        "headline": "Dark mode CSS architecture for financial dashboards",
+        "url": "https://observatory-studio.pages.dev/guides/dark-mode-financial-dashboard-css/"
+      },
       {
         "@type": "TechArticle",
         "headline": "Why your bridge chart does not add up",
@@ -49,7 +122,8 @@
   }
   </script>
 </head>
-<body class="guide">
+<body class="plain guide">
+
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
   <symbol id="mark" viewBox="0 0 32 32">
     <clipPath id="dome"><circle cx="16" cy="29" r="14"/></clipPath>
@@ -57,50 +131,96 @@
     <path class="mark-gold" d="M20 3l4 1.6V29h-4z"/>
   </symbol>
 </svg>
+
 <a class="skip" href="#main">Skip to content</a>
+
 <header class="top"><div class="wrap">
-  <a class="brand" href="../"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</a>
+  <a class="brand" href="/"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</a>
   <nav class="nav" aria-label="Main">
-    <a href="../">Store</a>
-    <a href="./">Guides</a>
+    <a href="/demos/exhibit-studio/">Exhibit Studio demo</a>
+    <a href="/demos/ui-kit/">UI Kit demo</a>
   </nav>
 </div></header>
+
 <main id="main" class="wrap">
   <div class="rim" aria-hidden="true"></div>
-  <h1>Guides that keep the residual in view</h1>
-  <p class="lead">Three evergreen notes on exhibits that fail in public: a bridge that does not foot, a runway that ignores delay and steps, and a DCF table that hides a division by zero. Each page is a static file. The worked figures are Synthetic Data.</p>
+  <div class="plain-head">
+    <p class="plain-kicker">Guides</p>
+    <h1>Guides for Financial Exhibits and Interfaces</h1>
+    <p class="lead">Practical notes on building bridges, variance charts and dashboards that a board can read at a glance. The exhibit guides use sample figures, and every guide links to a free live demo.</p>
+  </div>
 
   <div class="guide-index">
     <section>
-      <h2><a href="bridge-chart-does-not-add-up/">Why your bridge chart does not add up</a></h2>
-      <p>A live gap inspector walks the drivers in integer cents, then names the residual Not explained. The canonical Synthetic Data example leaves a gap of -7.2.</p>
+      <p class="guide-tag">FP&amp;A Exhibits</p>
+      <h2><a href="/guides/ebitda-profit-bridge/">EBITDA profit bridge waterfall chart that foots</a></h2>
+      <p>How to build an EBITDA bridge from signed drivers, with the Excel base, rise and fall columns, and a visible gap when the steps do not add up.</p>
     </section>
     <section>
-      <h2><a href="cash-runway-calculator/">Cash runway calculator: which month does the cash run out?</a></h2>
-      <p>An 18-month direct cash model with growth, receivables delay, hiring and capex. In the canonical Synthetic Data example, cash runs out in month 10.</p>
+      <p class="guide-tag">FP&amp;A Exhibits</p>
+      <h2><a href="/guides/quarterly-revenue-bridge/">Quarterly revenue bridge from starting ARR to ending ARR</a></h2>
+      <p>How to lay out starting ARR, new business, expansion, contraction, churn and ending ARR with direct labels and no Excel clutter.</p>
     </section>
     <section>
-      <h2><a href="dcf-sensitivity-table-excel/">DCF sensitivity table in Excel: two ways to build it</a></h2>
-      <p>A live 5x5 WACC versus terminal growth matrix. The canonical Synthetic Data base enterprise value is 320.5. Cells where WACC is at or below g stay unmarked as a value.</p>
+      <p class="guide-tag">FP&amp;A Exhibits</p>
+      <h2><a href="/guides/budget-to-actual-variance/">Budget to actual variance waterfall chart</a></h2>
+      <p>How to build a budget to actual variance bridge in Excel or Python, signing each driver by its effect on the result.</p>
+    </section>
+    <section>
+      <p class="guide-tag">FP&amp;A Exhibits</p>
+      <h2><a href="/guides/python-financial-waterfall-svg/">Zero-dependency Python financial waterfall charts as SVG</a></h2>
+      <p>How to draw a financial waterfall chart in Python with the standard library only and save clean, editable SVG.</p>
+    </section>
+    <section>
+      <p class="guide-tag">FP&amp;A Exhibits</p>
+      <h2><a href="/guides/board-deck-chart-typography/">Executive chart typography for board decks and investor memos</a></h2>
+      <p>How to set serif titles, sans-serif numeric axes and direct value labels, remove legends, and keep SVG crisp at 300 DPI.</p>
+    </section>
+    <section>
+      <p class="guide-tag">UI Engineering</p>
+      <h2><a href="/guides/dark-mode-financial-dashboard-css/">Dark mode CSS architecture for financial dashboards</a></h2>
+      <p>How to structure dark-mode CSS for data-heavy apps with an Obsidian surface hierarchy, tabular figures, hairline borders and muted accents.</p>
+    </section>
+    <section>
+      <p class="guide-tag">FP&amp;A Exhibits</p>
+      <h2><a href="/guides/bridge-chart-does-not-add-up/">Why your bridge chart does not add up</a></h2>
+      <p>How to name the residual when a bridge does not foot, with a live gap inspector that keeps the missing amount labelled Not explained.</p>
+    </section>
+    <section>
+      <p class="guide-tag">FP&amp;A Exhibits</p>
+      <h2><a href="/guides/cash-runway-calculator/">Cash runway calculator: which month does the cash run out?</a></h2>
+      <p>How to find the first month cash ends below nil, counting receivables delay, hiring and capex, and why Cash / Net Burn misses that month.</p>
+    </section>
+    <section>
+      <p class="guide-tag">FP&amp;A Exhibits</p>
+      <h2><a href="/guides/dcf-sensitivity-table-excel/">DCF sensitivity table in Excel: two ways to build it</a></h2>
+      <p>How to build a 5x5 WACC versus terminal growth table with an Excel Data Table or 25 explicit formulas, and refuse a Gordon cell when WACC is at or below g.</p>
     </section>
   </div>
 
-  <section class="guide-cta">
-    <h2>See the storefront</h2>
-    <p>These guides stand on their own. The Observatory Studio storefront holds the workbooks, scripts and interface components that draw the same kinds of exhibits.</p>
+  <section class="guide-demos">
+    <h2>Try the live demos</h2>
+    <p>Both demos run in the browser with sample data. Nothing you type is sent anywhere.</p>
     <div class="plain-actions">
-      <a class="btn" href="../">Open Observatory Studio</a>
+      <a class="btn" href="/demos/exhibit-studio/">Try the Exhibit Studio demo</a>
+      <a class="btn" href="/demos/ui-kit/">Try the UI Kit demo</a>
+    </div>
+    <div class="plain-actions">
+      <a class="btn btn-buy" href="https://buy.polar.sh/polar_cl_QApxKniRWfBBrCgHqtdszWry1XMXAVYzkdDH64aXXyD">Buy Exhibit Studio Pro, $24</a>
+      <a class="btn btn-buy" href="https://buy.polar.sh/polar_cl_afnQG1UmCvf1w4081MVVP06mndC8hQfHbQp8h2QjEyy">Buy Observatory UI Kit Solo, $29</a>
     </div>
   </section>
-  <p class="disclaimer">Observatory Studio is a studio of Observatory Labs. The guides use Synthetic Data. They are teaching notes, not investment, tax, accounting or legal advice.</p>
 </main>
+
 <footer class="foot wrap">
   <p class="brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</p>
-  <p class="foot-note">Observatory Labs. Static pages, no runtime network calls.</p>
+  <p class="foot-note">Checkout, sales tax and delivery are handled by Polar.</p>
   <nav class="nav" aria-label="Footer">
-    <a href="../">Store</a>
-    <a href="./">Guides</a>
+    <a href="/">Store</a>
+    <a href="/demos/exhibit-studio/">Exhibit Studio demo</a>
+    <a href="/demos/ui-kit/">UI Kit demo</a>
   </nav>
 </footer>
+
 </body>
 </html>
