@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-CA" data-look="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why your bridge chart does not add up | Observatory Studio</title>
+  <meta name="description" content="Diagnose a bridge chart that does not foot. A live gap inspector uses integer-cent math, names the residual Not explained, and walks five root causes.">
+  <link rel="canonical" href="https://observatory-studio.pages.dev/guides/bridge-chart-does-not-add-up/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why your bridge chart does not add up | Observatory Studio">
+  <meta property="og:description" content="Live Bridge Gap Inspector with Synthetic Data. The canonical example leaves a residual of -7.2.">
+  <meta property="og:url" content="https://observatory-studio.pages.dev/guides/bridge-chart-does-not-add-up/">
+  <meta property="og:site_name" content="Observatory Studio">
+  <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Why your bridge chart does not add up",
+    "description": "Diagnose a bridge chart that does not foot. A live gap inspector uses integer-cent math and names the residual Not explained.",
+    "mainEntityOfPage": "https://observatory-studio.pages.dev/guides/bridge-chart-does-not-add-up/",
+    "author": { "@type": "Organization", "name": "Observatory Studio" },
+    "publisher": { "@type": "Organization", "name": "Observatory Studio" }
+  }
+  </script>
+  <script src="../math.js" defer></script>
+  <script src="../bridge-lab.js" defer></script>
+</head>
+<body class="guide">
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <clipPath id="dome"><circle cx="16" cy="29" r="14"/></clipPath>
+    <g clip-path="url(#dome)" fill="currentColor"><path d="M2 14h4v15H2zM8 14h4v15H8zM14 14h4v15h-4zM26 14h4v15h-4z"/></g>
+    <path class="mark-gold" d="M20 3l4 1.6V29h-4z"/>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</a>
+  <nav class="nav" aria-label="Main">
+    <a href="../">Guides</a>
+    <a href="../../">Store</a>
+  </nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="rim" aria-hidden="true"></div>
+  <h1>Why your bridge chart does not add up</h1>
+  <p class="lead">A bridge foots when the opening figure, plus every signed driver, equals the closing figure. When it does not, the missing amount is a residual. Name it. Do not stretch a bar to hide it.</p>
+
+  <section class="lab" id="bridge-lab" aria-labelledby="bridge-lab-title">
+    <div class="lab-head">
+      <div>
+        <h2 id="bridge-lab-title">Live Bridge Gap Inspector</h2>
+      </div>
+      <p class="lab-tag">Synthetic Data</p>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-controls">
+        <div class="field"><label for="open">Prior year</label><input id="open" inputmode="decimal" value="48.6"></div>
+        <div id="drivers"></div>
+        <div class="field"><label for="close">This year, as given</label><input id="close" inputmode="decimal" value="42.3"></div>
+        <div class="lab-actions">
+          <button class="btn btn-quiet" id="reset" type="button">Reset Synthetic Data</button>
+        </div>
+        <div class="readout">
+          <p>Not explained</p>
+          <p class="figure is-gap" id="gap">-7.2</p>
+          <p id="status">The steps walk to 49.5, and the close given is 42.3.</p>
+        </div>
+      </div>
+      <div>
+        <svg class="chart" id="bridge-svg" role="img" aria-label="Bridge chart of the Synthetic Data example, with the residual marked Not explained"></svg>
+        <div class="table-wrap">
+          <table>
+            <caption>Synthetic Data. Figures in the same units as the chart. Integer-cent math, printed to one decimal.</caption>
+            <thead><tr><th>Line</th><th>Figure</th><th>Runs to</th><th>Check</th></tr></thead>
+            <tbody id="bridge-rows">
+              <tr><td>Prior year</td><td>48.6</td><td>48.6</td><td></td></tr>
+              <tr><td>Volume</td><td>5.2</td><td>53.8</td><td></td></tr>
+              <tr><td>Price</td><td>2.8</td><td>56.6</td><td></td></tr>
+              <tr><td>Mix</td><td>-1.4</td><td>55.2</td><td></td></tr>
+              <tr><td>Input costs</td><td>-3.6</td><td>51.6</td><td></td></tr>
+              <tr><td>Overhead</td><td>-2.1</td><td>49.5</td><td></td></tr>
+              <tr><td>Not explained</td><td>-7.2</td><td>42.3</td><td>Residual</td></tr>
+              <tr><td>This year, as given</td><td>42.3</td><td>42.3</td><td>Does not foot</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article class="guide-body">
+    <h2>The canonical residual</h2>
+    <p>The Synthetic Data bridge opens at 48.6. Volume adds 5.2, price adds 2.8, mix takes 1.4, input costs take 3.6 and overhead takes 2.1. Those steps walk to 49.5. The close given on the page is 42.3. The residual is 42.3 minus 49.5, which is <strong>-7.2</strong>. The inspector keeps that figure in view and labels it Not explained.</p>
+    <p>Flip a sign, drop a line, or type a new driver. The residual updates at once. Because the arithmetic is integer cents, a printed tenth never invents a gap of its own, and a real gap is never rounded away.</p>
+
+    <h2>Five root causes of a broken bridge</h2>
+    <ol>
+      <li><strong>A sign is reversed.</strong> A cost typed as a positive number lifts the walk when it should lower it. Flip the sign and watch the residual move by twice the driver.</li>
+      <li><strong>A line is missing.</strong> A subtotal or a driver left off the chart still sits inside the closing figure. Mark the line missing and the residual grows by that amount.</li>
+      <li><strong>The close is a different total.</strong> Operating profit, EBITDA and cash profit are not the same close. A bridge that opens on one measure and closes on another will not foot.</li>
+      <li><strong>A subtotal was typed, not summed.</strong> A given subtotal that does not match the lines above it creates a gap at that checkpoint, even if the final close looks tidy.</li>
+      <li><strong>Units or rounding were mixed.</strong> Thousands added to units, or printed figures that were rounded before they were summed, can open a small residual. Keep one unit, and round once at the end.</li>
+    </ol>
+
+    <div class="guide-note">
+      <p><strong>Checklist.</strong> Confirm the measure at both ends. Confirm every driver is signed by its effect on that measure. Confirm no line is missing. Confirm subtotals equal the lines they claim to hold. Confirm the residual is shown, not forced to nil.</p>
+    </div>
+
+    <h2>How to read the inspector</h2>
+    <p>Each included driver moves the running total. The gold residual is the difference between that walk and the close you typed. If you restore every canonical figure, the residual returns to -7.2. If you set the close to 49.5, the residual falls to nil and the chart foots.</p>
+    <p>Use the same habit on a live pack: publish the residual beside the close. A board can argue with a named gap. It cannot audit a chart that was drawn to look closed.</p>
+  </article>
+
+  <section class="guide-cta">
+    <h2>Draw the exhibit</h2>
+    <p>When the bridge foots, the next task is the chart itself. The Observatory Studio storefront holds the workbooks and scripts for that drawing.</p>
+    <div class="plain-actions">
+      <a class="btn" href="../../">Open Observatory Studio</a>
+      <a class="btn btn-quiet" href="../">All guides</a>
+    </div>
+    <p class="related">Related: <a href="../cash-runway-calculator/">Cash runway calculator</a> and <a href="../dcf-sensitivity-table-excel/">DCF sensitivity table in Excel</a>.</p>
+  </section>
+  <p class="disclaimer">Synthetic Data. This page is a teaching exhibit from Observatory Studio, a studio of Observatory Labs. It is not investment, tax, accounting or legal advice, and it does not describe any real company.</p>
+</main>
+<footer class="foot wrap">
+  <p class="brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</p>
+  <p class="foot-note">Observatory Labs. Static pages, no runtime network calls.</p>
+  <nav class="nav" aria-label="Footer">
+    <a href="../">Guides</a>
+    <a href="../../">Store</a>
+  </nav>
+</footer>
+</body>
+</html>

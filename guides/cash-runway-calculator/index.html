@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-CA" data-look="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cash runway calculator: which month does the cash run out? | Observatory Studio</title>
+  <meta name="description" content="An 18-month direct cash runway calculator. Adjust starting cash, growth, burn, hiring, capex and receivables delay, and see the month cash crosses nil.">
+  <link rel="canonical" href="https://observatory-studio.pages.dev/guides/cash-runway-calculator/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cash runway calculator: which month does the cash run out? | Observatory Studio">
+  <meta property="og:description" content="Synthetic Data runway. Cash runs out in month 10 once delay, hiring and capex are counted.">
+  <meta property="og:url" content="https://observatory-studio.pages.dev/guides/cash-runway-calculator/">
+  <meta property="og:site_name" content="Observatory Studio">
+  <link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../guides.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Cash runway calculator: which month does the cash run out?",
+    "description": "An 18-month direct cash runway calculator with growth, receivables delay, hiring and capex.",
+    "mainEntityOfPage": "https://observatory-studio.pages.dev/guides/cash-runway-calculator/",
+    "author": { "@type": "Organization", "name": "Observatory Studio" },
+    "publisher": { "@type": "Organization", "name": "Observatory Studio" }
+  }
+  </script>
+  <script src="../math.js" defer></script>
+  <script src="../runway-lab.js" defer></script>
+</head>
+<body class="guide">
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <clipPath id="dome"><circle cx="16" cy="29" r="14"/></clipPath>
+    <g clip-path="url(#dome)" fill="currentColor"><path d="M2 14h4v15H2zM8 14h4v15H8zM14 14h4v15h-4zM26 14h4v15h-4z"/></g>
+    <path class="mark-gold" d="M20 3l4 1.6V29h-4z"/>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</a>
+  <nav class="nav" aria-label="Main">
+    <a href="../">Guides</a>
+    <a href="../../">Store</a>
+  </nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="rim" aria-hidden="true"></div>
+  <h1>Cash runway calculator: which month does the cash run out?</h1>
+  <p class="lead">Runway is a month, not a ratio. Cash runs out in the first month that ends below nil, after collections, burn, hiring and capex have all landed.</p>
+
+  <section class="lab" id="runway-lab" aria-labelledby="runway-lab-title">
+    <div class="lab-head">
+      <div>
+        <h2 id="runway-lab-title">18-month direct cash runway and stress calculator</h2>
+      </div>
+      <p class="lab-tag">Synthetic Data</p>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-controls">
+        <div class="field"><label for="cash">Starting cash</label><input id="cash" inputmode="decimal" value="540"></div>
+        <div class="field"><label for="revenue">Revenue in month 1</label><input id="revenue" inputmode="decimal" value="80"></div>
+        <div class="field"><label for="growth">Revenue growth a month, %</label><input id="growth" inputmode="decimal" value="2"></div>
+        <div class="field"><label for="burn">Cash burn a month</label><input id="burn" inputmode="decimal" value="120"></div>
+        <div class="field"><label for="delay">Receivables delay, months</label><input id="delay" inputmode="numeric" value="1"></div>
+        <div class="field"><label for="hireFrom">Hiring starts in month</label><input id="hireFrom" inputmode="numeric" value="7"></div>
+        <div class="field"><label for="hire">Hiring cost a month</label><input id="hire" inputmode="decimal" value="20"></div>
+        <div class="field"><label for="capexMonth">Capex month</label><input id="capexMonth" inputmode="numeric" value="4"></div>
+        <div class="field"><label for="capex">Capex amount</label><input id="capex" inputmode="decimal" value="50"></div>
+        <div class="lab-actions">
+          <button class="btn btn-quiet" id="reset" type="button">Reset Synthetic Data</button>
+        </div>
+        <div class="readout">
+          <p>Cash runs out in month</p>
+          <p class="figure is-gap" id="out-month">10</p>
+          <p id="runway-status">Cash runs out in month 10. The gold marker is the zero crossing.</p>
+          <p id="naive">Naive Cash / Net Burn, using month-1 revenue minus burn and ignoring delay and steps: 13.5 months.</p>
+        </div>
+      </div>
+      <div>
+        <svg class="chart" id="runway-svg" role="img" aria-label="Cash trajectory for the Synthetic Data example, with a gold marker at the zero crossing"></svg>
+        <div class="table-wrap">
+          <table>
+            <caption>Synthetic Data. Direct cash, printed to two decimals. Cash runs out in month 10.</caption>
+            <thead><tr><th>Month</th><th>Revenue</th><th>Collected</th><th>Burn</th><th>Hiring</th><th>Capex</th><th>Closing cash</th></tr></thead>
+            <tbody id="runway-rows">
+              <tr><td>1</td><td>80.00</td><td>0.00</td><td>120.00</td><td>0.00</td><td>0.00</td><td>420.00</td></tr>
+              <tr><td>2</td><td>81.60</td><td>80.00</td><td>120.00</td><td>0.00</td><td>0.00</td><td>380.00</td></tr>
+              <tr><td>3</td><td>83.23</td><td>81.60</td><td>120.00</td><td>0.00</td><td>0.00</td><td>341.60</td></tr>
+              <tr><td>4</td><td>84.89</td><td>83.23</td><td>120.00</td><td>0.00</td><td>50.00</td><td>254.83</td></tr>
+              <tr><td>5</td><td>86.59</td><td>84.89</td><td>120.00</td><td>0.00</td><td>0.00</td><td>219.72</td></tr>
+              <tr><td>6</td><td>88.32</td><td>86.59</td><td>120.00</td><td>0.00</td><td>0.00</td><td>186.31</td></tr>
+              <tr><td>7</td><td>90.09</td><td>88.32</td><td>120.00</td><td>20.00</td><td>0.00</td><td>134.63</td></tr>
+              <tr><td>8</td><td>91.89</td><td>90.09</td><td>120.00</td><td>20.00</td><td>0.00</td><td>84.72</td></tr>
+              <tr><td>9</td><td>93.73</td><td>91.89</td><td>120.00</td><td>20.00</td><td>0.00</td><td>36.61</td></tr>
+              <tr class="is-out"><td>10</td><td>95.60</td><td>93.73</td><td>120.00</td><td>20.00</td><td>0.00</td><td>-9.66</td></tr>
+              <tr class="is-out"><td>11</td><td>97.51</td><td>95.60</td><td>120.00</td><td>20.00</td><td>0.00</td><td>-54.06</td></tr>
+              <tr class="is-out"><td>12</td><td>99.46</td><td>97.51</td><td>120.00</td><td>20.00</td><td>0.00</td><td>-96.55</td></tr>
+              <tr class="is-out"><td>13</td><td>101.45</td><td>99.46</td><td>120.00</td><td>20.00</td><td>0.00</td><td>-137.09</td></tr>
+              <tr class="is-out"><td>14</td><td>103.48</td><td>101.45</td><td>120.00</td><td>20.00</td><td>0.00</td><td>-175.64</td></tr>
+              <tr class="is-out"><td>15</td><td>105.55</td><td>103.48</td><td>120.00</td><td>20.00</td><td>0.00</td><td>-212.16</td></tr>
+              <tr class="is-out"><td>16</td><td>107.66</td><td>105.55</td><td>120.00</td><td>20.00</td><td>0.00</td><td>-246.61</td></tr>
+              <tr class="is-out"><td>17</td><td>109.81</td><td>107.66</td><td>120.00</td><td>20.00</td><td>0.00</td><td>-278.95</td></tr>
+              <tr class="is-out"><td>18</td><td>112.01</td><td>109.81</td><td>120.00</td><td>20.00</td><td>0.00</td><td>-309.14</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article class="guide-body">
+    <h2>The canonical month</h2>
+    <p>The Synthetic Data company starts with 540 of cash. Month-1 revenue is 80 and grows 2 percent a month. Cash burn is 120 a month. Receivables delay collections by one month, so month 1 collects nothing. Capex of 50 lands in month 4. Hiring adds 20 a month from month 7. Under those rules, cash is still positive at the end of month 9 and negative at the end of month 10. The cash runs out in <strong>month 10</strong>.</p>
+    <p>Change any input and the curve, the gold zero-crossing marker and the table update together. The arithmetic stays in integer cents, so a growth step cannot invent a fraction of a cent and then lose it.</p>
+
+    <h2>Why Cash / Net Burn fails</h2>
+    <p>A common shortcut divides starting cash by month-1 net burn. In this example, month-1 revenue is 80 and burn is 120, so net burn looks like 40. Then 540 / 40 = 13.5 months. That figure is not a month on the calendar of this company.</p>
+    <p>The shortcut fails for two ordinary reasons.</p>
+    <ul>
+      <li><strong>Working-capital lag.</strong> Revenue booked in a month is not cash in that month. A one-month receivables delay removes the first collection and shifts every later one. The cash balance falls faster than the income statement suggests.</li>
+      <li><strong>Step costs.</strong> Hiring and capex do not arrive as a smooth monthly average. A single capex month, or a hire that starts later, changes the month of the zero crossing even when the average burn looks unchanged.</li>
+    </ul>
+    <p>Direct cash runway writes each month as cash in, cash out, cash left. The first negative close is the answer. Average burn can still be a useful stress, but it is not the month the cash runs out.</p>
+
+    <h2>How to stress the path</h2>
+    <p>Raise the delay and the crossing moves earlier. Push hiring forward and the later months thin out. Move capex into a month that was already tight and the crossing can jump. The calculator keeps 18 months in view so a delay that looks harmless in month 2 can still be read in month 12.</p>
+    <div class="guide-note">
+      <p><strong>Checklist.</strong> Start from cash, not from profit. Collect revenue when cash arrives. Put hiring and capex in the months they pay. Name the first month that ends below nil. Keep the naive ratio beside that month, labelled as a shortcut.</p>
+    </div>
+  </article>
+
+  <section class="guide-cta">
+    <h2>Draw the exhibit</h2>
+    <p>Once the month is known, the path can be drawn. The Observatory Studio storefront holds the workbooks and scripts for that drawing.</p>
+    <div class="plain-actions">
+      <a class="btn" href="../../">Open Observatory Studio</a>
+      <a class="btn btn-quiet" href="../">All guides</a>
+    </div>
+    <p class="related">Related: <a href="../bridge-chart-does-not-add-up/">Why your bridge chart does not add up</a> and <a href="../dcf-sensitivity-table-excel/">DCF sensitivity table in Excel</a>.</p>
+  </section>
+  <p class="disclaimer">Synthetic Data. This page is a teaching exhibit from Observatory Studio, a studio of Observatory Labs. It is not investment, tax, accounting or legal advice, and it does not describe any real company.</p>
+</main>
+<footer class="foot wrap">
+  <p class="brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Observatory Studio</p>
+  <p class="foot-note">Observatory Labs. Static pages, no runtime network calls.</p>
+  <nav class="nav" aria-label="Footer">
+    <a href="../">Guides</a>
+    <a href="../../">Store</a>
+  </nav>
+</footer>
+</body>
+</html>

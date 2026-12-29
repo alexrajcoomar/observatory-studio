@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guides: Financial Exhibits, Waterfall Charts and Dashboard CSS | Observatory Studio</title>
-  <meta name="description" content="Six Observatory Studio guides on EBITDA and ARR bridges, budget to actual variance, Python SVG waterfall charts, dark-mode dashboard CSS and board deck chart typography.">
+  <meta name="description" content="Nine Observatory Studio guides on EBITDA and ARR bridges, budget to actual variance, Python SVG waterfall charts, dark-mode dashboard CSS, board deck chart typography, bridge residuals, cash runway and DCF sensitivity tables.">
   <link rel="canonical" href="https://observatory-studio.pages.dev/guides/">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#0b0d10">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Guides: Financial Exhibits, Waterfall Charts and Dashboard CSS | Observatory Studio">
-  <meta property="og:description" content="Six Observatory Studio guides on EBITDA and ARR bridges, budget to actual variance, Python SVG waterfall charts, dark-mode dashboard CSS and board deck chart typography.">
+  <meta property="og:description" content="Nine Observatory Studio guides on EBITDA and ARR bridges, budget to actual variance, Python SVG waterfall charts, dark-mode dashboard CSS, board deck chart typography, bridge residuals, cash runway and DCF sensitivity tables.">
   <meta property="og:url" content="https://observatory-studio.pages.dev/guides/">
   <meta property="og:site_name" content="Observatory Studio">
 
@@ -66,7 +66,7 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Observatory Studio Guides",
-    "description": "Six Observatory Studio guides on EBITDA and ARR bridges, budget to actual variance, Python SVG waterfall charts, dark-mode dashboard CSS and board deck chart typography.",
+    "description": "Nine Observatory Studio guides on EBITDA and ARR bridges, budget to actual variance, Python SVG waterfall charts, dark-mode dashboard CSS, board deck chart typography, bridge residuals, cash runway and DCF sensitivity tables.",
     "url": "https://observatory-studio.pages.dev/guides/",
     "publisher": {
       "@type": "Organization",
@@ -102,28 +102,25 @@
         "@type": "Article",
         "headline": "Dark mode CSS architecture for financial dashboards",
         "url": "https://observatory-studio.pages.dev/guides/dark-mode-financial-dashboard-css/"
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Why your bridge chart does not add up",
+        "url": "https://observatory-studio.pages.dev/guides/bridge-chart-does-not-add-up/"
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Cash runway calculator: which month does the cash run out?",
+        "url": "https://observatory-studio.pages.dev/guides/cash-runway-calculator/"
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "DCF sensitivity table in Excel: two ways to build it",
+        "url": "https://observatory-studio.pages.dev/guides/dcf-sensitivity-table-excel/"
       }
     ]
   }
   </script>
-  <script src="/assets/utm.js" defer></script>
-  <!-- PostHog analytics -->
-  <script>
-    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-    posthog.init('phc_m2hfS7EDQSDPp8uyHPhVuVfsn9oRcU34w8aJZS7kipfk', {
-        api_host: 'https://us.i.posthog.com',
-        defaults: '2026-08-30',
-        person_profiles: 'identified_only',
-        autocapture: false,
-        capture_dead_clicks: false,
-        disable_session_recording: true,
-        mask_all_text: true,
-        mask_all_element_attributes: true,
-        capture_pageview: true,
-        capture_pageleave: true,
-    })
-  </script>
-  <script src="/assets/analytics.js" defer></script>
 </head>
 <body class="plain guide">
 
@@ -183,6 +180,21 @@
       <p class="guide-tag">UI Engineering</p>
       <h2><a href="/guides/dark-mode-financial-dashboard-css/">Dark mode CSS architecture for financial dashboards</a></h2>
       <p>How to structure dark-mode CSS for data-heavy apps with an Obsidian surface hierarchy, tabular figures, hairline borders and muted accents.</p>
+    </section>
+    <section>
+      <p class="guide-tag">FP&amp;A Exhibits</p>
+      <h2><a href="/guides/bridge-chart-does-not-add-up/">Why your bridge chart does not add up</a></h2>
+      <p>How to name the residual when a bridge does not foot, with a live gap inspector that keeps the missing amount labelled Not explained.</p>
+    </section>
+    <section>
+      <p class="guide-tag">FP&amp;A Exhibits</p>
+      <h2><a href="/guides/cash-runway-calculator/">Cash runway calculator: which month does the cash run out?</a></h2>
+      <p>How to find the first month cash ends below nil, counting receivables delay, hiring and capex, and why Cash / Net Burn misses that month.</p>
+    </section>
+    <section>
+      <p class="guide-tag">FP&amp;A Exhibits</p>
+      <h2><a href="/guides/dcf-sensitivity-table-excel/">DCF sensitivity table in Excel: two ways to build it</a></h2>
+      <p>How to build a 5x5 WACC versus terminal growth table with an Excel Data Table or 25 explicit formulas, and refuse a Gordon cell when WACC is at or below g.</p>
     </section>
   </div>
 
